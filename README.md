@@ -217,6 +217,104 @@ Tài liệu/Mã nguồn chứa $\rightarrow$ Defect (Bug/Fault).
 Phần mềm khi chạy bộc lộ ra $\rightarrow$ Failure.
 :::
 
+### Quality Assurance and Quality Control
+
+#### Phân loại hoạt động thực tế trong doanh nghiệp phần mềm
+
+Trong một công ty phát triển phần mềm quy mô lớn, bộ phận chất lượng và kỹ thuật đang triển khai đồng thời 8 hoạt động sau đây trong quý này:
+
+1. Xây dựng và ban hành bộ quy chuẩn viết mã nguồn (Coding Conventions) và quy trình rà soát mã nguồn (Code Review Process) bắt buộc cho toàn bộ lập trình viên.
+2. Viết các kịch bản kiểm thử (Test Cases) và thực thi kiểm thử chức năng thanh toán trên môi trường Staging để tìm lỗi.
+3. Tổ chức cuộc họp phân tích nguyên nhân gốc rễ (Root Cause Analysis - RCA) sau một sự cố nghiêm trọng trên môi trường thực tế, từ đó cập nhật thêm bước kiểm tra bảo mật vào quy trình phát triển chuẩn của công ty.
+4. Thực hiện đánh giá nội bộ (Internal Audit) định kỳ để kiểm tra xem các nhóm dự án có đang tuân thủ đúng quy trình phát triển phần mềm theo chuẩn ISO 9001 hay không.
+5. Rà soát tài liệu đặc tả yêu cầu (SRS) của một tính năng mới để phát hiện các điểm mâu thuẫn nghiệp vụ trước khi lập trình viên bắt đầu viết code.
+6. Sử dụng công cụ tự động hóa (Selenium/Playwright) để chạy bộ kiểm thử hồi quy (Regression Test Suite) trước mỗi lần phát hành phiên bản mới.
+7. Thiết lập hệ thống đo lường các chỉ số chất lượng dự án (Quality Metrics) và tổ chức đào tạo nâng cao năng lực quy trình cho các Quản lý dự án (PM) và Trưởng nhóm kỹ thuật.
+8. Kiểm tra đối chiếu giao diện thực tế của ứng dụng sau khi lập trình xong với bản thiết kế gốc (Figma) của đội ngũ UI/UX để ghi nhận các sai lệch hiển thị.
+
+Yêu cầu: Hãy phân loại 8 hoạt động trên vào đúng nhóm tương ứng (QA, QC, hoặc Testing) và giải thích ngắn gọn cơ sở phân loại cho từng hoạt động dựa trên tính chất (tập trung vào quy trình hay sản phẩm; phòng ngừa hay phát hiện).
+
+**LỜI GIẢI CHI TIẾT**
+
+::: info NOTE
+Mối quan hệ giữa các khái niệm này mang tính chất bao hàm từ rộng đến hẹp: Quality Management $\supset$ QA $\supset$ QC $\supset$ Testing.
+
+- QA (Đảm bảo chất lượng): Hướng tới quy trình (Process-oriented), mang tính phòng ngừa (Preventive), nhằm tạo ra niềm tin rằng sản phẩm sẽ đạt chất lượng thông qua việc tuân thủ quy trình chuẩn.
+- QC (Kiểm soát chất lượng): Hướng tới sản phẩm (Product-oriented), mang tính phát hiện và khắc phục (Detective / Corrective), bao gồm các hoạt động kiểm tra, đánh giá sản phẩm công việc (work products) để tìm khiếm khuyết.
+- Testing (Kiểm thử phần mềm): Là một hoạt động kỹ thuật cốt lõi nằm bên trong QC, bao gồm cả kiểm thử tĩnh (rà soát tài liệu/mã nguồn) và kiểm thử động (chạy phần mềm) để phát hiện lỗi và đánh giá chất lượng sản phẩm.
+:::
+
+Bảng tổng hợp và giải thích chi tiết 8 hoạt động:
+
+| STT | Hoạt động thực tế | Phân loại | Cơ sở phân tích lý thuyết |
+| --- | --- | --- | --- |
+| **1** | Xây dựng bộ quy chuẩn viết code (Coding Conventions) và quy trình Code Review bắt buộc. | **QA** | Tập trung thiết lập **quy trình và tiêu chuẩn làm việc** cho lập trình viên nhằm **phòng ngừa** lỗi phát sinh ngay từ giai đoạn viết mã. |
+| **2** | Viết Test Cases và thực thi kiểm thử chức năng thanh toán trên môi trường Staging. | **Testing** *(thuộc QC)* | Đây là hoạt động **Kiểm thử động (Dynamic Testing)** tác động trực tiếp lên **sản phẩm** phần mềm để **phát hiện** khiếm khuyết trước khi phát hành. |
+| **3** | Họp phân tích nguyên nhân gốc rễ (RCA) sau sự cố và cập nhật thêm bước kiểm tra bảo mật vào quy trình chung. | **QA** | Mục tiêu cuối cùng của RCA không phải là sửa một lỗi đơn lẻ, mà là **cải tiến quy trình (Process Improvement)** để **ngăn ngừa** sự cố tương tự lặp lại trong tương lai. |
+| **4** | Đánh giá nội bộ (Internal Audit) xem các dự án có tuân thủ quy trình chuẩn ISO 9001 hay không. | **QA** | Hoạt động giám sát sự tuân thủ **quy trình** ở cấp độ tổ chức, đảm bảo mọi dự án đều vận hành đúng hệ thống quản lý chất lượng đã ban hành. |
+| **5** | Rà soát tài liệu đặc tả yêu cầu (SRS) để tìm điểm mâu thuẫn trước khi lập trình viên viết code. | **Testing** *(thuộc QC)* | Đây là hoạt động **Kiểm thử tĩnh (Static Testing)** đánh giá trực tiếp một **sản phẩm công việc (tài liệu SRS)** để **phát hiện** lỗi sớm (Defects) trước khi chúng lây lan sang mã nguồn. |
+| **6** | Chạy bộ kiểm thử hồi quy tự động (Regression Test Suite) trước mỗi lần phát hành. | **Testing** *(thuộc QC)* | Hành động thực thi phần mềm trên môi trường máy tính nhằm **xác minh** sản phẩm không phát sinh lỗi mới sau khi thay đổi mã nguồn. |
+| **7** | Thiết lập hệ thống đo lường chỉ số chất lượng (Quality Metrics) và đào tạo quy trình cho PM/Tech Lead. | **QA** | Tập trung nâng cao năng lực hệ thống, chuẩn hóa phương pháp quản lý và thiết lập thước đo **quy trình** cho toàn bộ tổ chức. |
+| **8** | Đối chiếu giao diện thực tế sau khi lập trình với bản thiết kế Figma để ghi nhận sai lệch hiển thị. | **Testing** *(thuộc QC)* | Hoạt động kiểm tra **sản phẩm** đầu ra so với tiêu chuẩn thiết kế ban đầu nhằm **phát hiện** các sai lệch (Defects) về mặt giao diện. |
+
+#### Phân tích tình huống khủng hoảng chất lượng tại dự án
+
+Bối cảnh: Công ty công nghệ X chuyên gia công phần mềm cho thị trường nước ngoài. Trong 6 tháng gần đây, một dự án lớn của công ty liên tục rơi vào tình trạng báo động:
+
+- Dự án có đội ngũ 10 Kiểm thử viên (Testers) làm việc rất chăm chỉ, mỗi tuần phát hiện và báo cáo hàng trăm lỗi (Bugs).
+- Tuy nhiên, số lượng lỗi lặp đi lặp lại không hề giảm. Lập trình viên thường xuyên hiểu sai yêu cầu từ khách hàng do tài liệu đặc tả không có mẫu chuẩn, mỗi người viết một kiểu.
+- Khi lập trình viên sửa một lỗi cũ, họ lại vô tình làm hỏng các tính năng khác vì không có quy trình kiểm soát phiên bản mã nguồn (Git Flow) chặt chẽ và không có quy định bắt buộc về việc tự kiểm thử đơn vị (Unit Test) trước khi bàn giao.
+- Giám đốc công ty cho rằng: "Chất lượng dự án kém là do đội ngũ Tester chưa đủ giỏi, cần tuyển thêm 5 Tester nữa để bắt hết lỗi."
+
+Yêu cầu:
+
+1. Dựa trên kiến thức phân biệt QA và QC / Testing, bạn hãy đánh giá nhận định của Giám đốc công ty X là đúng hay sai? Tại sao?
+2. Dự án trên đang thiếu hụt trầm trọng mảng hoạt động nào? Nếu chỉ tuyển thêm Tester (tăng cường Testing/QC) mà không cải thiện mảng còn thiếu, hậu quả gì sẽ tiếp tục xảy ra?
+3. Hãy đề xuất ít nhất 3 giải pháp mang tính chất QA cụ thể để giải quyết tận gốc tình trạng khủng hoảng chất lượng của dự án này.
+
+**LỜI GIẢI CHI TIẾT**
+
+1. Nhận định của Giám đốc công ty X là SAI về mặt bản chất quản lý chất lượng. Giám đốc đang mắc phải sai lầm phổ biến là đồng nhất chất lượng phần mềm với hoạt động Testing/QC (cho rằng chất lượng do Tester tạo ra bằng cách bắt lỗi). Theo nguyên lý của kỹ thuật phần mềm hiện đại, chất lượng phải được xây dựng vào bên trong sản phẩm ngay từ đầu thông qua quy trình chuẩn (QA), chứ không thể chỉ dựa vào việc kiểm tra ở khâu cuối cùng. Đội ngũ 10 Tester đã làm tốt nhiệm vụ phát hiện lỗi, nhưng họ chỉ đang giải quyết phần ngọn (phát hiện Defect sau khi đã xảy ra) chứ không thể ngăn cản lập trình viên và BA tiếp tục tạo ra lỗi mới ở phần gốc.
+2. Dự án đang thiếu hụt hoàn toàn hệ thống Quality Assurance (QA - Đảm bảo chất lượng). Biểu hiện rõ nét qua việc thiếu quy chuẩn viết tài liệu yêu cầu, thiếu quy trình quản lý mã nguồn (Git Flow) và thiếu quy định kiểm soát chất lượng mã nguồn đầu vào (Unit Test). Hậu quả nếu chỉ tuyển thêm 5 Tester:
+- Tăng chi phí chất lượng (Cost of Quality) một cách lãng phí: Công ty tốn thêm ngân sách trả lương cho 15 Tester nhưng số lượng lỗi phát sinh mới mỗi tuần vẫn không giảm.
+- Tạo ra nút thắt cổ chai và xung đột nội bộ: Số lượng báo cáo lỗi tăng vọt khiến lập trình viên quá tải trong việc sửa lỗi (Bug Fixing), làm chậm tiến độ phát triển tính năng mới và gây căng thẳng giữa đội ngũ phát triển và đội ngũ kiểm thử.
+- Suy giảm chất lượng sản phẩm tổng thể: Do thiếu kiểm soát phiên bản và thiếu Unit Test, việc sửa lỗi cũ liên tục đẻ ra lỗi mới (hiệu ứng hồi quy dây chuyền), khiến phần mềm ngày càng mất ổn định dù có bao nhiêu Tester tham gia kiểm tra.
+3. Đề xuất 3 giải pháp mang tính chất QA để giải quyết tận gốc vấn đề:
+- Chuẩn hóa quy trình phân tích nghiệp vụ (Requirement Management Process): Ban hành biểu mẫu tài liệu đặc tả yêu cầu (SRS Template) thống nhất trên toàn dự án; thiết lập quy trình rà soát và phê duyệt tài liệu bắt buộc (Requirement Review & Sign-off) có sự tham gia của BA, Tech Lead và Test Lead trước khi chuyển sang giai đoạn lập trình.
+- Thiết lập quy trình quản lý mã nguồn và tích hợp chặt chẽ (Source Code Control/Git Flow): Xây dựng quy tắc phân nhánh mã nguồn chuẩn mực, yêu cầu mọi thay đổi mã nguồn đều phải thông qua quy trình kiểm tra chéo (Peer Code Review) và được phê duyệt bởi Trưởng nhóm kỹ thuật trước khi hợp nhất (Merge) vào nhánh chính của dự án.
+- Ban hành tiêu chuẩn chất lượng đầu vào (Definition of Ready/Entry Criteria): Quy định bắt buộc lập trình viên phải viết và chạy thành công bộ kiểm thử đơn vị (Unit Test) với tỷ lệ bao phủ mã nguồn tối thiểu (ví dụ: đạt từ 70% trở lên) và không còn lỗi biên dịch trước khi bàn giao bản dựng (Build) sang cho đội ngũ Kiểm thử.
+
+#### So sánh chiến lược xử lý lỗi giữa hai nhóm phát triển
+
+Hai nhóm phát triển phần mềm (Nhóm Alpha và Nhóm Beta) cùng gặp phải một vấn đề chung: Trong các phiên bản phát hành gần đây, ứng dụng thường xuyên mắc các lỗi liên quan đến tràn bộ nhớ (Memory Leak) và lỗ hổng bảo mật SQL Injection.
+
+- Cách giải quyết của Nhóm Alpha: Trưởng nhóm yêu cầu đội ngũ kiểm thử viết thêm 50 kịch bản kiểm thử bảo mật và hiệu năng, đồng thời mua thêm công cụ quét lỗ hổng tự động để chạy kiểm tra kỹ lưỡng sản phẩm trước mỗi đợt phát hành.
+- Cách giải quyết của Nhóm Beta: Ngoài việc bổ sung các kịch bản kiểm thử bảo mật và hiệu năng như Nhóm Alpha, Trưởng nhóm Beta còn yêu cầu tổ chức khóa đào tạo bắt buộc cho toàn bộ lập trình viên về kỹ thuật lập trình an toàn (Secure Coding), bổ sung quy định kiểm tra chéo mã nguồn (Peer Code Review) tập trung vào quản lý bộ nhớ, và tích hợp công cụ phân tích mã tĩnh (Static Code Analysis) vào quy trình xây dựng phần mềm tự động (CI/CD) để chặn ngay các đoạn mã không an toàn trước khi hợp nhất.
+
+Yêu cầu:
+
+1. Hãy phân tích xem Nhóm Alpha đang áp dụng phương pháp tiếp cận nào (QA, QC hay Testing), và Nhóm Beta đang kết hợp những phương pháp nào?
+2. So sánh hiệu quả dài hạn và chi phí chất lượng (Cost of Quality) giữa chiến lược của Nhóm Alpha và Nhóm Beta.
+
+**LỜI GIẢI CHI TIẾT**
+
+1. Phân tích phương pháp tiếp cận của hai nhóm:
+
+- Nhóm Alpha: Đang áp dụng thuần túy phương pháp tiếp cận của QC và Testing. Mọi nỗ lực của Nhóm Alpha (viết thêm 50 Test Cases, mua công cụ quét lỗ hổng trước khi phát hành) đều tập trung vào sản phẩm sau khi đã viết xong mã nguồn và mang tính chất phát hiện lỗi (Detective). Họ hoàn toàn không tác động vào nguyên nhân gốc rễ khiến lập trình viên viết ra mã nguồn kém an toàn.
+- Nhóm Beta: Đang kết hợp hài hòa giữa QA (Phòng ngừa) và QC/Testing (Phát hiện). Các hoạt động đào tạo lập trình an toàn (Secure Coding), quy định kiểm tra chéo mã nguồn (Peer Code Review) và thiết lập cổng kiểm soát chất lượng tự động trong quy trình CI/CD chính là các hoạt động QA mang tính phòng ngừa lỗi ngay từ quy trình sản xuất. Việc bổ sung các kịch bản kiểm thử bảo mật và hiệu năng trước phát hành đóng vai trò là chốt chặn QC/Testing thứ hai để rà soát lại thành phẩm cuối cùng.
+
+2. Trong quản lý chất lượng phần mềm, tổng chi phí chất lượng bao gồm: Chi phí phòng ngừa (Prevention Costs), Chi phí đánh giá/kiểm tra (Appraisal Costs) và Chi phí khắc phục sự cố (Failure Costs).
+
+Về hiệu quả dài hạn:
+
+- Nhóm Alpha: Hiệu quả thấp trong dài hạn. Lập trình viên vẫn giữ nguyên thói quen viết code cũ nên lỗi Memory Leak và SQL Injection sẽ tiếp tục tái diễn ở mọi tính năng mới. Nhóm Alpha rơi vào vòng lặp tốn kém: Viết code lỗi $\rightarrow$ Tester tìm lỗi $\rightarrow$ Lập trình viên sửa lỗi $\rightarrow$ Tester kiểm thử lại.
+- Nhóm Beta: Hiệu quả bền vững và tăng trưởng theo thời gian. Nhờ được đào tạo và kiểm soát ngay từ lúc viết code, năng lực của lập trình viên được nâng cao, giúp số lượng lỗi phát sinh giảm dần theo từng phiên bản.
+
+Về Chi phí chất lượng (Cost of Quality):
+
+- Nhóm Alpha: Chi phí đánh giá (Appraisal Costs) và chi phí khắc phục lỗi nội bộ (Internal Failure Costs) tăng vọt theo cấp số nhân vì lỗi chỉ được phát hiện ở giai đoạn cuối (giai đoạn kiểm thử hệ thống), tiêu tốn nhiều giờ công để báo cáo, phân tích, sửa mã nguồn và chạy lại toàn bộ kiểm thử hồi quy.
+- Nhóm Beta: Ban đầu có phát sinh một khoản Chi phí phòng ngừa (Prevention Costs) cho việc đào tạo và thiết lập hệ thống CI/CD. Tuy nhiên, chi phí này giúp triệt tiêu phần lớn lỗi ngay tại thời điểm viết code (nơi chi phí sửa lỗi gần như bằng 0), từ đó làm giảm mạnh tổng chi phí chất lượng của toàn dự án.
+
 # Test Design Techniques
 
 ## Black-box Testing Techniques
