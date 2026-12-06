@@ -315,6 +315,131 @@ Về Chi phí chất lượng (Cost of Quality):
 - Nhóm Alpha: Chi phí đánh giá (Appraisal Costs) và chi phí khắc phục lỗi nội bộ (Internal Failure Costs) tăng vọt theo cấp số nhân vì lỗi chỉ được phát hiện ở giai đoạn cuối (giai đoạn kiểm thử hệ thống), tiêu tốn nhiều giờ công để báo cáo, phân tích, sửa mã nguồn và chạy lại toàn bộ kiểm thử hồi quy.
 - Nhóm Beta: Ban đầu có phát sinh một khoản Chi phí phòng ngừa (Prevention Costs) cho việc đào tạo và thiết lập hệ thống CI/CD. Tuy nhiên, chi phí này giúp triệt tiêu phần lớn lỗi ngay tại thời điểm viết code (nơi chi phí sửa lỗi gần như bằng 0), từ đó làm giảm mạnh tổng chi phí chất lượng của toàn dự án.
 
+### Seven Testing Principles
+
+#### Nhận diện và giải mã nguyên lý từ các phát biểu trong dự án
+
+Bối cảnh: Trong quá trình làm việc tại một công ty phần mềm, bạn thường xuyên nghe thấy các đồng nghiệp, Quản lý dự án (PM) hoặc khách hàng đưa ra những phát biểu hoặc đề xuất sau đây:
+
+- Phát biểu A (Khách hàng): "Đội ngũ của các bạn đã kiểm thử suốt 2 tuần và báo cáo không còn lỗi nào nữa. Như vậy tôi có thể hoàn toàn yên tâm rằng phần mềm này đã sạch bóng 100% lỗi và sẽ không bao giờ gặp sự cố khi vận hành thực tế."
+- Phát biểu B (Trưởng nhóm kiểm thử): "Thống kê 3 phiên bản gần đây cho thấy 80% số lượng lỗi nghiêm trọng đều nằm ở hai mô-đun 'Thanh toán trực tuyến' và 'Đồng bộ tồn kho'. Vì vậy, ở đợt kiểm thử tuần tới, chúng ta sẽ dồn phần lớn thời gian và nhân lực vào hai mô-đun này thay vì chia đều cho cả 15 mô-đun của hệ thống."
+- Phát biểu C (Thực tập sinh kiểm thử): "Chức năng đăng ký tài khoản có 10 trường nhập liệu, mỗi trường chấp nhận hàng triệu tổ hợp ký tự khác nhau. Em dự định sẽ viết kịch bản kiểm thử tất cả mọi tổ hợp dữ liệu có thể nhập vào để đảm bảo không sót trường hợp nào."
+- Phát biểu D (Chuyên viên kiểm thử tự động): "Bộ kịch bản kiểm thử hồi quy tự động (Automated Regression Suite) gồm 500 Test Cases của chúng ta chạy suốt 6 tháng qua đều báo xanh (Pass) và không tìm thêm được lỗi mới nào. Tuy nhiên, người dùng thực tế vẫn liên tục phàn nàn về các lỗi phát sinh ở những tính năng vừa cập nhật."
+- Phát biểu E (Quản lý dự án): "Dự án xây dựng ứng dụng đặt đồ ăn nội bộ cho công ty không cần áp dụng quy trình kiểm thử khắt khe và tốn kém như dự án phần mềm điều khiển thiết bị y tế bệnh viện mà chúng ta làm tháng trước."
+
+Yêu cầu: Với mỗi phát biểu trên (từ A đến E), hãy chỉ rõ phát biểu đó đang minh họa hoặc vi phạm nguyên lý nào trong Bảy nguyên lý cơ bản của kiểm thử.
+
+**LỜI GIẢI CHI TIẾT**
+
+::: info NOTE
+Trong hơn 50 năm phát triển của ngành kỹ thuật phần mềm, bảy nguyên lý dưới đây đã được đúc kết và trở thành kim chỉ nam cho mọi hoạt động kiểm thử:
+
+1. Kiểm thử chỉ chứng minh sự hiện diện của lỗi, chứ không chứng minh được sự vắng mặt của lỗi (Testing shows the presence of defects, not their absence).
+2. Kiểm thử vét cạn là điều không thể (Exhaustive testing is impossible).
+3. Kiểm thử sớm giúp tiết kiệm thời gian và chi phí (Early testing saves time and money).
+4. Sự tập trung của lỗi (Defects cluster together — tuân theo nguyên lý Pareto 80/20).
+5. Nghịch lý thuốc trừ sâu/Bộ kiểm thử bị hao mòn (Beware of the pesticide paradox/Tests wear out).
+6. Kiểm thử phụ thuộc vào ngữ cảnh (Testing is context dependent).
+7. Ngụy biện về việc không có lỗi (Absence-of-errors is a fallacy).
+:::
+
+- Phát biểu A (Khách hàng): Đang vi phạm Nguyên lý 1. Hoạt động kiểm thử chỉ có thể chứng minh rằng phần mềm có tồn tại khiếm khuyết khi phát hiện ra lỗi, chứ không bao giờ có thể chứng minh một phần mềm là hoàn toàn sạch bóng 100% lỗi. Việc không tìm thấy lỗi sau 2 tuần chỉ có nghĩa là các kịch bản kiểm thử đã thực thi chưa kích hoạt trúng vào các lỗi tiềm ẩn còn ẩn giấu trong hệ thống, do đó đội ngũ dự án vẫn cần có kế hoạch giám sát và hỗ trợ sau khi phát hành.
+- Phát biểu B (Trưởng nhóm kiểm thử): Đang minh họa trực tiếp Nguyên lý 4. Theo nguyên lý Pareto (quy luật 80/20) trong kỹ thuật phần mềm, phần lớn các khiếm khuyết thường không phân bố đồng đều mà tập trung dày đặc ở một số ít mô-đun có độ phức tạp cao, thay đổi mã nguồn thường xuyên hoặc tích hợp nhiều thành phần. Việc sử dụng dữ liệu lỗi trong quá khứ để phân bổ trọng tâm nguồn lực kiểm thử vào hai mô-đun rủi ro cao là một chiến lược quản lý kiểm thử dựa trên rủi ro (Risk-based Testing) hoàn toàn chính xác.
+- Phát biểu C (Thực tập sinh kiểm thử): Đang vi phạm Nguyên lý 2. Việc kiểm thử toàn bộ mọi tổ hợp dữ liệu đầu vào và mọi điều kiện tiên quyết (kiểm thử vét cạn) là bất khả thi về mặt toán học, thời gian và ngân sách đối với hầu hết các hệ thống phần mềm thực tế. Thay vì cố gắng bao phủ mọi tổ hợp vô hạn, kiểm thử viên cần áp dụng kỹ thuật phân tích rủi ro và các kỹ thuật thiết kế kiểm thử hộp đen (như phân vùng tương đương, phân tích giá trị biên) để chọn lọc ra tập hợp dữ liệu đại diện tối ưu nhất.
+- Phát biểu D (Chuyên viên kiểm thử tự động): Đang minh họa hệ quả của Nguyên lý 5. Giống như côn trùng dần kháng thuốc nếu chỉ phun lặp đi lặp lại một loại thuốc trừ sâu, một bộ kịch bản kiểm thử chạy lặp lại nhiều lần qua các phiên bản sẽ mất dần khả năng phát hiện các lỗi mới. Để khắc phục tình trạng này, đội ngũ kiểm thử cần thường xuyên rà soát, cập nhật dữ liệu kiểm thử, loại bỏ các kịch bản lỗi thời và bổ sung thêm các kịch bản mới bao phủ các tính năng vừa cập nhật.
+- Phát biểu E (Quản lý dự án): Đang minh họa đúng đắn Nguyên lý 6. Hoạt động kiểm thử không áp dụng một khuôn mẫu cứng nhắc cho mọi dự án mà phải được điều chỉnh linh hoạt dựa trên lĩnh vực hoạt động, mức độ rủi ro và mục tiêu kinh doanh. Phần mềm điều khiển thiết bị y tế liên quan trực tiếp đến tính mạng con người nên đòi hỏi quy trình kiểm thử nghiêm ngặt và tuân thủ tiêu chuẩn an toàn khắt khe, trong khi ứng dụng đặt đồ ăn nội bộ có mức độ rủi ro thấp hơn nhiều nên có thể áp dụng quy trình kiểm thử tinh gọn để tối ưu chi phí.
+
+#### Phân tích chiến lược kiểm thử tối ưu
+
+Bối cảnh: Bạn được giao phụ trách kiểm thử chức năng "Tính điểm tín dụng và phê duyệt khoản vay tự động" của một ứng dụng tài chính. Hệ thống yêu cầu người dùng nhập vào 12 thông tin đầu vào (Độ tuổi, Thu nhập hàng tháng, Số năm công tác, Lịch sử nợ xấu, Giá trị tài sản đảm bảo, Số tiền vay, Kỳ hạn vay...).
+
+- Bạn chỉ có 3 ngày để hoàn thành việc kiểm thử chức năng này trước khi phát hành.
+- Trong quá khứ, bộ kịch bản kiểm thử cũ gồm 150 Test Cases đã được chạy lặp đi lặp lại qua 5 lần cập nhật phần mềm nhưng không còn phát hiện ra lỗi nào mới, mặc dù khách hàng vẫn báo cáo các lỗi tính toán sai lãi suất ở những gói vay mới.
+- Dữ liệu lịch sử của dự án cho thấy phần lớn lỗi lập trình thường tập trung ở công thức tính lãi suất thả nổi và bước tích hợp dữ liệu từ Trung tâm Thông tin Tín dụng (CIC).
+
+Yêu cầu:
+
+1. Tại sao bạn không thể kiểm thử toàn bộ mọi tổ hợp dữ liệu đầu vào của 12 trường thông tin trên? Hãy nêu tên nguyên lý tương ứng và đề xuất giải pháp thay thế mang tính kỹ thuật để giải quyết bài toán này.
+2. Dựa trên Nguyên lý 4 (Sự tập trung của lỗi) và Nguyên lý 5 (Nghịch lý thuốc trừ sâu), bạn hãy đề xuất 2 hành động cụ thể để cải thiện hiệu quả tìm lỗi trong 3 ngày làm việc tới.
+
+**LỜI GIẢI CHI TIẾT**
+
+1. Tình huống này chịu sự chi phối trực tiếp của Nguyên lý 2: Kiểm thử vét cạn là điều không thể (Exhaustive testing is impossible). Với 12 trường thông tin đầu vào (bao gồm các biến số liên tục như thu nhập, giá trị tài sản, số tiền vay...), tổng số tổ hợp dữ liệu có thể tạo ra lên tới hàng tỷ trường hợp. Với quỹ thời gian chỉ có 3 ngày làm việc, việc thực thi toàn bộ mọi tổ hợp là điều bất khả thi về mặt vật lý và kinh tế.
+
+Thay vì kiểm thử vét cạn, kiểm thử viên phải áp dụng phương pháp Kiểm thử dựa trên rủi ro (Risk-based Testing) kết hợp với các Kỹ thuật thiết kế kiểm thử hộp đen (Black-box Test Design Techniques) để thu hẹp không gian kiểm thử mà vẫn giữ được độ bao phủ cao:
+
+- Phân vùng tương đương (Equivalence Partitioning): Chia miền giá trị đầu vào của từng trường (ví dụ: độ tuổi, thu nhập) thành các phân vùng hợp lệ và không hợp lệ, sau đó chỉ chọn một giá trị đại diện cho mỗi vùng.
+- Phân tích giá trị biên (Boundary Value Analysis): Tập trung kiểm thử tại các điểm ranh giới chuyển giao điều kiện (ví dụ: độ tuổi tối thiểu được vay là 18 tuổi thì kiểm thử các giá trị 17, 18, 19).
+- Bảng quyết định (Decision Table Testing) và Kiểm thử theo cặp (Pairwise Testing): Sử dụng để kiểm tra sự kết hợp logic giữa các điều kiện phê duyệt khoản vay quan trọng mà không cần nhân chéo toàn bộ 12 trường.
+
+2. Hai hành động cụ thể cải thiện hiệu quả tìm lỗi trong 3 ngày tới
+
+- Vận dụng Nguyên lý 4 (Sự tập trung của lỗi — Defect clustering): Phân bổ lại tỷ trọng thời gian và nỗ lực kiểm thử theo nguyên lý Pareto 80/20. Dành khoảng 70% đến 80% quỹ thời gian (tương đương hơn 2 ngày) để kiểm thử chuyên sâu vào hai khu vực có mật độ lỗi lịch sử cao và rủi ro tài chính lớn nhất là công thức tính lãi suất thả nổi và luồng tích hợp dữ liệu từ Trung tâm Thông tin Tín dụng (CIC); phần thời gian còn lại dùng để kiểm tra lướt các trường thông tin giao diện cơ bản.
+- Vận dụng Nguyên lý 5 (Bộ kiểm thử bị hao mòn — Tests wear out): Ngừng việc chạy lại một cách máy móc bộ 150 kịch bản kiểm thử cũ vốn đã mất khả năng tìm lỗi. Thay vào đó, tiến hành bảo trì bộ kiểm thử bằng cách rà soát, chỉnh sửa dữ liệu đầu vào cũ, đồng thời thiết kế mới các kịch bản kiểm thử tập trung vào các gói vay mới vừa cập nhật, các trường hợp tính toán lãi suất ở điều kiện biên và các tình huống ngoại lệ (ví dụ: hệ thống CIC phản hồi chậm hoặc trả về dữ liệu rỗng).
+
+#### Phản biện quyết định phát hành sản phẩm
+
+Bối cảnh: Một công ty khởi nghiệp (Startup) phát triển ứng dụng "Trợ lý học ngoại ngữ qua giọng nói".
+
+- Để tiết kiệm chi phí, công ty không thuê Tester từ đầu mà để lập trình viên tự viết tài liệu và tự phát triển sản phẩm trong 4 tháng. Đến tuần cuối cùng trước ngày ra mắt, công ty mới thuê bạn vào kiểm thử.
+- Sau 5 ngày làm việc nỗ lực, bạn phát hiện được 35 lỗi. Lập trình viên đã sửa xong toàn bộ 35 lỗi này. Khi bạn chạy lại toàn bộ kịch bản kiểm thử theo đúng tài liệu mô tả của công ty, hệ thống hoạt động trơn tru và không còn phát sinh bất kỳ lỗi nào (0 Bugs).
+- Tuy nhiên, trong quá trình kiểm thử, bạn nhận thấy một vấn đề lớn: Ứng dụng yêu cầu người dùng phải bấm tới 6 bước mới có thể ghi âm một câu tiếng Anh, đồng thời chức năng nhận diện giọng nói phản hồi chậm tới 8 giây cho mỗi câu, khiến trải nghiệm học tập vô cùng ức chế và không đáp ứng được nhu cầu thực tế của người học.
+- Giám đốc Startup tuyên bố: "Phần mềm đã đạt trạng thái 0 lỗi theo đúng tài liệu thiết kế. Chúng ta chắc chắn sẽ thành công rực rỡ khi ra mắt thị trường vào ngày mai."
+
+Yêu cầu:
+
+1. Phân tích sai lầm trong tuyên bố của Giám đốc Startup dựa trên Nguyên lý 1 và Nguyên lý 7 (Ngụy biện về việc không có lỗi).
+2. Đánh giá hậu quả về mặt chi phí và thời gian mà công ty này đã phải gánh chịu do vi phạm Nguyên lý 3 (Kiểm thử sớm), đồng thời chỉ ra việc kiểm thử sớm ngay từ tháng đầu tiên có thể đã ngăn chặn vấn đề trải nghiệm người dùng trên như thế nào.
+
+**LỜI GIẢI CHI TIẾT**
+
+1. Tuyên bố của Giám đốc Startup mắc phải hai sai lầm nghiêm trọng về mặt nhận thức chất lượng phần mềm:
+
+- Sai lầm thứ nhất (Vi phạm Nguyên lý 1 — Testing shows the presence of defects, not their absence): Giám đốc đang nhầm lẫn giữa việc "không tìm thấy lỗi nào trong phạm vi các kịch bản đã chạy" với việc "phần mềm hoàn toàn không tồn tại lỗi". Bộ kịch bản kiểm thử chỉ được viết dựa trên tài liệu mô tả sơ sài của lập trình viên, do đó trạng thái 0 lỗi chỉ phản ánh sự tuân thủ tài liệu (Verification) ở mức cơ bản chứ không đảm bảo phần mềm sạch bóng lỗi khi người dùng thực tế thao tác đa dạng ngoài thị trường.
+- Sai lầm thứ hai (Mắc phải Nguyên lý 7 — Ngụy biện về việc không có lỗi/Absence-of-errors is a fallacy): Đây là sai lầm cốt lõi nhất trong tình huống này. Theo giáo trình ISTQB, việc tìm và sửa hết toàn bộ các lỗi kỹ thuật (Bugs) sẽ trở nên hoàn toàn vô nghĩa nếu hệ thống được xây dựng ra lại không đáp ứng được nhu cầu, kỳ vọng của người dùng cuối và không giúp họ đạt được mục tiêu kinh doanh. Một ứng dụng học ngoại ngữ qua giọng nói bắt người dùng bấm tới 6 bước để ghi âm và bắt chờ đợi 8 giây để nhận diện một câu là một sản phẩm thất bại về mặt trải nghiệm người dùng (Usability) và hiệu năng (Performance). Dù phần mềm đạt 0 lỗi kỹ thuật, người dùng vẫn sẽ gỡ bỏ ứng dụng ngay sau lần sử dụng đầu tiên.
+
+2. Hậu quả do vi phạm Nguyên lý 3 và tác động của việc kiểm thử sớm
+
+- Công ty Startup đã bỏ qua hoàn toàn các hoạt động kiểm thử trong suốt 4 tháng đầu tiên của vòng đời phát triển. Khi những sai lầm về thiết kế luồng thao tác (6 bước ghi âm) và kiến trúc xử lý giọng nói (trễ 8 giây) không được phát hiện ở giai đoạn phân tích thiết kế, lập trình viên đã xây dựng toàn bộ mã nguồn dựa trên nền tảng sai lệch đó. Đến tuần cuối cùng trước ngày ra mắt mới phát hiện ra vấn đề, việc sửa chữa lúc này đòi hỏi phải thiết kế lại giao diện, cấu trúc lại luồng xử lý và tối ưu hóa thuật toán lõi, khiến chi phí sửa lỗi tăng cao gấp hàng chục lần và buộc công ty phải đối mặt với lựa chọn: hoặc trì hoãn ngày ra mắt, hoặc phát hành một sản phẩm thất bại.
+- Cách thức kiểm thử sớm ngăn chặn vấn đề ngay từ tháng đầu tiên: Nếu có sự tham gia của kiểm thử viên ngay từ tháng đầu tiên thông qua hoạt động Kiểm thử tĩnh (Static Testing) — cụ thể là rà soát tài liệu đặc tả yêu cầu (SRS) và bản vẽ thiết kế nguyên mẫu (Wireframe/Prototype) — kiểm thử viên đã có thể mô phỏng hành trình người dùng trên bản vẽ để chỉ ra sự bất hợp lý của quy trình 6 bước ghi âm, đồng thời đề xuất bổ sung yêu cầu phi chức năng về thời gian phản hồi tối đa (ví dụ: nhỏ hơn 2 giây) trước khi lập trình viên viết bất kỳ dòng mã nào.
+
+#### Thiết kế chiến lược kiểm thử theo ngữ cảnh (Vận dụng Nguyên lý 6)
+
+Bối cảnh: Bạn là Trưởng nhóm Kiểm thử (Test Lead) tại một tập đoàn công nghệ đa lĩnh vực. Trong cùng một tháng, bộ phận của bạn tiếp nhận hai dự án hoàn toàn khác biệt:
+
+- Dự án 1: Xây dựng một trang web mini-game giải đố vui nhộn phục vụ chiến dịch tiếp thị (Marketing Campaign) kéo dài 7 ngày của một nhãn hàng nước giải khát. Mục tiêu của khách hàng là ra mắt thật nhanh để kịp sự kiện khuyến mãi cuối tuần.
+- Dự án 2: Xây dựng phần mềm điều khiển hệ thống bơm truyền dịch tự động (Infusion Pump) sử dụng trong các phòng hồi sức tích cực (ICU) của bệnh viện.
+
+Yêu cầu: Dựa trên Nguyên lý 6 (Kiểm thử phụ thuộc vào ngữ cảnh), hãy lập bảng so sánh chiến lược kiểm thử giữa Dự án 1 và Dự án 2 dựa trên 4 tiêu chí sau:
+
+1. Mức độ ưu tiên về chất lượng so với tiến độ ra mắt (Time-to-market).
+2. Mức độ nghiêm ngặt của quy trình và tài liệu kiểm thử.
+3. Các loại kiểm thử trọng tâm cần thực hiện (ví dụ: giao diện, hiệu năng, độ tin cậy, an toàn, tuân thủ tiêu chuẩn...).
+4. Tiêu chí chấp nhận rủi ro khi phát hành (Exit Criteria).
+
+**LỜI GIẢI CHI TIẾT**
+
+::: info NOTE
+Theo Nguyên lý 6: Kiểm thử phụ thuộc vào ngữ cảnh (Testing is context dependent), hoạt động kiểm thử được thực hiện theo những cách thức hoàn toàn khác nhau trong những bối cảnh khác nhau. Không tồn tại một quy trình kiểm thử tiêu chuẩn chung áp dụng cho mọi dự án; chiến lược kiểm thử phải được thiết kế dựa trên mức độ rủi ro của sản phẩm, lĩnh vực nghiệp vụ, mô hình phát triển phần mềm và các ràng buộc về thương mại hoặc pháp lý.
+:::
+
+Bảng so sánh chiến lược kiểm thử giữa Dự án 1 và Dự án 2:
+
+| Tiêu chí so sánh | Dự án 1: Web Mini-game chiến dịch Marketing 7 ngày | Dự án 2: Phần mềm điều khiển bơm truyền dịch ICU |
+| --- | --- | --- |
+| **1. Ưu tiên Chất lượng so với Tiến độ (Time-to-market)** | **Ưu tiên tiến độ ra mắt (Time-to-market) lên hàng đầu.** Chiến dịch chỉ kéo dài 7 ngày, nếu trễ hạn ra mắt thì sản phẩm mất hoàn toàn giá trị thương mại. Có thể chấp nhận đánh đổi một phần độ hoàn hảo để kịp giờ mở chiến dịch. | **Ưu tiên chất lượng và độ an toàn tuyệt đối lên hàng đầu.** Tiến độ có thể điều chỉnh nếu hệ thống chưa đạt chuẩn an toàn, bởi bất kỳ sai sót nhỏ nào cũng đe dọa trực tiếp đến tính mạng bệnh nhân. |
+| **2. Mức độ nghiêm ngặt của quy trình và tài liệu** | **Quy trình tinh gọn, linh hoạt (Agile / Exploratory).** Giảm thiểu tài liệu hành chính rườm rà; sử dụng danh sách kiểm tra ngắn gọn (Checklist) và tập trung vào kiểm thử khám phá (Exploratory Testing) để tiết kiệm thời gian. | **Quy trình cực kỳ nghiêm ngặt, chuẩn mực và có tính truy vết cao.** Mọi bước từ yêu cầu, thiết kế, kịch bản kiểm thử đến bằng chứng thực thi đều phải được văn bản hóa đầy đủ, phê duyệt nhiều cấp và tuân thủ các tiêu chuẩn y tế quốc tế (như IEC 62304). |
+| **3. Các loại kiểm thử trọng tâm** | - **Kiểm thử tương thích (Compatibility):** Đảm bảo game chạy tốt trên nhiều trình duyệt và điện thoại di động phổ biến.<br>
+
+<br>- **Kiểm thử giao diện (UI/UX):** Đảm bảo hình ảnh đẹp, bắt mắt.<br>
+
+<br>- **Kiểm thử tải cơ bản (Load Testing):** Đảm bảo web không bị sập khi lượng người chơi tăng đột biến vào giờ vàng. | - **Kiểm thử an toàn và độ tin cậy (Safety & Reliability):** Đảm bảo liều lượng truyền dịch chính xác tuyệt đối, hệ thống hoạt động liên tục 24/7 không treo máy.<br>
+
+<br>- **Kiểm thử xử lý ngoại lệ và cảnh báo:** Kiểm tra hệ thống báo động khi tắc ống truyền, hết thuốc hoặc mất điện.<br>
+
+<br>- **Kiểm thử tuân thủ quy định (Compliance Testing).** |
+| **4. Tiêu chí chấp nhận rủi ro khi phát hành (Exit Criteria)** | **Mức độ chấp nhận rủi ro cao.** Chặn các lỗi gây sập hệ thống (Crash) hoặc lỗi gian lận phần thưởng nghiêm trọng; cho phép phát hành ngay cả khi còn tồn đọng các lỗi nhỏ về hiển thị trên một số dòng thiết bị cũ. | **Mức độ chấp nhận rủi ro gần như bằng không (Zero-defect tolerance).** Không cho phép phát hành nếu còn tồn tại bất kỳ lỗi nào có khả năng gây sai lệch liều lượng thuốc, sai lệch thông số hiển thị hoặc làm gián đoạn cơ chế cảnh báo an toàn. |
+
 # Test Design Techniques
 
 ## Black-box Testing Techniques
