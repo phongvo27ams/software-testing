@@ -132,7 +132,7 @@ Yêu cầu: Với mỗi bối cảnh trên, bạn hãy xác định và chỉ r�
 
 **LỜI GIẢI CHI TIẾT**
 
-::: info NOTE
+::: info INFO
 Error/Mistake (Sai sót của con người): Là hành động sai lầm của con người (lập trình viên, chuyên viên phân tích nghiệp vụ BA, người thiết kế...) tạo ra một kết quả không chính xác. Nguyên nhân có thể do thiếu kinh nghiệm, áp lực tiến độ, mệt mỏi, giao tiếp hiểu lầm hoặc kiến thức nghiệp vụ chưa vững.
 
 Defect/Bug/Fault (Khiếm khuyết trong sản phẩm): Là hệ quả trực tiếp từ Error của con người, tồn tại dưới dạng một đoạn mã nguồn sai, một cấu hình sai hoặc một dòng mô tả sai nằm bên trong các sản phẩm công việc (tài liệu đặc tả SRS, bản thiết kế, mã nguồn...). Khi phần mềm chưa chạy, Defect nằm im ở trạng thái tĩnh.
@@ -209,7 +209,7 @@ Thứ tự các thuật ngữ chính xác cần điền vào đoạn văn là:
 5. Defect
 6. Failure
 
-::: info NOTE
+::: info INFO
 Con người làm ra $\rightarrow$ Error (Mistake).
 
 Tài liệu/Mã nguồn chứa $\rightarrow$ Defect (Bug/Fault).
@@ -236,7 +236,7 @@ Yêu cầu: Hãy phân loại 8 hoạt động trên vào đúng nhóm tương �
 
 **LỜI GIẢI CHI TIẾT**
 
-::: info NOTE
+::: info INFO
 Mối quan hệ giữa các khái niệm này mang tính chất bao hàm từ rộng đến hẹp: Quality Management $\supset$ QA $\supset$ QC $\supset$ Testing.
 
 - QA (Đảm bảo chất lượng): Hướng tới quy trình (Process-oriented), mang tính phòng ngừa (Preventive), nhằm tạo ra niềm tin rằng sản phẩm sẽ đạt chất lượng thông qua việc tuân thủ quy trình chuẩn.
@@ -315,6 +315,8 @@ Về Chi phí chất lượng (Cost of Quality):
 - Nhóm Alpha: Chi phí đánh giá (Appraisal Costs) và chi phí khắc phục lỗi nội bộ (Internal Failure Costs) tăng vọt theo cấp số nhân vì lỗi chỉ được phát hiện ở giai đoạn cuối (giai đoạn kiểm thử hệ thống), tiêu tốn nhiều giờ công để báo cáo, phân tích, sửa mã nguồn và chạy lại toàn bộ kiểm thử hồi quy.
 - Nhóm Beta: Ban đầu có phát sinh một khoản Chi phí phòng ngừa (Prevention Costs) cho việc đào tạo và thiết lập hệ thống CI/CD. Tuy nhiên, chi phí này giúp triệt tiêu phần lớn lỗi ngay tại thời điểm viết code (nơi chi phí sửa lỗi gần như bằng 0), từ đó làm giảm mạnh tổng chi phí chất lượng của toàn dự án.
 
+## Seven Testing Principles
+
 ### Seven Testing Principles
 
 #### Nhận diện và giải mã nguyên lý từ các phát biểu trong dự án
@@ -331,7 +333,7 @@ Yêu cầu: Với mỗi phát biểu trên (từ A đến E), hãy chỉ rõ ph�
 
 **LỜI GIẢI CHI TIẾT**
 
-::: info NOTE
+::: info INFO
 Trong hơn 50 năm phát triển của ngành kỹ thuật phần mềm, bảy nguyên lý dưới đây đã được đúc kết và trở thành kim chỉ nam cho mọi hoạt động kiểm thử:
 
 1. Kiểm thử chỉ chứng minh sự hiện diện của lỗi, chứ không chứng minh được sự vắng mặt của lỗi (Testing shows the presence of defects, not their absence).
@@ -419,7 +421,7 @@ Yêu cầu: Dựa trên Nguyên lý 6 (Kiểm thử phụ thuộc vào ngữ c�
 
 **LỜI GIẢI CHI TIẾT**
 
-::: info NOTE
+::: info INFO
 Theo Nguyên lý 6: Kiểm thử phụ thuộc vào ngữ cảnh (Testing is context dependent), hoạt động kiểm thử được thực hiện theo những cách thức hoàn toàn khác nhau trong những bối cảnh khác nhau. Không tồn tại một quy trình kiểm thử tiêu chuẩn chung áp dụng cho mọi dự án; chiến lược kiểm thử phải được thiết kế dựa trên mức độ rủi ro của sản phẩm, lĩnh vực nghiệp vụ, mô hình phát triển phần mềm và các ràng buộc về thương mại hoặc pháp lý.
 :::
 
@@ -439,6 +441,100 @@ Bảng so sánh chiến lược kiểm thử giữa Dự án 1 và Dự án 2:
 
 <br>- **Kiểm thử tuân thủ quy định (Compliance Testing).** |
 | **4. Tiêu chí chấp nhận rủi ro khi phát hành (Exit Criteria)** | **Mức độ chấp nhận rủi ro cao.** Chặn các lỗi gây sập hệ thống (Crash) hoặc lỗi gian lận phần thưởng nghiêm trọng; cho phép phát hành ngay cả khi còn tồn đọng các lỗi nhỏ về hiển thị trên một số dòng thiết bị cũ. | **Mức độ chấp nhận rủi ro gần như bằng không (Zero-defect tolerance).** Không cho phép phát hành nếu còn tồn tại bất kỳ lỗi nào có khả năng gây sai lệch liều lượng thuốc, sai lệch thông số hiển thị hoặc làm gián đoạn cơ chế cảnh báo an toàn. |
+
+## Software Development Life Cycle (SDLC)
+
+### Các giai đoạn trong SDLC
+
+#### Nhận diện giai đoạn SDLC và Sản phẩm đầu ra
+
+Trong một dự án xây dựng Hệ thống quản lý thư viện điện tử cho trường đại học, đội ngũ dự án đang thực hiện các công việc rời rạc sau đây:
+
+- Công việc A: Chuyên viên phân tích nghiệp vụ (BA) phỏng vấn thủ thư và sinh viên để xác định xem hệ thống cần cho phép mượn tối đa bao nhiêu cuốn sách cùng lúc, thời hạn trả sách là bao lâu và mức phạt trễ hạn được tính như thế nào, sau đó tổng hợp thành văn bản chính thức.
+- Công việc B: Kiến trúc sư giải pháp (Solution Architect) vẽ sơ đồ quan hệ thực thể (ERD) cho cơ sở dữ liệu lưu trữ thông tin sách và độc giả, đồng thời chọn công nghệ máy chủ đám mây phù hợp.
+- Công việc C: Sau khi hệ thống đi vào hoạt động được 2 tháng, nhà trường yêu cầu bổ sung thêm tính năng gửi thông báo nhắc hạn trả sách tự động qua ứng dụng Zalo của sinh viên, đồng thời khắc phục lỗi hiển thị chậm khi có hơn 2.000 sinh viên tra cứu cùng lúc vào mùa thi.
+- Công việc D: Lập trình viên sử dụng ngôn ngữ Java và ReactJS để viết các mô-đun chức năng tra cứu sách, mượn/trả sách theo đúng bản vẽ giao diện và tài liệu thiết kế kỹ thuật.
+- Công việc E: Kỹ sư vận hành (DevOps) đóng gói toàn bộ mã nguồn đã kiểm thử đạt chuẩn, cấu hình tên miền chính thức và mở quyền truy cập hệ thống cho toàn bộ giảng viên, sinh viên nhà trường sử dụng.
+- Công việc F: Đội ngũ Kiểm thử viên (Testers) đối chiếu chức năng tính tiền phạt trễ hạn trên môi trường kiểm thử với quy định ban đầu của thủ thư, phát hiện công thức tính sai khi sách bị quá hạn qua ngày lễ và ghi nhận báo cáo lỗi lên hệ thống quản lý.
+
+Yêu cầu:
+
+1. Hãy sắp xếp 6 công việc trên (từ A đến F) theo đúng trình tự thời gian chuẩn của một chu kỳ SDLC.
+2. Nêu rõ tên gọi chính xác của Giai đoạn SDLC và Sản phẩm đầu ra (Deliverable) tương ứng với từng công việc.
+
+**LỜI GIẢI CHI TIẾT**
+
+::: info INFO
+SDLC (Software Development Life Cycle) là một quy trình có tính hệ thống và tuần tự về mặt logic (ngay cả trong các mô hình lặp như Agile, mỗi vòng lặp ngắn cũng bao hàm đầy đủ các bước này). Mỗi giai đoạn tiếp nhận đầu ra của giai đoạn trước làm đầu vào, thực hiện các hoạt động chuyển hóa chuyên biệt và tạo ra các sản phẩm công việc (Work Products/Deliverables) làm căn cứ cho giai đoạn kế tiếp và cho hoạt động kiểm thử. Một vòng đời SDLC tiêu chuẩn thường gồm 6 giai đoạn chính:
+
+1. Phân tích yêu cầu (Requirement Analysis): Thu thập nhu cầu từ khách hàng/người dùng cuối, phân tích tính khả thi và lập Tài liệu đặc tả yêu cầu phần mềm (SRS - Software Requirement Specification).
+2. Thiết kế hệ thống (System Design): Chuyển hóa các yêu cầu từ SRS thành kiến trúc kỹ thuật, thiết kế cơ sở dữ liệu, thiết kế giao diện (UI/UX) và lập Tài liệu thiết kế hệ thống (SDD/HLD/LLD).
+3. Phát triển/Lập trình (Implementation/Coding): Lập trình viên viết mã nguồn (Source Code) dựa trên tài liệu thiết kế và thực hiện kiểm thử đơn vị (Unit Testing).
+4. Kiểm thử (Testing): Kiểm thử viên thực thi các kịch bản kiểm thử toàn diện trên môi trường kiểm thử (Staging/QA) để phát hiện lỗi (Defects), xác minh tính đúng đắn và đảm bảo sản phẩm đáp ứng yêu cầu trước khi bàn giao.
+5. Triển khai (Deployment): Đưa sản phẩm phần mềm đã đạt chuẩn lên môi trường vận hành thực tế (Production) để người dùng cuối sử dụng.
+6. Bảo trì (Maintenance): Theo dõi hệ thống sau phát hành, xử lý các sự cố phát sinh trên môi trường thực tế (Hotfix), tối ưu hiệu năng và cập nhật tính năng mới theo nhu cầu thay đổi.
+:::
+
+1. Trình tự sắp xếp đúng theo dòng thời gian chuẩn của SDLC: A $\rightarrow$ B $\rightarrow$ D $\rightarrow$ F $\rightarrow$ E $\rightarrow$ C.
+
+2. Bảng phân tích chi tiết Giai đoạn SDLC và Sản phẩm đầu ra (Deliverables):
+
+| Thứ tự | Công việc | Giai đoạn SDLC | Sản phẩm đầu ra (Deliverables) chính thức |
+| --- | --- | --- | --- |
+| **1** | **Công việc A** (Phỏng vấn thủ thư/sinh viên, xác định quy định mượn trả và mức phạt) | **Giai đoạn 1: Phân tích yêu cầu** *(Requirement Analysis)* | - Tài liệu đặc tả yêu cầu phần mềm (**SRS** - Software Requirement Specification)<br>
+
+<br>- Tài liệu yêu cầu nghiệp vụ (**BRD**)<br>
+
+<br>- Ma trận truy vết yêu cầu (**RTM** - phiên bản khởi tạo) |
+| **2** | **Công việc B** (Vẽ sơ đồ quan hệ thực thể ERD, chọn công nghệ máy chủ đám mây) | **Giai đoạn 2: Thiết kế hệ thống** *(System Design)* | - Tài liệu thiết kế kiến trúc tổng thể (**HLD** - High-Level Design)<br>
+
+<br>- Tài liệu thiết kế chi tiết (**LLD** - Low-Level Design)<br>
+
+<br>- Sơ đồ cơ sở dữ liệu (**ERD**) và bản vẽ giao diện (**UI/UX Wireframes**) |
+| **3** | **Công việc D** (Sử dụng Java và ReactJS để lập trình các mô-đun chức năng) | **Giai đoạn 3: Phát triển / Lập trình** *(Implementation / Coding)* | - Mã nguồn phần mềm (**Source Code**)<br>
+
+<br>- Bản dựng phần mềm (**Build / Executable Package**)<br>
+
+<br>- Báo cáo kết quả kiểm thử đơn vị (**Unit Test Reports**) |
+| **4** | **Công việc F** (Đối chiếu chức năng tính tiền phạt trên môi trường kiểm thử và báo cáo lỗi) | **Giai đoạn 4: Kiểm thử** *(Testing)* | - Kế hoạch kiểm thử (**Test Plan**)<br>
+
+<br>- Bộ kịch bản kiểm thử (**Test Cases / Test Scripts**)<br>
+
+<br>- Báo cáo lỗi (**Defect / Bug Reports**) và Báo cáo tổng kết kiểm thử (**Test Summary Report**) |
+| **5** | **Công việc E** (Đóng gói mã nguồn đạt chuẩn, cấu hình tên miền và mở quyền sử dụng) | **Giai đoạn 5: Triển khai** *(Deployment)* | - Hệ thống phần mềm vận hành chính thức trên môi trường **Production**<br>
+
+<br>- Tài liệu hướng dẫn sử dụng (**User Manual**) và Ghi chú phát hành (**Release Notes**) |
+| **6** | **Công việc C** (Bổ sung tính năng thông báo qua Zalo và tối ưu tốc độ tra cứu sau 2 tháng vận hành) | **Giai đoạn 6: Bảo trì** *(Maintenance)* | - Các bản vá lỗi nóng (**Hotfixes / Patches**)<br>
+
+<br>- Các phiên bản nâng cấp tính năng (**Updated Releases**) và nhật ký giám sát hệ thống |
+
+#### Phân tích hậu quả khi đốt cháy giai đoạn trong SDLC
+
+Một công ty nhận hợp đồng xây dựng phần mềm Quản lý chấm công và tính lương cho một doanh nghiệp sản xuất có 500 công nhân. Vì khách hàng yêu cầu phải hoàn thành gấp trong vòng 1 tháng, Quản lý dự án (PM) quyết định rút ngắn quy trình SDLC bằng cách bỏ qua giai đoạn Thiết kế hệ thống (System Design):
+
+- Ngay sau khi trao đổi sơ bộ yêu cầu trong 2 ngày (chưa có tài liệu SRS hoàn chỉnh), PM yêu cầu 4 lập trình viên bắt tay ngay vào việc viết code.
+- Mỗi lập trình viên tự thiết kế bảng cơ sở dữ liệu cho phần chức năng mình phụ trách (người lưu mã nhân viên dạng số nguyên, người lưu dạng chuỗi ký tự; người đặt tên bảng tiếng Anh, người đặt tên tiếng Việt).
+- Đến tuần thứ 3, khi ghép các chức năng lại với nhau, hệ thống không thể kết nối dữ liệu giữa bộ phận "Chấm công ca đêm" và bộ phận "Tính lương tăng ca", khiến toàn bộ dữ liệu lương bị sai lệch nghiêm trọng. Đội ngũ buộc phải đập đi viết lại cấu trúc cơ sở dữ liệu từ đầu, dẫn đến trễ hạn bàn giao tới 3 tuần.
+
+Yêu cầu:
+
+1. Phân tích vai trò cốt lõi của giai đoạn Thiết kế hệ thống (System Design) trong SDLC mà dự án trên đã bỏ qua.
+2. Tại sao việc "bắt tay vào viết code ngay lập tức" tưởng chừng giúp tiết kiệm thời gian nhưng thực tế lại làm dự án trễ tiến độ và đội chi phí? Liên hệ trực tiếp với nguyên lý kinh tế học trong kỹ thuật phần mềm mà bạn đã học ở Chương 1.
+
+**LỜI GIẢI CHI TIẾT**
+
+1. Trong SDLC, giai đoạn Thiết kế hệ thống đóng vai trò là bản thiết kế kiến trúc kỹ thuật (Blueprint) làm cầu nối giữa "những gì khách hàng cần" (tài liệu SRS) và "cách thức hệ thống vận hành" (mã nguồn). Việc bỏ qua giai đoạn này khiến dự án đánh mất 3 yếu tố nền tảng:
+
+- Sự thống nhất về chuẩn dữ liệu và giao tiếp (Data & Interface Standardization): Giai đoạn thiết kế quy định cấu trúc bảng cơ sở dữ liệu dùng chung, kiểu dữ liệu (số nguyên hay chuỗi), quy tắc đặt tên và chuẩn giao tiếp API giữa các mô-đun. Khi mỗi lập trình viên tự thiết kế riêng lẻ, các thành phần không thể khớp nối với nhau khi tích hợp.
+- Tính toàn vẹn về mặt kiến trúc (Architectural Integrity): Thiết kế hệ thống giúp định hình cách các luồng nghiệp vụ (như chấm công ca đêm và tính lương tăng ca) chia sẻ và xử lý dữ liệu xuyên suốt, tránh tình trạng dữ liệu bị phân mảnh hoặc mâu thuẫn.
+- Khả năng mở rộng và bảo trì: Một bản thiết kế chuẩn mực giúp mã nguồn có cấu trúc rõ ràng, dễ dàng nâng cấp về sau thay vì chắp vá tạm bợ.
+
+2. Giải thích hiện tượng trễ tiến độ và đội chi phí theo nguyên lý kinh tế học kỹ thuật phần mềm: Hiệu ứng "Nhanh trước, chậm sau" (False Economy): Việc bắt tay vào viết code ngay lập tức tạo ra cảm giác ảo về tiến độ nhanh trong 2 tuần đầu tiên. Tuy nhiên, vì không có bản thiết kế chung và không có tài liệu SRS hoàn chỉnh, lập trình viên thực chất đang viết ra những đoạn mã rời rạc, sai lệch so với cấu trúc tổng thể. Khi bước vào giai đoạn tích hợp, toàn bộ công sức lập trình trước đó trở nên vô giá trị vì phải đập đi xây lại cấu trúc cơ sở dữ liệu từ đầu.
+
+Theo Nguyên lý 3 - Early Testing & Đường cong chi phí sửa lỗi, trong kỹ thuật phần mềm, chi phí sửa chữa một khiếm khuyết (Defect) tăng theo cấp số nhân qua từng giai đoạn của SDLC:
+
+- Nếu phát hiện sự không đồng nhất về kiểu dữ liệu mã nhân viên ngay ở giai đoạn Thiết kế hệ thống (trên bản vẽ ERD), việc sửa chữa chỉ tốn khoảng 5 phút chỉnh sửa trên giấy hoặc công cụ vẽ sơ đồ với chi phí gần như bằng không.
+- Khi để sai sót này lọt sang giai đoạn Lập trình và Tích hợp, việc sửa đổi một kiểu dữ liệu cốt lõi kéo theo việc phải sửa lại cấu trúc hàng chục bảng dữ liệu, viết lại toàn bộ câu lệnh truy vấn, sửa giao diện nhập liệu và kiểm thử lại từ đầu — làm chi phí thời gian và nhân lực tăng lên gấp hàng chục lần.
 
 # Test Design Techniques
 
@@ -1692,7 +1788,7 @@ Trong thực tế, BUG-08 và BUG-09 đặc biệt đáng quan tâm vì chúng l
 
 ---
 
-::: info NOTE
+::: info INFO
 **Ghi chú:** Trong kiểm thử hộp đen (Black Box Testing), người kiểm thử không cần biết cấu trúc mã nguồn bên trong mà tập trung vào đặc tả đầu vào và đầu ra của hệ thống.
 :::
 
