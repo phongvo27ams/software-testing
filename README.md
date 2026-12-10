@@ -15,7 +15,7 @@ Yêu cầu:
 1. Dựa trên định nghĩa toàn diện về Kiểm thử phần mềm, phát biểu của Quản lý dự án đang bỏ sót mảng hoạt động nào của kiểm thử?
 2. Nếu bạn đồng ý với đề xuất của Quản lý dự án và chỉ bắt đầu làm việc khi đã có phần mềm chạy được, những rủi ro gì có thể xảy ra cho dự án? Hãy liệt kê ít nhất 3 hoạt động cụ thể bạn có thể thực hiện ngay tại thời điểm hiện tại để đóng góp vào chất lượng sản phẩm.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Theo định nghĩa chuẩn quốc tế (ISTQB Foundation Level), kiểm thử phần mềm không đơn thuần là việc "chạy thử phần mềm để tìm lỗi". Đó là một quy trình gồm nhiều hoạt động (lập kế hoạch, phân tích, thiết kế, thực thi, báo cáo) bao gồm cả kiểm thử tĩnh (Static Testing - xem xét tài liệu, mã nguồn mà không chạy chương trình) và kiểm thử động (Dynamic Testing - thực thi phần mềm trên môi trường máy tính), nhằm mục đích xác minh (Verification - làm đúng theo đặc tả kỹ thuật) và thẩm định (Validation - đáp ứng đúng nhu cầu thực tế của người dùng), đồng thời cung cấp thông tin về chất lượng sản phẩm cho các bên liên quan. Hơn nữa, theo nguyên lý kiểm thử số 3 (Early Testing - Kiểm thử sớm), các hoạt động kiểm thử nên được bắt đầu càng sớm càng tốt trong vòng đời phát triển phần mềm để tối ưu hóa thời gian và chi phí.
 
@@ -44,7 +44,7 @@ Yêu cầu:
 1. Xét theo định nghĩa của Kiểm thử phần mềm, sản phẩm trên đã đạt tiêu chuẩn về mặt Verification hay Validation? Giải thích rõ lý do.
 2. Qua tình huống này, bạn rút ra kết luận gì về vai trò của kiểm thử phần mềm đối với việc đảm bảo sự thành công của một sản phẩm?
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Sản phẩm trên đã đạt tiêu chuẩn về mặt Verification (Xác minh), nhưng thất bại hoàn toàn về mặt Validation (Thẩm định). Định nghĩa kiểm thử phần mềm nhấn mạnh hai mục tiêu cốt lõi song hành:
 - Verification (Xác minh - "Are we building the product right?"): Là quá trình đánh giá xem hệ thống có tuân thủ đúng các yêu cầu kỹ thuật và tài liệu đặc tả đã đề ra ở giai đoạn trước hay không. Trong tình huống này, lập trình viên đã làm đúng 100% những gì được viết trong tài liệu SRS, hệ thống không có lỗi kỹ thuật, do đó Verification đạt yêu cầu.
@@ -65,7 +65,7 @@ Yêu cầu: Hãy phân tích tầm quan trọng của kiểm thử phần mềm 
 3. Chi phí khắc phục sự cố (so sánh chi phí sửa lỗi lúc này với chi phí nếu phát hiện lỗi ở giai đoạn kiểm thử trước khi phát hành).
 4. Rủi ro về mặt pháp lý và tuân thủ quy định (nếu có).
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Trong kỹ thuật phần mềm, tầm quan trọng của kiểm thử được chứng minh qua việc ngăn ngừa các lỗi nghiêm trọng lọt ra môi trường vận hành thực tế (Production). Khi phần mềm được sử dụng trong các hoạt động kinh doanh cốt lõi, một khiếm khuyết nhỏ cũng có thể dẫn đến thiệt hại tài chính khổng lồ, sụp đổ uy tín thương hiệu, mất thị phần và vi phạm pháp luật. Đồng thời, theo mô hình kinh tế học trong kiểm thử, chi phí sửa lỗi tăng theo cấp số nhân qua từng giai đoạn của dự án (chi phí sửa lỗi sau khi phát hành có thể cao gấp 10 đến 100 lần so với khi phát hiện ở giai đoạn kiểm thử).
 
@@ -98,7 +98,7 @@ Yêu cầu:
 1. Dựa trên vai trò của kiểm thử là "cung cấp thông tin khách quan về mức độ chất lượng và rủi ro để hỗ trợ việc ra quyết định", bạn sẽ đưa ra khuyến nghị gì cho Quản lý dự án về việc Có nên phát hành sản phẩm vào ngày mai hay không?
 2. Hãy phân loại mức độ nghiêm trọng của 4 lỗi trên và giải thích tại sao việc kiểm thử kỹ lưỡng lại mang tính chất đặc biệt quan trọng đối với các phần mềm thuộc lĩnh vực y tế/chăm sóc sức khỏe như ứng dụng này.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Theo định nghĩa của ISTQB, một trong những mục tiêu quan trọng của kiểm thử là cung cấp thông tin khách quan, chính xác về mức độ chất lượng hiện tại và các rủi ro còn tồn đọng của đối tượng kiểm thử, giúp các bên liên quan (Stakeholders/PM) đưa ra quyết định sáng suốt (ví dụ: quyết định có cho phép phát hành sản phẩm hay không). Kiểm thử viên không phải là người tự ý cấm phát hành, nhưng có trách nhiệm phân tích rõ hậu quả của các lỗi chưa được sửa để bảo vệ dự án khỏi thảm họa vận hành.
 
@@ -114,7 +114,7 @@ Theo định nghĩa của ISTQB, một trong những mục tiêu quan trọng c�
 
 Nhiều lập trình viên có quan điểm rằng: "Nếu tôi viết code cẩn thận và tự kiểm tra (Unit Test) kỹ lưỡng thì không cần đến đội ngũ Kiểm thử viên (Tester) độc lập nữa." Hãy viết một đoạn lập luận ngắn gọn, thuyết phục (khoảng 150 - 200 từ) để phản biện lại quan điểm này.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Lập luận phản biện dựa trên Tâm lý học trong kiểm thử (Psychology of Testing) và tính chất Kiểm thử độc lập (Independence of Testing) trong Chương 1 của giáo trình ISTQB. Con người có xu hướng mắc phải thiên kiến xác nhận (Confirmation Bias) — tức là khó có thể tự nhìn ra sai sót trong chính sản phẩm do mình tạo ra. Ngoài ra, tư duy của lập trình viên là tư duy xây dựng (tập trung vào việc làm cho code chạy được), trong khi tư duy của kiểm thử viên là tư duy phản biện (tập trung vào việc tìm ra các kịch bản ngoại lệ làm hệ thống sụp đổ).
 
@@ -130,7 +130,7 @@ Bối cảnh 2 (Lĩnh vực Ngân hàng/Tài chính): Khi viết tài liệu đ�
 
 Yêu cầu: Với mỗi bối cảnh trên, bạn hãy xác định và chỉ rõ đâu là Error, đâu là Defect (Bug) và đâu là Failure.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 ::: info INFO
 Error/Mistake (Sai sót của con người): Là hành động sai lầm của con người (lập trình viên, chuyên viên phân tích nghiệp vụ BA, người thiết kế...) tạo ra một kết quả không chính xác. Nguyên nhân có thể do thiếu kinh nghiệm, áp lực tiến độ, mệt mỏi, giao tiếp hiểu lầm hoặc kiến thức nghiệp vụ chưa vững.
@@ -164,7 +164,7 @@ Bối cảnh: Trong quá trình kiểm thử ứng dụng đặt vé máy bay, b
 
 Yêu cầu: Hiện tượng thông báo lỗi sai trên màn hình thuộc khái niệm nào trong ba khái niệm (Error, Defect, Failure)? Hãy đóng vai trò là người phân tích kỹ thuật, giả định và liệt kê ít nhất 2 chuỗi nguyên nhân (Error $\rightarrow$ Defect) khác nhau có thể đã dẫn đến hiện tượng trên (ví dụ: một chuỗi bắt nguồn từ lỗi của Lập trình viên viết code, và một chuỗi bắt nguồn từ lỗi của Quản trị viên hệ thống hoặc BA).
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Hiện tượng màn hình hiển thị thông báo lỗi màu đỏ "Ngày khởi hành không hợp lệ, vui lòng chọn ngày trong tương lai" khi người dùng nhập ngày hợp lệ (20/11/2026 so với ngày hiện tại 10/11/2026) chính là một Failure (Sự cố vận hành). Đây là hành vi sai lệch quan sát được bên ngoài khi phần mềm đang được thực thi.
 
@@ -186,7 +186,7 @@ Truy vết 2 chuỗi nguyên nhân (Error $\rightarrow$ Defect) có thể dẫn 
 2. Tình huống 2: Một ứng dụng dự báo thời tiết hoạt động hoàn toàn chính xác trên mọi thiết bị. Mã nguồn không có bất kỳ khiếm khuyết nào, tài liệu đặc tả cũng hoàn toàn chuẩn xác. Tuy nhiên, vào lúc 14:00 chiều, một sự cố đứt cáp quang biển kết hợp với mất điện tại trung tâm dữ liệu khiến ứng dụng trên điện thoại người dùng xoay vòng liên tục và báo "Không thể tải dữ liệu thời tiết". Hiện tượng ứng dụng không tải được dữ liệu trên màn hình người dùng có được coi là một Failure hay không? Nó có bắt nguồn từ một Defect trong phần mềm hay không?
 3. Tình huống 3: Trong quá trình tự kiểm thử cục bộ (Unit Test) trên máy cá nhân trước khi nộp code lên hệ thống chung, lập trình viên phát hiện mình viết sai công thức tính thuế VAT (viết nhầm 8% thành 10%). Lập trình viên lập tức sửa lại thành 8% trước khi đóng gói sản phẩm bàn giao cho đội ngũ Kiểm thử (Tester). Sai sót viết nhầm 8% thành 10% lúc đầu của lập trình viên được gọi là gì? Việc lập trình viên tự sửa ngay tại chỗ có ý nghĩa như thế nào đối với chi phí chất lượng phần mềm?
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Trong phần mềm này CÓ tồn tại Defect, nhưng CHƯA từng xảy ra Failure liên quan đến đoạn code đó. Câu lệnh ghi nhật ký lỗi bị sai cú pháp là một Defect có thật đang nằm trong mã nguồn (do Error của lập trình viên khi gõ phím). Tuy nhiên Failure chỉ xảy ra khi phần mềm được thực thi và luồng chạy đi qua đúng vị trí chứa Defect. Vì điều kiện kích hoạt hàm xử lý ngoại lệ (máy chủ cơ sở dữ liệu ngắt kết nối) chưa bao giờ xảy ra trong 3 năm, đoạn mã lỗi chưa từng được CPU thực thi nên chưa biểu hiện thành Failure. Đây cũng là cơ sở cho Nguyên lý kiểm thử số 7 (Absence-of-errors fallacy - Ngụy biện về việc không có lỗi): Việc phần mềm chạy mượt mà và không biểu hiện lỗi trong quá trình vận hành không đồng nghĩa với việc mã nguồn bên trong nó sạch bóng hoàn toàn các khiếm khuyết.
 2. Hiện tượng ứng dụng không tải được dữ liệu trên màn hình người dùng ĐƯỢC COI là một Failure (dưới góc nhìn trải nghiệm dịch vụ của người dùng cuối), nhưng nó KHÔNG bắt nguồn từ một Defect trong mã nguồn hay tài liệu của phần mềm đó. Không phải mọi Failure đều do Defect trong phần mềm gây ra. Các yếu tố tác động từ môi trường bên ngoài — chẳng hạn như sự cố hạ tầng mạng (đứt cáp quang), mất điện trung tâm dữ liệu, hỏng hóc phần cứng vật lý, bức xạ điện từ hoặc lỗi từ hệ thống bên thứ ba — cũng có thể làm phần mềm ngừng hoạt động hoặc trả về kết quả sai lệch so với mong đợi của người dùng, tạo ra một Failure về mặt vận hành.
@@ -198,7 +198,7 @@ Bạn hãy chọn một trong các từ khóa: [Error], [Defect], [Failure] đ�
 
 "Trong một dự án phần mềm, áp lực về mặt thời gian thường khiến đội ngũ phát triển dễ mắc phải các (1) trong quá trình suy nghĩ và thao tác. Khi một lập trình viên hoặc chuyên viên phân tích nghiệp vụ mắc (2), họ sẽ vô tình tạo ra một hoặc nhiều (3) nằm ẩn bên trong mã nguồn hoặc tài liệu đặc tả. Những (4) này có thể nằm im lìm trong suốt một thời gian dài mà không ai hay biết. Chỉ đến khi phần mềm được thực thi và người dùng vô tình kích hoạt đúng vào luồng xử lý chứa (5) đó, hệ thống mới biểu hiện ra hành vi sai lệch so với mong đợi — lúc này, một (6) đã chính thức xảy ra."
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Thứ tự các thuật ngữ chính xác cần điền vào đoạn văn là:
 
@@ -234,7 +234,7 @@ Trong một công ty phát triển phần mềm quy mô lớn, bộ phận chấ
 
 Yêu cầu: Hãy phân loại 8 hoạt động trên vào đúng nhóm tương ứng (QA, QC, hoặc Testing) và giải thích ngắn gọn cơ sở phân loại cho từng hoạt động dựa trên tính chất (tập trung vào quy trình hay sản phẩm; phòng ngừa hay phát hiện).
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 ::: info INFO
 Mối quan hệ giữa các khái niệm này mang tính chất bao hàm từ rộng đến hẹp: Quality Management $\supset$ QA $\supset$ QC $\supset$ Testing.
@@ -272,7 +272,7 @@ Yêu cầu:
 2. Dự án trên đang thiếu hụt trầm trọng mảng hoạt động nào? Nếu chỉ tuyển thêm Tester (tăng cường Testing/QC) mà không cải thiện mảng còn thiếu, hậu quả gì sẽ tiếp tục xảy ra?
 3. Hãy đề xuất ít nhất 3 giải pháp mang tính chất QA cụ thể để giải quyết tận gốc tình trạng khủng hoảng chất lượng của dự án này.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Nhận định của Giám đốc công ty X là SAI về mặt bản chất quản lý chất lượng. Giám đốc đang mắc phải sai lầm phổ biến là đồng nhất chất lượng phần mềm với hoạt động Testing/QC (cho rằng chất lượng do Tester tạo ra bằng cách bắt lỗi). Theo nguyên lý của kỹ thuật phần mềm hiện đại, chất lượng phải được xây dựng vào bên trong sản phẩm ngay từ đầu thông qua quy trình chuẩn (QA), chứ không thể chỉ dựa vào việc kiểm tra ở khâu cuối cùng. Đội ngũ 10 Tester đã làm tốt nhiệm vụ phát hiện lỗi, nhưng họ chỉ đang giải quyết phần ngọn (phát hiện Defect sau khi đã xảy ra) chứ không thể ngăn cản lập trình viên và BA tiếp tục tạo ra lỗi mới ở phần gốc.
 2. Dự án đang thiếu hụt hoàn toàn hệ thống Quality Assurance (QA - Đảm bảo chất lượng). Biểu hiện rõ nét qua việc thiếu quy chuẩn viết tài liệu yêu cầu, thiếu quy trình quản lý mã nguồn (Git Flow) và thiếu quy định kiểm soát chất lượng mã nguồn đầu vào (Unit Test). Hậu quả nếu chỉ tuyển thêm 5 Tester:
@@ -296,7 +296,7 @@ Yêu cầu:
 1. Hãy phân tích xem Nhóm Alpha đang áp dụng phương pháp tiếp cận nào (QA, QC hay Testing), và Nhóm Beta đang kết hợp những phương pháp nào?
 2. So sánh hiệu quả dài hạn và chi phí chất lượng (Cost of Quality) giữa chiến lược của Nhóm Alpha và Nhóm Beta.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Phân tích phương pháp tiếp cận của hai nhóm:
 
@@ -331,7 +331,7 @@ Bối cảnh: Trong quá trình làm việc tại một công ty phần mềm, b
 
 Yêu cầu: Với mỗi phát biểu trên (từ A đến E), hãy chỉ rõ phát biểu đó đang minh họa hoặc vi phạm nguyên lý nào trong Bảy nguyên lý cơ bản của kiểm thử.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 ::: info INFO
 Trong hơn 50 năm phát triển của ngành kỹ thuật phần mềm, bảy nguyên lý dưới đây đã được đúc kết và trở thành kim chỉ nam cho mọi hoạt động kiểm thử:
@@ -364,7 +364,7 @@ Yêu cầu:
 1. Tại sao bạn không thể kiểm thử toàn bộ mọi tổ hợp dữ liệu đầu vào của 12 trường thông tin trên? Hãy nêu tên nguyên lý tương ứng và đề xuất giải pháp thay thế mang tính kỹ thuật để giải quyết bài toán này.
 2. Dựa trên Nguyên lý 4 (Sự tập trung của lỗi) và Nguyên lý 5 (Nghịch lý thuốc trừ sâu), bạn hãy đề xuất 2 hành động cụ thể để cải thiện hiệu quả tìm lỗi trong 3 ngày làm việc tới.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Tình huống này chịu sự chi phối trực tiếp của Nguyên lý 2: Kiểm thử vét cạn là điều không thể (Exhaustive testing is impossible). Với 12 trường thông tin đầu vào (bao gồm các biến số liên tục như thu nhập, giá trị tài sản, số tiền vay...), tổng số tổ hợp dữ liệu có thể tạo ra lên tới hàng tỷ trường hợp. Với quỹ thời gian chỉ có 3 ngày làm việc, việc thực thi toàn bộ mọi tổ hợp là điều bất khả thi về mặt vật lý và kinh tế.
 
@@ -393,7 +393,7 @@ Yêu cầu:
 1. Phân tích sai lầm trong tuyên bố của Giám đốc Startup dựa trên Nguyên lý 1 và Nguyên lý 7 (Ngụy biện về việc không có lỗi).
 2. Đánh giá hậu quả về mặt chi phí và thời gian mà công ty này đã phải gánh chịu do vi phạm Nguyên lý 3 (Kiểm thử sớm), đồng thời chỉ ra việc kiểm thử sớm ngay từ tháng đầu tiên có thể đã ngăn chặn vấn đề trải nghiệm người dùng trên như thế nào.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Tuyên bố của Giám đốc Startup mắc phải hai sai lầm nghiêm trọng về mặt nhận thức chất lượng phần mềm:
 
@@ -419,7 +419,7 @@ Yêu cầu: Dựa trên Nguyên lý 6 (Kiểm thử phụ thuộc vào ngữ c�
 3. Các loại kiểm thử trọng tâm cần thực hiện (ví dụ: giao diện, hiệu năng, độ tin cậy, an toàn, tuân thủ tiêu chuẩn...).
 4. Tiêu chí chấp nhận rủi ro khi phát hành (Exit Criteria).
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 ::: info INFO
 Theo Nguyên lý 6: Kiểm thử phụ thuộc vào ngữ cảnh (Testing is context dependent), hoạt động kiểm thử được thực hiện theo những cách thức hoàn toàn khác nhau trong những bối cảnh khác nhau. Không tồn tại một quy trình kiểm thử tiêu chuẩn chung áp dụng cho mọi dự án; chiến lược kiểm thử phải được thiết kế dựa trên mức độ rủi ro của sản phẩm, lĩnh vực nghiệp vụ, mô hình phát triển phần mềm và các ràng buộc về thương mại hoặc pháp lý.
@@ -454,7 +454,7 @@ Yêu cầu:
 1. Hãy sắp xếp 6 công việc trên (từ A đến F) theo đúng trình tự thời gian chuẩn của một chu kỳ SDLC.
 2. Nêu rõ tên gọi chính xác của Giai đoạn SDLC và Sản phẩm đầu ra (Deliverable) tương ứng với từng công việc.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 ::: info INFO
 SDLC (Software Development Life Cycle) là một quy trình có tính hệ thống và tuần tự về mặt logic (ngay cả trong các mô hình lặp như Agile, mỗi vòng lặp ngắn cũng bao hàm đầy đủ các bước này). Mỗi giai đoạn tiếp nhận đầu ra của giai đoạn trước làm đầu vào, thực hiện các hoạt động chuyển hóa chuyên biệt và tạo ra các sản phẩm công việc (Work Products/Deliverables) làm căn cứ cho giai đoạn kế tiếp và cho hoạt động kiểm thử. Một vòng đời SDLC tiêu chuẩn thường gồm 6 giai đoạn chính:
@@ -493,7 +493,7 @@ Yêu cầu:
 1. Phân tích vai trò cốt lõi của giai đoạn Thiết kế hệ thống (System Design) trong SDLC mà dự án trên đã bỏ qua.
 2. Tại sao việc "bắt tay vào viết code ngay lập tức" tưởng chừng giúp tiết kiệm thời gian nhưng thực tế lại làm dự án trễ tiến độ và đội chi phí? Liên hệ trực tiếp với nguyên lý kinh tế học trong kỹ thuật phần mềm mà bạn đã học ở Chương 1.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Trong SDLC, giai đoạn Thiết kế hệ thống đóng vai trò là bản thiết kế kiến trúc kỹ thuật (Blueprint) làm cầu nối giữa "những gì khách hàng cần" (tài liệu SRS) và "cách thức hệ thống vận hành" (mã nguồn). Việc bỏ qua giai đoạn này khiến dự án đánh mất 3 yếu tố nền tảng:
 
@@ -514,7 +514,7 @@ Nhiều người mới tìm hiểu về nghề kiểm thử thường lầm tư�
 
 Yêu cầu: Dựa trên tư duy Kiểm thử sớm (Early Testing) và quy trình phát triển phần mềm hiện đại, bạn hãy chứng minh quan điểm trên là sai bằng cách điền đầy đủ các hoạt động cụ thể mà Kiểm thử viên (Tester) cần thực hiện tương ứng với từng giai đoạn trong 6 giai đoạn của SDLC (từ Giai đoạn 1: Phân tích yêu cầu đến Giai đoạn 6: Bảo trì).
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 ::: info INFO
 Theo nguyên lý Kiểm thử sớm (Early Testing) và quy trình kiểm thử hiện đại (thường được minh họa qua mô hình chữ V — V-Model hoặc mô hình Agile), hoạt động kiểm thử không phải là một chốt chặn đơn độc ở cuối dự án mà diễn ra song hành với mọi giai đoạn phát triển. Sự tham gia sớm của kiểm thử viên giúp phát hiện lỗi ngay từ khi chúng mới hình thành ở dạng ý tưởng hoặc tài liệu (thông qua Static Testing) và rút ngắn thời gian chuẩn bị trước khi nhận bản dựng phần mềm.
@@ -544,7 +544,7 @@ Yêu cầu:
 1. Với mỗi sự cố trên (được phát hiện ở giai đoạn Bảo trì), bạn hãy truy vết ngược lại xem lỗi gốc rễ (Defect) đã được tạo ra ở giai đoạn nào trong SDLC?
 2. Qua bài tập này, bạn rút ra bài học gì về mối liên kết chất lượng giữa các giai đoạn trong vòng đời phát triển phần mềm?
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Mặc dù cả 3 sự cố đều chỉ được phát hiện muộn ở **Giai đoạn 6 (Bảo trì)** khi người dùng thực tế sử dụng, nhưng **khiếm khuyết gốc rễ (Defect)** của chúng lại được tạo ra ở các giai đoạn rất khác nhau trong vòng đời SDLC:
 
@@ -564,6 +564,315 @@ Yêu cầu:
 
 - **Tính kế thừa và lan truyền của lỗi (Defect Propagation):** Các giai đoạn trong SDLC có mối liên kết hữu cơ chặt chẽ; một khiếm khuyết được tạo ra ở giai đoạn đầu (như Phân tích yêu cầu hoặc Thiết kế hệ thống) sẽ tự động di truyền và phóng đại qua tất cả các giai đoạn phía sau nếu không có chốt chặn rà soát kịp thời.
 - **Sự cần thiết của kiểm thử toàn diện trên cả khía cạnh Chức năng và Phi chức năng:** Nếu quy trình SDLC chỉ tập trung kiểm tra các chức năng cơ bản (như đặt vé thành công ở Sự cố 1) mà bỏ qua việc rà soát tính đầy đủ của nghiệp vụ (Sự cố 2) và kiểm thử hiệu năng, chịu tải theo thiết kế kiến trúc (Sự cố 3), phần mềm vẫn có nguy cơ thất bại khi đưa vào vận hành thực tế.
+
+### Common Software Development Models
+
+#### Nhận diện mô hình phát triển phần mềm qua bối cảnh dự án thực tế
+
+Bốn dự án phần mềm dưới đây đang áp dụng bốn mô hình phát triển khác nhau:
+
+- **Dự án A:** Xây dựng phần mềm điều khiển hệ thống phanh điện tử cho dòng ô tô mới. Toàn bộ đặc tả kỹ thuật, tiêu chuẩn an toàn ngành ô tô và kiến trúc hệ thống đã được chuẩn hóa chặt chẽ ngay từ đầu. Đội ngũ thiết kế sơ đồ tương ứng trực tiếp từng tầng đặc tả yêu cầu hệ thống với **Acceptance Testing**, thiết kế kiến trúc với **System Testing**, thiết kế chi tiết thành phần với **Integration/Component Testing** và mã nguồn với **Unit Testing**.
+- **Dự án B:** Phát triển ứng dụng đặt lịch khám nha khoa cho một chuỗi phòng khám mới mở. Chủ phòng khám chưa hình dung hết mọi luồng đặt lịch, nhắc hẹn và quản lý hồ sơ bệnh án ngay từ đầu nên mong muốn đội ngũ chia dự án thành từng chu kỳ ngắn (`2` tuần/Sprint), mỗi chu kỳ bàn giao một phần chức năng hoàn chỉnh có thể dùng thử được, cập nhật **Product Backlog** theo phản hồi thực tế và tổ chức họp **Sprint Review** cũng như **Sprint Retrospective** cuối mỗi chu kỳ.
+- **Dự án C:** Xây dựng hệ thống quản lý hồ sơ lưu trữ hành chính theo quy định pháp luật cố định suốt nhiều năm, có bộ tài liệu yêu cầu chi tiết được phê duyệt ngay từ đầu và ít khả năng thay đổi. Dự án đi lần lượt từng bước khép kín từ thu thập yêu cầu, thiết kế, lập trình, kiểm thử rồi mới triển khai; giai đoạn kiểm thử chỉ bắt đầu tập trung sau khi toàn bộ mã nguồn của các giai đoạn trước đã hoàn tất.
+- **Dự án D:** Phát triển một phần mềm tính toán lộ trình logistics và quản lý kho. Nhóm dự án chọn cách xây dựng qua nhiều vòng lặp (Iterations): vòng lặp `1` làm bản lõi cơ bản nhất để chạy thử luồng chính, vòng lặp `2` mở rộng thêm quy tắc tính toán và xử lý dữ liệu, vòng lặp `3` hoàn thiện sâu hơn dựa trên kết quả kiểm thử và đánh giá của các vòng trước đó.
+
+Yêu cầu:
+
+1. Hãy xác định mỗi dự án (**A**, **B**, **C**, **D**) đang áp dụng mô hình nào trong bốn mô hình: **Waterfall**, **V-Model**, **Iterative** và **Agile/Scrum**.
+2. Nêu rõ dấu hiệu nhận biết đặc trưng trong từng bối cảnh giúp bạn đưa ra kết luận đó.
+
+---
+
+::: info INFO
+Mô hình phát triển phần mềm (**Software Development Lifecycle Model**) xác định cách thức các hoạt động phân tích, thiết kế, xây dựng, kiểm thử và triển khai được tổ chức và liên kết với nhau xuyên suốt vòng đời dự án. Mỗi mô hình có đặc trưng riêng về luồng tiến độ, cách xử lý thay đổi yêu cầu và thời điểm thực hiện kiểm thử:
+
+1. **Waterfall (Mô hình thác nước):**
+
+- **Đặc trưng:** Các giai đoạn (Phân tích yêu cầu $\rightarrow$ Thiết kế $\rightarrow$ Lập trình $\rightarrow$ Kiểm thử $\rightarrow$ Triển khai $\rightarrow$ Bảo trì) diễn ra **tuần tự theo từng bậc**, giai đoạn sau chỉ bắt đầu khi giai đoạn trước đã hoàn tất và chốt sản phẩm đầu ra.
+- **Phù hợp & Hạn chế:** Phù hợp khi yêu cầu rất rõ ràng, ít thay đổi ngay từ đầu; kém linh hoạt khi yêu cầu thay đổi giữa chừng và hoạt động kiểm thử thường bị dồn về cuối chu kỳ phát triển.
+
+2. **V-Model (Mô hình chữ V):**
+
+- **Đặc trưng:** Là sự phát triển có cấu trúc từ mô hình tuần tự, trong đó nhánh bên trái thể hiện các giai đoạn phát triển (Phân tích yêu cầu $\rightarrow$ Thiết kế hệ thống $\rightarrow$ Thiết kế kiến trúc/chi tiết $\rightarrow$ Lập trình) và nhánh bên phải thể hiện các cấp độ kiểm thử tương ứng theo chiều đi lên (**Unit Testing $\leftrightarrow$ Component/Integration Testing $\leftrightarrow$ System Testing $\leftrightarrow$ Acceptance Testing**).
+- **Điểm mạnh cốt lõi:** Nhấn mạnh sự tương ứng trực tiếp giữa từng giai đoạn phát triển và cấp độ kiểm thử tương ứng, giúp định hướng thiết kế kiểm thử sớm dựa trên từng tầng tài liệu đặc tả/thiết kế.
+
+3. **Iterative (Mô hình lặp):**
+
+- **Đặc trưng:** Hệ thống được xây dựng và hoàn thiện qua nhiều **vòng lặp (iterations)** liên tiếp. Mỗi vòng lặp phát triển một phần tính năng hoặc hoàn thiện dần qua từng phiên bản, sau mỗi vòng lặp đều có đánh giá/kiểm thử và phản hồi để định hướng vòng lặp kế tiếp.
+- **Điểm mạnh cốt lõi:** Cho phép phát hiện rủi ro sớm qua từng vòng lặp, dễ tiếp thu phản hồi dần dần và giảm áp lực dồn toàn bộ khối lượng vào một lần bàn giao duy nhất ở cuối dự án.
+
+4. **Agile/Scrum (Mô hình linh hoạt/Khung làm việc Scrum):**
+
+- **Đặc trưng:** Phát triển gia tăng và lặp lại theo từng chu kỳ ngắn cố định gọi là **Sprint** (thường từ `1` đến `4` tuần), ưu tiên giao phần mềm hoạt động được sớm và thường xuyên, thích ứng linh hoạt với sự thay đổi của yêu cầu/thị trường, đề cao sự cộng tác liên chức năng (**Cross-functional Team**) và phản hồi liên tục.
+- **Trong Scrum:** Có các vai trò cốt lõi (**Product Owner — PO**, **Scrum Master — SM**, **Developers** — bao gồm cả thành viên làm phát triển và kiểm thử), các sự kiện (**Sprint Planning**, **Daily Scrum**, **Sprint Review**, **Sprint Retrospective**) và các hiện vật (**Product Backlog**, **Sprint Backlog**, **Increment**). Trong Sprint, hoạt động kiểm thử diễn ra liên tục song song với việc phát triển để từng **Increment** đạt tiêu chuẩn chất lượng (**Definition of Done — DoD**).
+:::
+
+1. Mỗi mô hình vòng đời phát triển phần mềm (**SDLC Model**) có cấu trúc tổ chức giai đoạn và cách thức triển khai kiểm thử riêng biệt:
+
+- **Dự án A** (Phần mềm điều khiển hệ thống phanh điện tử ô tô — đối xứng trực tiếp từng tầng đặc tả yêu cầu với Acceptance Testing, thiết kế kiến trúc với System Testing, thiết kế chi tiết thành phần với Integration/Component Testing và mã nguồn với Unit Testing): Áp dụng **V-Model (Mô hình chữ V)**.
+- **Dự án B** (Ứng dụng đặt lịch khám nha khoa — chia thành chu kỳ ngắn `2` tuần/Sprint, mỗi chu kỳ bàn giao phần chức năng dùng thử được, cập nhật Product Backlog theo phản hồi và họp Sprint Review, Sprint Retrospective): Áp dụng **Agile/Scrum**.
+- **Dự án C** (Hệ thống quản lý hồ sơ lưu trữ hành chính theo quy định cố định — đi lần lượt từng bước khép kín từ yêu cầu, thiết kế, lập trình rồi mới tập trung kiểm thử sau khi toàn bộ mã nguồn hoàn tất): Áp dụng **Waterfall (Mô hình thác nước)**.
+- **Dự án D** (Phần mềm tính toán lộ trình logistics và quản lý kho — xây dựng qua nhiều vòng lặp liên tiếp, mở rộng và hoàn thiện dần qua từng phiên bản dựa trên kết quả kiểm thử và đánh giá các vòng trước): Áp dụng **Iterative (Mô hình lặp)**.
+
+2. Dấu hiệu nhận biết đặc trưng trong từng bối cảnh
+
+- **V-Model (Dự án A):** Điểm nhận diện cốt lõi là **sự tương ứng đối xứng một-một (1-1)** giữa các hoạt động phát triển ở nhánh bên trái và các cấp độ kiểm thử ở nhánh bên phải, thường được ưu tiên trong các hệ thống yêu cầu độ an toàn và tuân thủ nghiêm ngặt (như công nghiệp ô tô, y tế, hàng không).
+- **Agile/Scrum (Dự án B):** Dấu hiệu đặc trưng là sự xuất hiện của các **Sprint ngắn cố định (`2` tuần)**, các hiện vật đặc thù (**Product Backlog**), các sự kiện kiểm tra và thích nghi (**Sprint Review**, **Sprint Retrospective**) cùng khả năng đón nhận thay đổi yêu cầu liên tục từ khách hàng.
+- **Waterfall (Dự án C):** Dấu hiệu nhận biết là **tính tuần tự khép kín** giữa các giai đoạn (giai đoạn sau chỉ bắt đầu khi giai đoạn trước hoàn tất) và hoạt động kiểm thử động tập trung ở giai đoạn cuối sau khi lập trình xong toàn bộ.
+- **Iterative (Dự án D):** Dấu hiệu nhận diện là việc **chia nhỏ quá trình phát triển thành nhiều vòng lặp (Iterations)** nối tiếp nhau; mỗi vòng lặp đều bao gồm thiết kế, lập trình, kiểm thử và đánh giá để tinh chỉnh, mở rộng dần sản phẩm qua từng phiên bản.
+
+#### Phân tích sự tương ứng giữa giai đoạn phát triển và cấp độ kiểm thử trong V-Model
+
+Một dự án xây dựng phần mềm điều khiển hệ thống kiểm soát ra vào tự động bằng thẻ từ và nhận diện khuôn mặt tại các tòa nhà văn phòng đang áp dụng **V-Model**.
+
+- Ở nhánh bên trái của mô hình chữ V, nhóm dự án thực hiện lần lượt: **Phân tích yêu cầu hệ thống (System Requirements Analysis)** $\rightarrow$ **Thiết kế kiến trúc hệ thống (System Architectural Design)** $\rightarrow$ **Thiết kế chi tiết thành phần (Component/Module Design)** $\rightarrow$ **Lập trình (Coding)**.
+- Ở nhánh bên phải, nhóm dự án triển khai các cấp độ kiểm thử tương ứng: **Unit/Component Testing**, **Integration Testing**, **System Testing** và **Acceptance Testing**.
+
+Yêu cầu:
+
+1. Hãy ghép nối từng giai đoạn ở nhánh bên trái của **V-Model** với **cấp độ kiểm thử tương ứng** ở nhánh bên phải và giải thích tại sao sự ghép nối này lại mang tính chất đối xứng theo đặc tả/thiết kế.
+2. Nếu dự án làm qua loa bước **Thiết kế chi tiết thành phần** ở nhánh bên trái, cấp độ kiểm thử nào ở nhánh bên phải sẽ gặp khó khăn lớn nhất trong việc xác định căn cứ kiểm thử và thiết kế kịch bản? Giải thích lý do.
+
+---
+
+1. Mô hình chữ V (**V-Model**) thể hiện nguyên lý **Kiểm thử sớm (Early Testing)**: mỗi giai đoạn ở nhánh bên trái tạo ra cơ sở kiểm thử (**Test Basis**) trực tiếp cho cấp độ kiểm thử tương ứng ở nhánh bên phải:
+
+| Giai đoạn phát triển (Nhánh bên trái) | Cấp độ kiểm thử tương ứng (Nhánh bên phải) | Giải thích sự tương ứng và cơ sở kiểm thử (Test Basis) |
+| --- | --- | --- |
+| **1. Phân tích yêu cầu hệ thống** *(System Requirements Analysis)* | **Acceptance Testing** *(Kiểm thử chấp nhận)* | Dựa trên tài liệu đặc tả yêu cầu nghiệp vụ/người dùng và tiêu chí chấp nhận để xác minh hệ thống đáp ứng đúng nhu cầu vận hành thực tế của tòa nhà và người dùng cuối. |
+| **2. Thiết kế kiến trúc hệ thống** *(System Architectural Design/HLD)* | **System Testing** *(Kiểm thử hệ thống)* | Dựa trên kiến trúc tổng thể hệ thống, đặc tả yêu cầu hệ thống (SRS) và yêu cầu phi chức năng để kiểm tra toàn bộ hệ thống kiểm soát ra vào đầu-cuối (kết nối đầu đọc thẻ, camera nhận diện, máy chủ). |
+| **3. Thiết kế chi tiết thành phần** *(Component/Module Design/LLD)* | **Integration Testing** *(Kiểm thử tích hợp — Component Integration)* | Dựa trên thiết kế giao diện giữa các mô-đun, cấu trúc dữ liệu trao đổi và giao thức giao tiếp để kiểm tra sự tương tác giữa mô-đun đọc thẻ từ, mô-đun nhận diện khuôn mặt và cơ sở dữ liệu phân quyền. |
+| **4. Lập trình** *(Coding/Implementation)* | **Unit/Component Testing** *(Kiểm thử đơn vị thành phần)* | Dựa trên mã nguồn và đặc tả chi tiết từng hàm/lớp để kiểm tra logic nội tại của từng đơn vị mã nguồn riêng lẻ trước khi ghép nối. |
+
+*(Lưu ý: Tùy theo cách phân tầng chi tiết của từng tài liệu V-Model, **Thiết kế chi tiết thành phần** cũng là cơ sở trực tiếp cho **Unit/Component Testing**, trong khi **Thiết kế kiến trúc/giao diện mô-đun** là cơ sở cho **Integration Testing**).*
+
+2. Nếu dự án làm qua loa bước **Thiết kế chi tiết thành phần** (và thiết kế giao diện chi tiết giữa các thành phần) ở nhánh bên trái, thì ở nhánh bên phải:
+
+* **Unit/Component Testing** và **Integration Testing** sẽ gặp khó khăn lớn nhất trong việc xác định căn cứ kiểm thử (**Test Basis**) và thiết kế kịch bản.
+* **Lý do:** Khi thiếu tài liệu thiết kế chi tiết quy định rõ đầu vào, đầu ra, kiểu dữ liệu, điều kiện biên, mã lỗi trả về và giao thức trao đổi giữa các mô-đun, người viết kiểm thử không có chuẩn đối chiếu khách quan để biết hành vi như thế nào là đúng hay sai. Lập trình viên và kiểm thử viên buộc phải tự suy đoán logic, dẫn đến nguy cơ bỏ sót các trường hợp ngoại lệ hoặc viết kịch bản kiểm thử lệch nhau giữa các thành phần.
+
+#### Vận dụng tư duy Agile/Scrum vào quy trình kiểm thử trong từng Sprint
+
+Bạn là thành viên tham gia kiểm thử trong một nhóm **Scrum** (`Sprint` kéo dài `2` tuần) phát triển ứng dụng quản lý chi tiêu nhóm cho bạn bè và gia đình.
+
+- Trong **Sprint Planning**, nhóm thống nhất đưa vào **Sprint Backlog** hạng mục (**User Story**): *"Người dùng có thể tạo nhóm chi tiêu, thêm thành viên qua email, ghi nhận khoản chi chia đều hoặc chia theo tỷ lệ phần trăm và xem số dư nợ/phải thu của từng người."*
+- Nhóm đã thống nhất **Definition of Done (DoD)** cho mỗi User Story gồm: mã nguồn được kiểm tra chéo (Code Review), có Unit Test đạt chuẩn, đã kiểm thử chức năng và các điều kiện biên/ngoại lệ trên môi trường test, không còn lỗi mức độ cao/trung bình chưa xử lý và đã cập nhật tài liệu cần thiết.
+- Đến ngày thứ `8` của Sprint (còn `2` ngày nữa là kết thúc Sprint), lập trình viên mới bàn giao tính năng "Chia theo tỷ lệ phần trăm" nhưng vẫn còn lỗi làm tròn số khi tổng tỷ lệ phần trăm không bằng `100%`.
+
+Yêu cầu:
+
+1. Dựa trên **Definition of Done (DoD)** của nhóm, User Story này có được coi là **Done** để đưa vào **Increment** bàn giao tại **Sprint Review** cuối Sprint hay không? Vì sao?
+2. Trong bối cảnh **Agile/Scrum**, hãy nêu vai trò của các sự kiện như **Daily Scrum** và **Sprint Retrospective** đối với việc phối hợp kiểm thử và cải tiến chất lượng qua các Sprint.
+
+---
+
+1. Đánh giá trạng thái của User Story theo Definition of Done (DoD)
+
+Dựa trên **Definition of Done (DoD)** mà nhóm Scrum đã thống nhất, User Story này **KHÔNG được coi là Done** và **không đủ điều kiện đưa vào Increment** để bàn giao tại **Sprint Review** cuối Sprint.
+
+- Trong **Scrum**, **Definition of Done (DoD)** là cam kết chất lượng chính thức và minh bạch đối với **Increment** (phần tăng trưởng sản phẩm). Một hạng mục trong **Sprint Backlog** chỉ được coi là hoàn thành (Done) khi thỏa mãn đầy đủ mọi tiêu chí trong DoD.
+- Trong tình huống này, chức năng "Chia theo tỷ lệ phần trăm" mới bàn giao vào ngày thứ `8`, chưa hoàn tất kiểm thử đầy đủ các điều kiện biên/ngoại lệ và vẫn đang tồn tại lỗi nghiệp vụ tính toán (làm tròn số khi tổng tỷ lệ phần trăm khác `100%`). Do đó, hạng mục này vi phạm trực tiếp tiêu chí *"đã kiểm thử chức năng và các điều kiện biên/ngoại lệ, không còn lỗi mức độ cao/trung bình chưa xử lý"* trong DoD.
+- Nếu chưa kịp sửa và kiểm thử lại hoàn chỉnh trước khi kết thúc Sprint, nhóm cần minh bạch trạng thái với **Product Owner (PO)** để đưa phần việc chưa hoàn thành quay lại **Product Backlog** và xem xét ưu tiên lại cho Sprint tiếp theo, tuyệt đối không hạ thấp tiêu chuẩn chất lượng của DoD.
+
+2. Vai trò của Daily Scrum và Sprint Retrospective đối với kiểm thử và chất lượng
+
+**Daily Scrum (Họp đứng hằng ngày — tối đa 15 phút):**
+
+- Giúp đồng bộ tiến độ kiểm thử và phát triển theo từng ngày trong Sprint, phát hiện sớm các điểm nghẽn (**impediments**) như chậm bàn giao tính năng để kiểm thử (như việc dồn sang ngày thứ `8` của Sprint), thiếu môi trường test hoặc cần làm rõ tiêu chí chấp nhận (**Acceptance Criteria**) với PO ngay lập tức.
+- Tạo sự phối hợp chặt chẽ giữa thành viên lập trình và thành viên kiểm thử để chia nhỏ công việc, bàn giao kiểm thử cuốn chiếu từng phần thay vì dồn ứ vào hai ngày cuối Sprint.
+
+**Sprint Retrospective (Họp cải tiến cuối Sprint):**
+
+- Là dịp để cả nhóm cùng nhìn lại quy trình làm việc, sự phối hợp giữa phát triển và kiểm thử, công cụ và chất lượng trong Sprint vừa qua.
+- Từ sự cố bàn giao muộn vào ngày thứ `8` và lỗi làm tròn tỷ lệ phần trăm, nhóm có thể thống nhất các hành động cải tiến cụ thể cho Sprint sau (ví dụ: quy định chia nhỏ User Story hơn, bàn giao kiểm thử sớm từ giữa Sprint, bổ sung kiểm thử tự động cho các công thức chia tiền và rà soát kỹ điều kiện biên ngay từ buổi làm rõ yêu cầu).
+
+#### Lựa chọn và so sánh mô hình phát triển theo đặc điểm thay đổi yêu cầu và rủi ro
+
+Bạn là người tư vấn quy trình cho hai dự án phần mềm có đặc thù trái ngược nhau:
+
+- **Dự án 1:** Phát triển một nền tảng mạng xã hội/ứng dụng đặt dịch vụ tại nhà cho thị trường tiêu dùng mới, nơi hành vi người dùng và các tính năng ưu tiên có thể thay đổi liên tục sau từng đợt ra mắt và phản hồi thị trường.
+- **Dự án 2:** Xây dựng phần mềm quản lý hồ sơ đấu thầu và tính toán chi phí xây dựng hạ tầng theo bộ quy định pháp luật và định mức kỹ thuật cố định, được quy định rõ ràng từ đầu trong hợp đồng dự án.
+
+Yêu cầu:
+
+1. Hãy lập bảng so sánh giữa **Waterfall** và **Agile/Scrum** theo **4 tiêu chí**: (a) Khả năng thích ứng khi yêu cầu thay đổi, (b) Chu kỳ bàn giao sản phẩm có thể sử dụng được, (c) Cách thức lập kế hoạch và kiểm thử, (d) Mức độ phù hợp với **Dự án 1** và **Dự án 2**.
+2. Dựa trên bảng so sánh, hãy tư vấn mô hình phù hợp nhất cho từng dự án (`Dự án 1` và `Dự án 2`) và giải thích lý do.
+
+---
+
+1. Bảng so sánh giữa Waterfall và Agile/Scrum
+
+| Tiêu chí so sánh | Waterfall (Mô hình thác nước) | Agile/Scrum (Mô hình linh hoạt) |
+| --- | --- | --- |
+| **(a) Khả năng thích ứng khi yêu cầu thay đổi** | **Thấp/Kém linh hoạt.** Yêu cầu được chốt cố định ở giai đoạn đầu; việc thay đổi yêu cầu ở các giai đoạn sau thường đòi hỏi quy trình phê duyệt phức tạp, tốn kém chi phí và dễ làm trễ toàn bộ kế hoạch. | **Rất cao.** Chào đón sự thay đổi yêu cầu ngay cả ở giai đoạn muộn thông qua việc cập nhật và sắp xếp lại độ ưu tiên trong **Product Backlog** trước mỗi Sprint. |
+| **(b) Chu kỳ bàn giao sản phẩm sử dụng được** | **Bàn giao một lần duy nhất ở cuối dự án** sau khi toàn bộ các giai đoạn phân tích, thiết kế, lập trình và kiểm thử hoàn tất. | **Bàn giao liên tục và gia tăng theo từng chu kỳ ngắn (Sprint từ `1 - 4` tuần)**; sau mỗi Sprint đều có một **Increment** hoạt động được và đạt chuẩn chất lượng. |
+| **(c) Cách thức lập kế hoạch và kiểm thử** | Lập kế hoạch tổng thể chi tiết ngay từ đầu; kiểm thử động chủ yếu thực hiện ở một giai đoạn riêng biệt sau khi lập trình xong toàn bộ hệ thống. | Lập kế hoạch thích ứng theo từng Sprint; kiểm thử diễn ra liên tục và song song với lập trình trong mọi Sprint, kết hợp chặt chẽ kiểm thử hồi quy tự động và phối hợp liên chức năng. |
+| **(d) Mức độ phù hợp với Dự án 1 và Dự án 2** | Phù hợp với **Dự án 2** (yêu cầu pháp lý và định mức kỹ thuật cố định, ít biến động). | Phù hợp với **Dự án 1** (thị trường tiêu dùng mới, hành vi người dùng và tính năng ưu tiên biến động liên tục). |
+
+2. Tư vấn mô hình phù hợp nhất cho từng dự án
+
+**Đối với Dự án 1 (Nền tảng mạng xã hội/ứng dụng đặt dịch vụ tại nhà cho thị trường tiêu dùng mới):**
+
+* **Mô hình tư vấn:** **Agile/Scrum**.
+* **Lý do:** Thị trường tiêu dùng mới có mức độ bất định cao, nhu cầu người dùng thay đổi nhanh sau mỗi lần trải nghiệm thực tế. Agile/Scrum cho phép đội ngũ tung ra phiên bản sản phẩm khả dụng tối thiểu (**MVP**) sớm qua các Sprint ngắn, thu thập phản hồi thực tế từ người dùng tại **Sprint Review** và liên tục điều chỉnh tính năng ưu tiên ở Sprint kế tiếp mà không bị trói buộc bởi một bản kế hoạch cứng nhắc từ đầu.
+
+
+**Đối với Dự án 2 (Phần mềm quản lý hồ sơ đấu thầu và tính toán chi phí xây dựng hạ tầng theo quy định pháp luật cố định):**
+
+- **Mô hình tư vấn:** **Waterfall** *(hoặc **V-Model** để tăng cường tính đối xứng kiểm thử theo từng tầng đặc tả)*.
+- **Lý do:** Toàn bộ quy tắc nghiệp vụ, công thức tính toán định mức và quy định pháp lý đã được xác định rõ ràng, ổn định ngay trong hợp đồng từ đầu dự án và ít có khả năng thay đổi giữa chừng. Việc áp dụng quy trình tuần tự có cấu trúc rõ ràng giúp lập kế hoạch nguồn lực chính xác, dễ kiểm soát hồ sơ nghiệm thu theo từng mốc hợp đồng và đảm bảo tính tuân thủ cao.
+
+## Software Testing Life Cycle (STLC)
+
+### Standard Stages of a Testing Process
+
+#### Nhận diện giai đoạn STLC và Sản phẩm đầu ra (Deliverables)
+
+Trong một dự án xây dựng hệ thống **Quản lý đặt lịch và thanh toán học phí cho trung tâm ngoại ngữ**, đội ngũ kiểm thử đang triển khai các hoạt động sau đây:
+
+- **Hoạt động 1:** Chuyên viên kiểm thử đọc tài liệu đặc tả yêu cầu tính năng "Giảm học phí khi đăng ký sớm trước ngày khai giảng 15 ngày và đóng theo khóa 3 tháng", nhận thấy tài liệu chưa nêu rõ cách xử lý khi học viên chuyển sang lớp khác sau khi đã đóng tiền, nên ghi nhận câu hỏi gửi BA và lập bảng ước lượng thời gian, nhân sự, tiêu chí ra quyết định phát hành cho toàn bộ đợt kiểm thử.
+- **Hoạt động 2:** Kiểm thử viên xây dựng danh sách các điều kiện kiểm thử (như ngày đăng ký trước mốc 15 ngày, đúng mốc 15 ngày, sau mốc 15 ngày; gói 1 tháng vs. 3 tháng; học viên cũ vs. học viên mới), sau đó viết chi tiết từng bộ dữ liệu đầu vào, các bước thực hiện và kết quả kỳ vọng cho từng kịch bản.
+- **Hoạt động 3:** Sau khi kết thúc đợt kiểm thử phiên bản `v1.0`, nhóm kiểm thử đối chiếu kết quả thực tế với tiêu chí kết thúc đã thống nhất, lập báo cáo tổng kết chất lượng gửi Quản lý dự án (PM) và Product Owner (PO), lưu trữ bộ kịch bản kiểm thử, dữ liệu mẫu và báo cáo lỗi vào kho tài liệu chung, đồng thời họp rút kinh nghiệm về việc dữ liệu test bị trùng lặp ở chu kỳ này.
+- **Hoạt động 4:** Kỹ sư kiểm thử phối hợp với đội hạ tầng cài đặt bản dựng phần mềm lên máy chủ kiểm thử, nạp bộ dữ liệu học viên và khóa học mẫu, cấu hình tài khoản người dùng thử và kiểm tra kết nối tới cổng thanh toán thử nghiệm (Sandbox) trước khi chính thức chạy hàng loạt kịch bản.
+- **Hoạt động 5:** Kiểm thử viên chạy các kịch bản tính học phí và thanh toán trên môi trường test, phát hiện khi áp dụng đồng thời ưu đãi học viên cũ và ưu đãi đăng ký sớm thì hệ thống giảm trừ hai lần vượt mức trần quy định; kiểm thử viên ghi nhận báo cáo lỗi, theo dõi lập trình viên sửa lỗi và chạy lại kịch bản sau khi có bản vá.
+
+Yêu cầu:
+
+1. Hãy sắp xếp 5 hoạt động trên (từ `1` đến `5`) theo đúng trình tự chuẩn của một chu kỳ **STLC**.
+2. Nêu rõ tên gọi **Giai đoạn STLC** và các **Sản phẩm đầu ra (Deliverables)** tiêu biểu tương ứng với từng hoạt động.
+
+---
+
+::: info INFO
+**STLC (Software Testing Life Cycle — Vòng đời kiểm thử phần mềm)** là chuỗi các giai đoạn có cấu trúc được thực hiện một cách có hệ thống nhằm đánh giá chất lượng sản phẩm phần mềm, phát hiện khiếm khuyết và cung cấp thông tin hỗ trợ ra quyết định. Tùy theo giáo trình hoặc khung quy trình doanh nghiệp, **STLC** thường được chia thành các giai đoạn chuẩn sau:
+
+1. **Phân tích yêu cầu và Lập kế hoạch kiểm thử (Requirement Analysis & Test Planning):**
+
+- Đọc và phân tích tài liệu đặc tả yêu cầu (**SRS**, **BRD**, **User Stories**...) để xác định phạm vi kiểm thử, đánh giá khả năng kiểm thử được (**Testability**), nhận diện rủi ro chất lượng sớm và đặt câu hỏi làm rõ các điểm mơ hồ.
+- Xây dựng **Kế hoạch kiểm thử (Test Plan)**: xác định mục tiêu, phạm vi (trong phạm vi/ngoài phạm vi), chiến lược/cách tiếp cận, phân công nhân sự, lịch trình, tiêu chí bắt đầu (**Entry Criteria**) và tiêu chí kết thúc (**Exit Criteria**).
+
+2. **Phân tích và Thiết kế kiểm thử (Test Analysis & Test Design):**
+
+- **Test Analysis:** Phân tích cơ sở kiểm thử (**Test Basis**) để xác định **những gì cần kiểm thử** — tức là các điều kiện kiểm thử (**Test Conditions**) và xếp hạng ưu tiên theo rủi ro.
+- **Test Design:** Chuyển hóa các điều kiện kiểm thử thành **kịch bản kiểm thử chi tiết (Test Cases/Test Scripts)**, xác định **dữ liệu kiểm thử (Test Data)** và thiết kế cấu trúc **môi trường/hạ tầng kiểm thử** cần thiết (bao gồm cả việc thiết lập **Ma trận truy vết yêu cầu — RTM — Requirements Traceability Matrix**).
+
+3. **Thiết lập môi trường kiểm thử (Test Environment Setup):**
+
+- Chuẩn bị, cài đặt và cấu hình phần cứng, phần mềm, hệ điều hành, cơ sở dữ liệu, biến cấu hình, dữ liệu mẫu và các công cụ/dịch vụ giả lập (như **Mock/Stub/Virtualization** nếu cần) để tạo môi trường kiểm thử ổn định.
+- Thực hiện kiểm tra tính sẵn sàng của môi trường (**Environment Readiness Check**/**Smoke Check** hạ tầng) trước khi thực thi hàng loạt.
+
+4. **Thực thi kiểm thử (Test Execution):**
+
+- Chạy các **Test Cases/Test Scripts** theo kế hoạch và mức độ ưu tiên; ghi nhận kết quả thực tế (**Actual Results**) và đối chiếu với kết quả kỳ vọng (**Expected Results**).
+- Khi có sai lệch, lập **Báo cáo lỗi (Defect/Bug Report)** kèm thông tin tái hiện, dữ liệu, nhật ký/ảnh chụp màn hình; sau khi lập trình viên sửa lỗi, thực hiện **Kiểm thử lại (Confirmation Testing/Re-testing)** và **Kiểm thử hồi quy (Regression Testing)**, đồng thời cập nhật trạng thái trên **RTM**.
+
+5. **Đóng kiểm thử (Test Closure):**
+
+- Đánh giá mức độ hoàn thành so với các tiêu chí kết thúc (**Exit Criteria**) đã đặt ra; lập **Báo cáo tổng kết kiểm thử (Test Summary Report)** gửi các bên liên quan.
+- Lưu trữ và bàn giao các tài sản kiểm thử (**Testware** — Test Plan, Test Cases, Test Data, Logs, Defect Reports) cho các chu kỳ sau hoặc giai đoạn bảo trì; tổng kết số liệu đo lường (**Metrics**) và bài học kinh nghiệm (**Lessons Learned**) để cải tiến quy trình.
+:::
+
+1. Sắp xếp 5 hoạt động theo đúng trình tự chuẩn của một chu kỳ STLC
+
+**Hoạt động 1 $\rightarrow$ Hoạt động 2 $\rightarrow$ Hoạt động 4 $\rightarrow$ Hoạt động 5 $\rightarrow$ Hoạt động 3**.
+
+2. Tên gọi giai đoạn STLC và Sản phẩm đầu ra (Deliverables) tương ứng
+
+| Thứ tự | Hoạt động | Giai đoạn STLC | Sản phẩm đầu ra (Deliverables) tiêu biểu |
+| --- | --- | --- | --- |
+| **1** | **Hoạt động 1** (Đọc tài liệu đặc tả ưu đãi học phí, ghi câu hỏi làm rõ cho BA, ước lượng nguồn lực và tiêu chí ra quyết định phát hành) | **Phân tích yêu cầu và Lập kế hoạch kiểm thử** *(Requirement Analysis & Test Planning)* | - **Kế hoạch kiểm thử (Test Plan)** (phạm vi, lịch trình, nguồn lực, Entry/Exit Criteria)<br>- Danh sách câu hỏi làm rõ yêu cầu/đánh giá tính kiểm thử được (**Testability Review**)<br>- Đánh giá rủi ro chất lượng ban đầu |
+| **2** | **Hoạt động 2** (Liệt kê các điều kiện kiểm thử về ngày đăng ký, gói khóa học, loại học viên; viết chi tiết dữ liệu, bước chạy và kết quả kỳ vọng) | **Phân tích và Thiết kế kiểm thử** *(Test Analysis & Test Design)* | - Danh sách **Điều kiện kiểm thử (Test Conditions)**<br>- Bộ **Kịch bản kiểm thử chi tiết (Test Cases/Test Scripts)** và **Dữ liệu kiểm thử (Test Data)**<br>- **Ma trận truy vết yêu cầu (RTM)** (nếu có lập) |
+| **3** | **Hoạt động 4** (Cài bản dựng lên máy chủ test, nạp dữ liệu học viên/khóa học mẫu, cấu hình tài khoản thử và kiểm tra kết nối cổng thanh toán Sandbox) | **Thiết lập môi trường kiểm thử** *(Test Environment Setup)* | - **Môi trường kiểm thử (Test Environment)** đã cấu hình hoàn chỉnh và sẵn sàng<br>- Dữ liệu kiểm thử mẫu đã được nạp<br>- Biên bản / danh sách kiểm tra tính sẵn sàng của môi trường (**Environment Readiness Check**) |
+| **4** | **Hoạt động 5** (Chạy các kịch bản tính học phí và thanh toán, phát hiện lỗi giảm trừ trùng vượt mức trần, ghi báo cáo lỗi, theo dõi sửa và chạy lại) | **Thực thi kiểm thử** *(Test Execution)* | - Kết quả thực thi kiểm thử (**Test Execution Results / Logs**)<br>- **Báo cáo lỗi (Defect / Bug Reports)**<br>- Kết quả **Kiểm thử lại (Confirmation Testing)** và **Kiểm thử hồi quy (Regression Testing)**<br>- Cập nhật trạng thái trên **RTM** |
+| **5** | **Hoạt động 3** (Đối chiếu kết quả với tiêu chí kết thúc, lập báo cáo tổng kết chất lượng, lưu trữ tài sản kiểm thử và họp rút kinh nghiệm) | **Đóng kiểm thử** *(Test Closure)* | - **Báo cáo tổng kết kiểm thử (Test Summary Report)**<br>- Kho lưu trữ / bàn giao tài sản kiểm thử (**Testware**)<br>- Biên bản đánh giá **Exit Criteria** và bài học kinh nghiệm (**Lessons Learned**) |
+
+#### Phân tích sự liên kết từ Test Basis đến Test Conditions và Test Cases
+
+Một ứng dụng **Thuê xe máy tự lái theo ngày** có quy định nghiệp vụ như sau:
+
+- Khách hàng phải từ `21` tuổi trở lên và có giấy phép lái xe hợp lệ.
+- Giá thuê cơ bản là `150.000 VNĐ/ngày`; nếu thuê từ `7` ngày liên tục trở lên, áp dụng mức ưu đãi `120.000 VNĐ/ngày` cho toàn bộ số ngày thuê.
+- Tiền đặt cọc xe là `2.000.000 VNĐ` (hoặc miễn đặt cọc nếu khách hàng đã hoàn tất xác thực định danh nâng cao và có lịch sử thuê xe hoàn hảo trên `3` lần).
+
+Một kiểm thử viên mới vào dự án viết thẳng các câu Test Case rời rạc theo cảm tính mà không phân tích điều kiện kiểm thử trước, dẫn đến tình trạng bỏ sót các trường hợp kết hợp giữa tuổi/giấy phép lái xe với điều kiện miễn đặt cọc và mốc thuê `7` ngày.
+
+Yêu cầu:
+
+1. Xác định **Tài liệu căn cứ kiểm thử (Test Basis)** của quy tắc nghiệp vụ trên, sau đó liệt kê các **Điều kiện kiểm thử (Test Conditions)** cốt lõi cần có trước khi viết Test Case chi tiết.
+2. Từ các điều kiện kiểm thử đã liệt kê, hãy viết **3 kịch bản kiểm thử chi tiết (Test Cases)** (nêu rõ *ID/Tên kịch bản*, *Điều kiện tiên quyết & Dữ liệu đầu vào*, *Các bước thực hiện*, *Kết quả kỳ vọng*) bao phủ các nhánh nghiệp vụ và giá trị biên quan trọng.
+3. Giải thích tại sao việc tách bạch bước xác định **Test Conditions** trước khi viết **Test Cases** chi tiết lại giúp tránh bỏ sót trường hợp và dễ bảo trì tài liệu kiểm thử khi quy tắc nghiệp vụ thay đổi.
+
+---
+
+1. Tài liệu căn cứ kiểm thử (Test Basis) và các Điều kiện kiểm thử (Test Conditions) cốt lõi
+
+**Tài liệu căn cứ kiểm thử (Test Basis):** Tài liệu đặc tả yêu cầu phần mềm (**SRS**), tài liệu quy tắc nghiệp vụ (**Business Rules**), đặc tả luồng thuê xe và chính sách giá/đặt cọc của ứng dụng thuê xe máy tự lái.
+
+**Các điều kiện kiểm thử (Test Conditions) cốt lõi:**
+
+- *Điều kiện về độ tuổi người thuê:* Dưới `21` tuổi (không đủ điều kiện), đúng `21` tuổi (giá trị biên hợp lệ), trên `21` tuổi.
+- *Điều kiện về giấy phép lái xe:* Có giấy phép lái xe hợp lệ, không có hoặc giấy phép lái xe không hợp lệ/hết hạn.
+- *Điều kiện về thời gian thuê (mốc `7` ngày liên tục):* Thuê dưới `7` ngày (ví dụ `1` ngày, `6` ngày — áp dụng giá `150.000 VNĐ/ngày`), thuê đúng `7` ngày (giá trị biên — áp dụng ưu đãi `120.000 VNĐ/ngày`), thuê trên `7` ngày (ví dụ `8` ngày — áp dụng `120.000 VNĐ/ngày`).
+- *Điều kiện về tiền đặt cọc (`2.000.000 VNĐ` vs. miễn đặt cọc):* Đã xác thực định danh nâng cao + số lần thuê hoàn hảo lớn hơn `3` (ví dụ `4` lần) $\rightarrow$ được miễn đặt cọc; đạt ngưỡng biên `3` lần hoặc chưa xác thực định danh nâng cao $\rightarrow$ vẫn phải đặt cọc `2.000.000 VNĐ`.
+- *Điều kiện về tính đúng đắn phép tính tổng tiền:* Tổng tiền thuê theo số ngày và đơn giá áp dụng đúng cho toàn bộ số ngày thuê (kết hợp với tiền cọc nếu có).
+
+2. Ba kịch bản kiểm thử chi tiết (Test Cases) tiêu biểu
+
+**Kịch bản TC-01 (Đủ điều kiện thuê, biên `7` ngày ưu đãi và được miễn đặt cọc):**
+
+- *Điều kiện tiên quyết & Dữ liệu đầu vào:* Khách hàng `25` tuổi, có giấy phép lái xe hợp lệ, đã hoàn tất xác thực định danh nâng cao và có `4` lần thuê xe hoàn hảo trước đó; chọn thuê xe liên tục trong `7` ngày (đơn giá chuẩn `150.000 VNĐ/ngày`, mức ưu đãi từ `7` ngày trở lên là `120.000 VNĐ/ngày`).
+- *Các bước thực hiện:* Đăng nhập tài khoản khách hàng; chọn xe và nhập thời gian thuê là `7` ngày liên tục; kiểm tra thông tin điều kiện thuê, tiền thuê và tiền đặt cọc trên màn hình xác nhận đơn thuê.
+- *Kết quả kỳ vọng:* Hệ thống cho phép đặt thuê, áp dụng đơn giá `120.000 VNĐ/ngày` cho cả `7` ngày (tổng tiền thuê là `840.000 VNĐ`) và hiển thị mức đặt cọc là `0 VNĐ` (được miễn đặt cọc).
+
+**Kịch bản TC-02 (Biên `6` ngày chưa hưởng ưu đãi và chưa đủ điều kiện miễn đặt cọc):**
+
+- *Điều kiện tiên quyết & Dữ liệu đầu vào:* Khách hàng `21` tuổi (biên tuổi hợp lệ), có giấy phép lái xe hợp lệ, đã xác thực định danh nâng cao nhưng mới có `3` lần thuê xe hoàn hảo (chưa vượt quá `3` lần); chọn thuê xe liên tục trong `6` ngày.
+- *Các bước thực hiện:* Đăng nhập tài khoản khách hàng; chọn xe và thiết lập thời gian thuê `6` ngày liên tục; kiểm tra đơn giá ngày, tổng tiền thuê và số tiền đặt cọc.
+- *Kết quả kỳ vọng:* Hệ thống cho phép đặt thuê, áp dụng đơn giá cơ bản `150.000 VNĐ/ngày` cho cả `6` ngày (tổng tiền thuê là `900.000 VNĐ`) và yêu cầu tiền đặt cọc là `2.000.000 VNĐ` do số lần thuê hoàn hảo chưa vượt quá `3` lần.
+
+**Kịch bản TC-03 (Luồng từ chối do không đáp ứng điều kiện độ tuổi hoặc giấy phép lái xe):**
+
+- *Điều kiện tiên quyết & Dữ liệu đầu vào:* Khách hàng `20` tuổi (nhỏ hơn `21` tuổi) hoặc khách hàng đủ `21` tuổi nhưng chưa có/không hợp lệ giấy phép lái xe.
+- *Các bước thực hiện:* Đăng nhập tài khoản khách hàng; chọn xe, nhập thời gian thuê và thực hiện bước kiểm tra điều kiện / xác nhận đặt thuê.
+- *Kết quả kỳ vọng:* Hệ thống từ chối cho phép hoàn tất đặt thuê xe tự lái và hiển thị thông báo lý do rõ ràng (chưa đủ `21` tuổi hoặc thiếu giấy phép lái xe hợp lệ).
+
+3. Lý do tách bạch bước xác định Test Conditions trước khi viết Test Cases chi tiết
+
+- **Tránh bỏ sót trường hợp và trùng lặp rời rạc:** Liệt kê đầy đủ các **Test Conditions** (và sự kết hợp của chúng) giúp người kiểm thử nhìn thấy bức tranh bao phủ tổng thể trước khi sa đà vào viết từng bước thao tác cụ thể, từ đó phát hiện sớm các tổ hợp điều kiện như tuổi/giấy phép lái xe đi kèm mốc `7` ngày hay ngưỡng `3` lần thuê.
+- **Dễ bảo trì khi yêu cầu thay đổi:** Khi quy tắc nghiệp vụ thay đổi (ví dụ: hạ độ tuổi từ `21` xuống `20` hoặc đổi ngưỡng miễn cọc từ `3` lần sang `5` lần), việc đã có danh sách **Test Conditions** và ánh xạ rõ ràng tới **Test Cases** giúp xác định nhanh các kịch bản chịu ảnh hưởng để cập nhật chính xác mà không phải rà soát lại toàn bộ tài liệu từ đầu.
+
+#### Xử lý sự cố ở giai đoạn Thiết lập môi trường (Test Environment Setup) và Thực thi (Test Execution)
+
+Trong một dự án phát triển hệ thống **Đặt lịch hẹn làm hồ sơ căn cước/dịch vụ hành chính**, lịch trình dự kiến dành `5` ngày cho giai đoạn **Test Execution**. Tuy nhiên:
+
+- Sang ngày thứ `1` của Test Execution, khi mở môi trường kiểm thử, Tester phát hiện dịch vụ gửi mã OTP xác thực qua tin nhắn chưa được cấu hình trên môi trường test, tài khoản quản trị viên bị khóa do cấu hình sai chính sách mật khẩu, và dữ liệu quận/huyện/phường xã còn thiếu các đơn vị hành chính mới cập nhật.
+- Đến ngày thứ `3`, một số kịch bản kiểm thử bị chuyển sang trạng thái **Blocked** (bị chặn chưa thể chạy) vì phụ thuộc vào luồng OTP, trong khi các luồng khác bắt đầu ghi nhận lỗi **Failed** và được lập trình viên sửa dần.
+
+Yêu cầu:
+
+1. Phân tích những thiếu sót ở giai đoạn **Test Environment Setup** đã gây ảnh hưởng trực tiếp như thế nào đến giai đoạn **Test Execution** và tiến độ `5` ngày của dự án.
+2. Trong giai đoạn **Test Execution**, bạn sẽ phân loại và xử lý các kịch bản theo trạng thái **Passed**, **Failed**, **Blocked** và hoạt động **Confirmation Testing/Regression Testing** như thế nào để báo cáo tiến độ minh bạch cho Trưởng nhóm kiểm thử (Test Lead) và PM?
+
+---
+
+1. **Test Environment Setup** là nền tảng để **Test Execution** diễn ra trơn tru. Việc dịch vụ gửi mã OTP chưa cấu hình, tài khoản quản trị bị khóa do chính sách mật khẩu sai và dữ liệu hành chính (quận/huyện/phường xã) thiếu cập nhật mới đã tác động trực tiếp đến giai đoạn thực thi như sau:
+
+* **Làm phát sinh hàng loạt kịch bản ở trạng thái `Blocked` ngay từ những ngày đầu:** Các luồng phụ thuộc vào xác thực OTP hoặc dữ liệu địa giới hành chính mới không thể thực hiện trọn vẹn, khiến tiến độ thực thi thực tế bị đình trệ dù kịch bản đã được thiết kế sẵn.
+* **Tiêu tốn thời gian điều tra lỗi môi trường và làm lệch bức tranh chất lượng ban đầu:** Tester mất thời gian xác minh xem lỗi xuất phát từ mã nguồn ứng dụng hay từ cấu hình/dữ liệu môi trường chưa sẵn sàng, làm giảm số lượng kịch bản có thể chạy hoàn chỉnh trong quỹ thời gian `5` ngày.
+* **Đẩy áp lực sửa lỗi và kiểm thử lại (Re-testing / Regression) dồn về cuối đợt:** Khi môi trường được sửa muộn, các luồng bị chặn mới bắt đầu được chạy và phát hiện lỗi muộn hơn, làm thu hẹp khoảng thời gian kiểm thử lại và kiểm thử hồi quy trước khi chốt kết quả.
+
+2. Phân loại, xử lý trạng thái và báo cáo minh bạch trong Test Execution
+
+Trong giai đoạn **Test Execution**, cần phân loại rõ trạng thái và xử lý nhất quán từng nhóm:
+
+* **Passed:** Kịch bản chạy hoàn chỉnh trên môi trường hợp lệ, kết quả thực tế khớp với kết quả kỳ vọng; ghi nhận kết quả và cập nhật độ bao phủ.
+* **Failed:** Kết quả thực tế sai lệch so với kết quả kỳ vọng (do khiếm khuyết phần mềm); lập **Defect Report** đầy đủ (môi trường, bước tái hiện, dữ liệu đầu vào, kết quả thực tế vs. kỳ vọng, log/ảnh chụp màn hình), gắn mức độ nghiêm trọng/ưu tiên và chuyển cho đội phát triển xử lý.
+* **Blocked:** Kịch bản không thể thực thi do vướng mắc phụ thuộc bên ngoài hoặc môi trường/dữ liệu chưa sẵn sàng (như thiếu cấu hình OTP hoặc dữ liệu địa chính mới); ghi nhận rõ nguyên nhân chặn, gắn người/bộ phận phụ trách xử lý và tách bạch khỏi số lượng `Failed` để không làm sai lệch đánh giá lỗi phần mềm.
+* **Confirmation Testing (Re-testing) & Regression Testing:** Khi lập trình viên thông báo đã sửa xong lỗi của các kịch bản `Failed`, thực hiện **Confirmation Testing** để xác minh lỗi đó đã hết; đồng thời thực hiện **Regression Testing** trên các chức năng liên quan/hiện có để đảm bảo bản sửa không gây lỗi mới.
+
+Khi báo cáo cho **Test Lead** và **PM**, cần trình bày tách bạch: tổng số Test Case, số lượng đã thực thi (`Passed` + `Failed`), số lượng chưa thể chạy do `Blocked` (kèm nguyên nhân môi trường/phụ thuộc cụ thể), số lượng lỗi mở theo mức độ nghiêm trọng và tỷ lệ hoàn thành **Confirmation/Regression Testing**, giúp Test Lead và PM có bức tranh trung thực để điều phối xử lý điểm nghẽn và đánh giá rủi ro tiến độ.
+
+
 
 # Testing Levels and Testing Types
 
@@ -585,7 +894,7 @@ Yêu cầu:
 1. Với vai trò là người rà soát kế hoạch kiểm thử đơn vị, bạn hãy liệt kê **ít nhất 6 kịch bản kiểm thử đơn vị (Unit Test Cases)** quan trọng cần có để bao phủ các nhánh điều kiện và giá trị biên của quy tắc chiết khấu/phí giao hàng trên.
 2. Tại sao khi viết Unit Test cho hàm tính tiền này, lập trình viên thường dùng **Mock Object** cho `ExchangeRateService` thay vì gọi trực tiếp đến dịch vụ quy đổi tỷ giá thật trên mạng internet? Hãy giải thích lợi ích của việc cô lập sự phụ thuộc này.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 ::: info INFO
 **Unit Testing (Kiểm thử đơn vị/Component Testing)** là cấp độ kiểm thử đầu tiên trong vòng đời kiểm thử động (Dynamic Testing), tập trung đánh giá các thành phần nhỏ nhất có thể kiểm thử độc lập được của hệ thống.
@@ -637,7 +946,7 @@ Trong giai đoạn phát triển, lập trình viên A đã viết đầy đủ 
 1. Phân tích tại sao **Vấn đề 1** và **Vấn đề 2** đã vượt qua được vòng Unit Test của lập trình viên A mà không bị phát hiện sớm? Điều này phản ánh đặc điểm gì của Unit Testing trong hệ thống các cấp độ kiểm thử?
 2. **Vấn đề 3** cho thấy lập trình viên A đã bỏ sót điểm nào ngay trong chính phạm vi Unit Testing của mình?
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Lý do Vấn đề 1 và Vấn đề 2 vượt qua Unit Test và đặc điểm phản ánh của Unit Testing
 
@@ -666,7 +975,7 @@ Yêu cầu:
 1. Hãy phân tích tại sao chỉ số **Code Coverage 95% và 100% Unit Test Pass** chưa đủ để khẳng định chất lượng mã nguồn đã hoàn hảo (liên hệ với chất lượng của bản thân bộ Unit Test và tính cập nhật theo tài liệu yêu cầu).
 2. Là một Kiểm thử viên (Tester), bạn có thể phối hợp hoặc đóng góp gì (dù Unit Testing do Developer thực hiện) để giúp dự án nâng cao hiệu quả của bước kiểm thử đơn vị và giảm thiểu rủi ro cho các giai đoạn sau?
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Lý do Code Coverage 95% và 100% Unit Test Pass chưa đủ khẳng định mã nguồn hoàn hảo
 
@@ -692,7 +1001,7 @@ Yêu cầu: Trình bày bảng so sánh hoặc phân tích rõ 3 khía cạnh sa
 2. **Integration Testing:** Kiểm tra sự phối hợp giữa những thành phần/dịch vụ nào?
 3. **System Testing:** Kiểm tra trải nghiệm/luồng vận hành tổng thể nào trên toàn bộ hệ thống?
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Để làm rõ ranh giới giữa các cấp độ kiểm thử theo giáo trình **ISTQB Foundation Level** cho chức năng **"Đăng nhập và khóa tài khoản sau 5 lần nhập sai mật khẩu"** của ứng dụng ngân hàng, ta đối chiếu qua 3 cấp độ sau:
 
@@ -721,7 +1030,7 @@ Yêu cầu:
 2. Để thực hiện kiểm thử tích hợp giữa **Mô-đun A** và **Mô-đun B** ngay lúc này, nhóm kỹ thuật cần tạo ra **Stub** hay **Driver**? Hãy mô tả cụ thể hành vi giả lập cần có của thành phần này đối với **Mô-đun C** và **Mô-đun D**.
 3. Giả sử ở một dự án khác có tình huống ngược lại: **Mô-đun C** và **Mô-đun D** đã viết xong hoàn toàn, còn **Mô-đun A** và **Mô-đun B** chưa lập trình xong. Lúc này nhóm cần áp dụng chiến lược nào và phải viết **Stub** hay **Driver**? Mô tả nhiệm vụ của thành phần giả lập đó.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 ::: info INFO
 **Integration Testing (Kiểm thử tích hợp)** là cấp độ kiểm thử diễn ra sau khi từng thành phần đơn lẻ đã vượt qua kiểm thử đơn vị (Unit Testing).
@@ -788,7 +1097,7 @@ Yêu cầu:
 1. Dựa trên lý thuyết về các chiến lược kiểm thử tích hợp, hãy giải thích **3 nguyên nhân cốt lõi** khiến chiến lược **Big Bang** thất bại trong dự án này.
 2. Nếu được quay lại đầu dự án, bạn sẽ đề xuất chiến lược tích hợp nào thay thế (**Incremental Integration** — tích hợp gia tăng theo hướng Top-down, Bottom-up hoặc Hybrid) và giải thích tại sao cách tiếp cận đó giúp khắc phục triệt để các nhược điểm trên?
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Chiến lược **Big Bang Integration** ghép toàn bộ các mô-đun lại cùng một lúc sau khi đã hoàn thiện lập trình. Trong dự án chuỗi cung ứng gồm 12 mô-đun này, thất bại xuất phát từ 3 nguyên nhân đặc trưng:
 
@@ -822,7 +1131,7 @@ Yêu cầu:
 1. Hãy phân loại 4 lỗi trên: Lỗi nào thuộc phạm vi **Integration Defects (Lỗi tích hợp)** và lỗi nào thuộc phạm vi **Unit/Component Defects (Lỗi đơn vị thành phần)**? Giải thích rõ cơ sở phân loại.
 2. Đối với hai lỗi tích hợp mà bạn đã xác định, hãy chỉ ra loại hình kiểm thử tích hợp tương ứng (**Component Integration Testing** hay **System Integration Testing**) nếu biết rằng `QRScannerModule` và `TransferValidationService` nằm trong cùng một ứng dụng di động, còn `CoreLedgerAPI` là một hệ thống dịch vụ độc lập trên máy chủ ngân hàng lõi.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. **Integration Defects** là các khiếm khuyết liên quan đến giao diện, truyền nhận dữ liệu, định dạng/kiểu dữ liệu hoặc cơ chế phối hợp giữa các thành phần/hệ thống khi tương tác với nhau; còn **Unit/Component Defects** là các khiếm khuyết nằm trong logic nội tại của một thành phần độc lập.
 
@@ -846,7 +1155,7 @@ Bạn là Test Lead cần tư vấn chiến lược kiểm thử tích hợp (ch
 
 Yêu cầu: Với mỗi dự án trên, hãy chọn **chiến lược kiểm thử tích hợp phù hợp nhất** và giải thích ngắn gọn lý do lựa chọn dựa trên đặc điểm kỹ thuật và mục tiêu kinh doanh của từng dự án.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Dựa trên đặc điểm kiến trúc, quy mô và mục tiêu của từng dự án theo **Nguyên lý 6 (Kiểm thử phụ thuộc vào ngữ cảnh)** và các chiến lược kiểm thử tích hợp:
 
@@ -882,7 +1191,7 @@ Yêu cầu:
 1. Hãy thiết kế **ít nhất 5 kịch bản kiểm thử hệ thống (System Test Cases)** bao quát cả luồng thành công lẫn các luồng ngoại lệ/điều kiện biên của quy trình trên (mỗi kịch bản cần nêu rõ: *Mục tiêu kiểm thử*, *Điều kiện tiên quyết/Dữ liệu đầu vào*, *Các bước thực hiện chính* và *Kết quả mong đợi ở cấp độ toàn hệ thống*).
 2. Nêu rõ điểm khác biệt giữa việc kiểm thử luồng này ở **System Testing** so với việc kiểm thử từng thành phần riêng lẻ ở **Unit Testing** và kiểm thử ghép nối cặp mô-đun ở **Integration Testing**.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 ::: info INFO
 **System Testing (Kiểm thử hệ thống)** là cấp độ kiểm thử đánh giá **toàn bộ hệ thống phần mềm hoặc sản phẩm hoàn chỉnh** trong một môi trường tương đương hoặc mô phỏng sát nhất với môi trường vận hành thực tế (Production).
@@ -964,7 +1273,7 @@ Yêu cầu:
 1. Dựa trên phạm vi của **System Testing**, hãy xác định **4 loại kiểm thử phi chức năng (Non-functional Testing)** trọng tâm cần thực hiện cho các yêu cầu trên (ví dụ: hiệu năng, bảo mật, khả năng sử dụng, khả năng tương thích, độ tin cậy...).
 2. Với từng loại kiểm thử đã xác định, hãy đề xuất **1 tình huống kiểm thử cụ thể** gắn với bối cảnh hệ thống thi trắc nghiệm trực tuyến trên.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. **System Testing** không chỉ kiểm tra chức năng làm gì (**Functional Testing**) mà còn đánh giá hệ thống hoạt động tốt như thế nào (**Non-functional Testing**). Từ các yêu cầu của hệ thống thi trắc nghiệm trực tuyến cho `50.000 thí sinh` (`20.000` người dùng đồng thời), ta xác định 4 loại kiểm thử phi chức năng trọng tâm sau:
 
@@ -995,7 +1304,7 @@ Yêu cầu:
 1. Phân tích nguyên nhân dẫn đến việc các vấn đề trên không bộc lộ đầy đủ trong giai đoạn **System Testing** tại môi trường nội bộ.
 2. Dựa trên yêu cầu về môi trường của **System Testing**, bạn hãy đề xuất **3 biện pháp khắc phục** để nâng cao độ tin cậy của môi trường kiểm thử hệ thống trong các dự án tiếp theo.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. **System Testing** cần được thực hiện trên một môi trường tương đương hoặc mô phỏng sát nhất với môi trường vận hành thực tế (**Production**). Trong tình huống này, các sự cố lọt qua System Testing là do sự sai lệch nghiêm trọng giữa môi trường kiểm thử và môi trường thực tế ở 3 điểm:
 
@@ -1020,7 +1329,7 @@ Yêu cầu:
 1. Nếu bạn vội vàng tự suy đoán quy tắc và viết Test Case theo ý hiểu cá nhân mà không làm rõ, rủi ro gì sẽ xảy ra trong giai đoạn **System Testing** và **Acceptance Testing**?
 2. Trình bày **quy trình xử lý chuyên nghiệp** mà một Tester nên thực hiện khi gặp tình huống này trước khi tiếp tục thực thi các kịch bản kiểm thử liên quan.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Rủi ro nếu tự suy đoán quy tắc và viết Test Case theo ý hiểu cá nhân
 
@@ -1053,7 +1362,7 @@ Yêu cầu:
 1. Xác định chính xác từng hoạt động kiểm thử ở **Sản phẩm X**, **Sản phẩm Y (giai đoạn 1)** và **Sản phẩm Y (giai đoạn 2)** thuộc loại hình nào (**UAT**, **Alpha Testing** hay **Beta Testing**).
 2. Giải thích sự khác biệt cốt lõi về **địa điểm/môi trường thực hiện**, **đối tượng tham gia** và **mục tiêu chính** giữa **Alpha Testing** và **Beta Testing** dựa trên Sản phẩm Y.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 ::: info INFO
 **Acceptance Testing (Kiểm thử chấp nhận)** là cấp độ kiểm thử thường do khách hàng, người dùng cuối hoặc các bên liên quan có thẩm quyền thực hiện (hoặc phối hợp thực hiện) nhằm xây dựng sự tin tưởng rằng hệ thống đáp ứng nhu cầu nghiệp vụ, sẵn sàng đưa vào vận hành và tuân thủ các điều kiện chấp nhận đã đề ra.
@@ -1099,7 +1408,7 @@ Yêu cầu:
 1. Hãy thiết kế 4 kịch bản kiểm thử chấp nhận người dùng (UAT Test Cases) tập trung vào góc độ nghiệp vụ và phân quyền phê duyệt của người dùng cuối (mỗi kịch bản cần nêu rõ: *Vai trò người dùng thực hiện*, *Tình huống nghiệp vụ*, *Thao tác chính* và *Kết quả mong đợi theo tiêu chí chấp nhận*).
 2. Nêu rõ điểm khác biệt về mục tiêu và góc nhìn kiểm tra khi người dùng thực hiện UAT cho quy trình này so với khi Tester thực hiện System Testing ở giai đoạn trước đó.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Kịch bản **UAT** bám sát **quy trình nghiệp vụ thực tế (Business Processes / Workflows)**, **vai trò người dùng** và **tiêu chí chấp nhận (Acceptance Criteria)** của khách hàng hơn là đi sâu vào từng chi tiết kỹ thuật tầng mã nguồn. Với quy trình phê duyệt đơn đặt hàng mua nguyên liệu (PO), ta thiết kế 4 kịch bản UAT sau:
 
@@ -1149,7 +1458,7 @@ Yêu cầu:
 1. Dựa trên bản chất của Beta Testing, tại sao những vấn đề như tương thích thiết bị cũ với dữ liệu lớn hoặc thói quen thao tác một tay trên điện thoại thực tế của người dùng lại thường bộc lộ rõ nét ở giai đoạn Beta hơn so với kiểm thử nội bộ?
 2. Với vai trò là người phối hợp đánh giá chất lượng trước khi phát hành chính thức (General Availability - GA), bạn hãy đề xuất cách phân loại và ưu tiên xử lý cho 3 nhóm phản hồi trên (nhóm nào cần sửa bắt buộc trước khi phát hành rộng rãi, nhóm nào có thể cân nhắc đưa vào lộ trình phiên bản nâng cấp tiếp theo kèm lý do).
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Theo bản chất của Beta Testing , người dùng tham gia trải nghiệm trên **môi trường và thiết bị thực tế của họ** với **khối lượng dữ liệu, thói quen thao tác và ngữ cảnh sống thật** mà môi trường thử nghiệm nội bộ khó tái tạo đầy đủ:
 
@@ -1178,7 +1487,7 @@ Yêu cầu:
 1. Hãy phân tích tại sao quan điểm ở **Trở ngại 3** là thiếu sót nếu bỏ qua giá trị thực chất của **Acceptance Testing** (liên hệ với mục tiêu xác nhận sự phù hợp nghiệp vụ, tính sẵn sàng vận hành và trách nhiệm của các bên liên quan).
 2. Dựa trên **Trở ngại 1** và **Trở ngại 2**, hãy đề xuất **3 giải pháp thực tế** để tổ chức giai đoạn **UAT** bài bản, hiệu quả và có cơ sở ra quyết định nghiệm thu rõ ràng.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Quan điểm *"System Testing đã kỹ rồi nên UAT chỉ cần chạy cho có thủ tục ký nghiệm thu"* là thiếu sót vì bỏ qua bản chất riêng có của **Acceptance Testing**:
 
@@ -1232,7 +1541,7 @@ Yêu cầu:
 1. Xác định **Nhóm công việc I** và **Nhóm công việc II** tương ứng với thuật ngữ nào trong hai khái niệm: **Re-testing (Confirmation Testing)** và **Regression Testing**.
 2. Giải thích sự khác biệt cốt lõi về **mục đích kiểm thử** và **phạm vi đối tượng kiểm thử** giữa hai nhóm công việc này.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Sau khi một khiếm khuyết (Defect) được lập trình viên sửa chữa và bàn giao bản vá, hoạt động kiểm thử tiếp theo được chia thành hai công việc tách biệt nhưng bổ trợ cho nhau:
 
@@ -1259,7 +1568,7 @@ Yêu cầu:
 1. Xác định **Tình huống 1** và **Tình huống 2** thuộc loại hình nào (**Smoke Testing** hay **Sanity Testing**).
 2. Phân tích điểm giống nhau (đều là các hoạt động kiểm thử nhanh, gọn để hỗ trợ ra quyết định sớm) và điểm khác nhau trọng tâm giữa **Smoke Testing** và **Sanity Testing** dựa trên bối cảnh thực tế trên.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Xác định loại hình kiểm thử của Tình huống 1 và Tình huống 2
 
@@ -1295,7 +1604,7 @@ Yêu cầu:
 2. Với 4 lỗi cũ (`BUG-201` đến `BUG-204`) đã được sửa, hoạt động kiểm thử trực tiếp để xác nhận từng lỗi này đã được sửa đúng gọi là gì?
 3. Với các tính năng vốn đã hoạt động ổn định từ `v2.9` (như chấm công vân tay/thẻ từ chuẩn, tính lương cơ bản, phân quyền quản trị viên), bạn cần thực hiện loại kiểm thử nào và tại sao cần thực hiện ngay cả khi các tính năng này không nằm trong danh sách sửa đổi trực tiếp?
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Kiểm thử tính năng mới "Đăng ký làm việc từ xa (Remote Work)": **Functional Testing (Kiểm thử chức năng mới — New Feature Testing)**. Functional Testing đánh giá các chức năng mà hệ thống phải thực hiện dựa trên tài liệu đặc tả yêu cầu chức năng (**SRS/User Stories**) và các quy tắc nghiệp vụ. Với tính năng mới này, kiểm thử viên thiết kế và thực thi các kịch bản kiểm thử chức năng (bao gồm luồng gửi đơn hợp lệ, quy tắc số ngày làm việc từ xa tối đa trong tháng, luồng quản lý trực tiếp duyệt hoặc từ chối đơn, kiểm tra dữ liệu biên ngày quá khứ/ngày lễ và phân quyền hiển thị).
 
@@ -1315,7 +1624,7 @@ Yêu cầu:
 1. Phân tích thiệt hại về thời gian, nguồn lực và chất lượng sản phẩm trong **Sự cố A** (do thiếu **Smoke Testing**) và **Sự cố B** (do thiếu **Regression Testing**).
 2. Đề xuất nguyên tắc vận hành chuẩn để ngăn chặn cả hai sự cố này tái diễn trong các đợt phát hành tiếp theo của dự án.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Phân tích thiệt hại về thời gian, nguồn lực và chất lượng sản phẩm
 
@@ -1400,7 +1709,7 @@ Yêu cầu:
 1. Xác định mỗi sự cố trên (từ A đến D) thuộc về thiếu sót của loại hình **Non-Functional Testing** nào.
 2. Qua 4 sự cố này, hãy phân tích ngắn gọn tại sao một sản phẩm đạt **100% yêu cầu chức năng (Functional)** vẫn có thể thất bại nặng nề trên thị trường nếu đội ngũ dự án xem nhẹ kiểm thử phi chức năng.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. Xác định loại hình Non-Functional Testing tương ứng với 4 sự cố
 
@@ -1430,7 +1739,7 @@ Yêu cầu: Hãy đề xuất **2 tình huống kiểm thử cụ thể** cho m�
 - **Compatibility Testing (Kiểm thử tính tương thích):** Tập trung vào sự khác biệt giữa các trình duyệt, hệ điều hành hoặc kích thước màn hình.
 - **Performance Testing (Kiểm thử hiệu năng):** Tập trung vào tốc độ xử lý giỏ hàng và chịu tải trong đợt khuyến mãi.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Dưới đây là 8 tình huống kiểm thử phi chức năng cụ thể cho tính năng **"Giỏ hàng và Thanh toán trực tuyến"**:
 
@@ -1493,7 +1802,7 @@ Trong một buổi họp lập kế hoạch kiểm thử cho hệ thống **Đ�
 
 Yêu cầu: Đánh giá từng nhận định trên là **Đúng** hay **Sai** theo chuẩn lý thuyết **ISTQB Foundation Level** và giải thích ngắn gọn cơ sở lập luận cho từng câu.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 1. **Nhận định 1: SAI.** Việc kiểm tra xem người dùng nhập đúng thông tin thẻ tín dụng thì có đặt được vé thành công hay không là kiểm tra tính đúng đắn của nghiệp vụ ("hệ thống làm được gì"), do đó thuộc về **Functional Testing (Kiểm thử chức năng)**. Nó chỉ trở thành **Performance Testing** khi ta đo lường *tốc độ* xử lý giao dịch đó mất bao nhiêu giây hoặc hệ thống xử lý được bao nhiêu giao dịch thẻ tín dụng cùng lúc.
 
@@ -1507,7 +1816,308 @@ Yêu cầu: Đánh giá từng nhận định trên là **Đúng** hay **Sai** t
 
 ### Kỹ thuật Review tài liệu (Walkthrough, Technical Review, Inspection)
 
-### Phân biệt White-box Testing (Hộp trắng), Black-box Testing (Hộp đen) và Grey-box Testing (Hộp xám)
+#### Phân biệt Walkthrough, Technical Review và Inspection qua bối cảnh thực tế
+
+Trong một dự án phát triển nền tảng ví điện tử và thanh toán hóa đơn, đội ngũ dự án tổ chức ba buổi rà soát tài liệu dưới đây:
+
+- **Buổi rà soát 1:** Chuyên viên phân tích nghiệp vụ (BA) vừa soạn xong bản nháp đầu tiên của tài liệu mô tả luồng "Liên kết tài khoản ngân hàng". BA mời một lập trình viên, một kiểm thử viên và một nhân viên hỗ trợ nghiệp vụ tham gia một buổi trao đổi kéo dài `45` phút. BA trực tiếp trình bày từng màn hình và từng bước thao tác theo tài liệu để mọi người cùng nắm rõ luồng nghiệp vụ, đặt câu hỏi làm rõ các chỗ còn mơ hồ và góp ý sớm cho bản nháp.
+- **Buổi rà soát 2:** Đội ngũ kiến trúc sư và lập trình viên cấp cao cùng kiểm thử viên thực hiện đánh giá tài liệu "Thiết kế kiến trúc hệ thống và mô hình cơ sở dữ liệu ví điện tử" trước khi lập trình hàng loạt. Trước buổi họp, từng người đọc kỹ tài liệu theo phân công, đối chiếu với chuẩn kiến trúc an toàn thông tin của công ty và ghi chú các điểm bất cập về hiệu năng, phân tách dịch vụ và ràng buộc khóa ngoại. Trong buổi họp có người điều phối và người ghi chép biên bản, tập trung thảo luận các khiếm khuyết kỹ thuật và tính khả thi của thiết kế.
+- **Buổi rà soát 3:** Đối với tài liệu "Đặc tả quy tắc đối soát và hoàn tiền giao dịch lỗi" (một tài liệu có rủi ro tài chính cao và liên quan đến tuân thủ quy định thanh toán), dự án áp dụng quy trình rà soát chính thức với mức độ nghiêm ngặt cao. Tài liệu chỉ được đưa vào Review khi đạt điều kiện đầu vào (Entry Criteria). Mỗi reviewer được giao một góc nhìn/checklist riêng, thực hiện rà soát cá nhân độc lập trước cuộc họp và ghi nhận số lượng lỗi theo từng mức độ nghiêm trọng. Buổi họp có người điều phối (Moderator) và người ghi chép (Scribe) riêng, chỉ tập trung ghi nhận khiếm khuyết dựa trên tiêu chí/checklist mà không bàn cách sửa code tại chỗ, sau đó đối chiếu tiêu chí hoàn tất (Exit Criteria) và thống kê số liệu lỗi để phục vụ cải tiến quy trình.
+
+Yêu cầu:
+
+1. Xác định **Buổi rà soát 1**, **Buổi rà soát 2** và **Buổi rà soát 3** tương ứng với kỹ thuật nào trong ba kỹ thuật: **Walkthrough**, **Technical Review** và **Inspection**.
+2. Dựa trên ba bối cảnh trên, hãy chỉ ra sự khác biệt cốt lõi về **mức độ trang trọng (formality)**, **vai trò người dẫn dắt/điều phối** và **mục tiêu chính** của từng kỹ thuật.
+
+---
+
+::: info INFO
+**Static Testing (Kiểm thử tĩnh)** là hình thức đánh giá các sản phẩm công việc (work products — như tài liệu đặc tả yêu cầu SRS, bản thiết kế kiến trúc/giao diện, mã nguồn, kịch bản kiểm thử...) **mà không cần thực thi mã chương trình**. Trong đó, **Review (Rà soát/Đánh giá)** là một trong hai nhóm chính của Static Testing (bên cạnh Phân tích tĩnh — Static Analysis).
+
+Một quy trình Review tiêu chuẩn thường gồm các bước: **Lập kế hoạch (Planning) $\rightarrow$ Khởi động Review (Initiate Review) $\rightarrow$ Đánh giá cá nhân (Individual Review) $\rightarrow$ Phân tích vấn đề và ra quyết định (Issue Analysis & Decision-making) $\rightarrow$ Sửa chữa và báo cáo (Fixing & Reporting)**. Tùy theo mục tiêu, mức độ trang trọng (formality) và người tham gia, ISTQB phân biệt 3 loại hình Review chính sau:
+
+1. **Walkthrough (Duyệt/Hướng dẫn qua tài liệu):**
+
+- **Mục đích chính:** Tác giả (hoặc người trình bày) dẫn dắt người tham gia đi qua tài liệu/sản phẩm công việc để tạo sự hiểu biết chung, thu thập phản hồi ban đầu, giải đáp thắc mắc và phát hiện các điểm chưa rõ hoặc sai sót sơ bộ.
+- **Đặc trưng:** Mức độ trang trọng thấp đến trung bình; **tác giả thường là người chủ trì/dẫn dắt chính**; có thể có hoặc không có người ghi chép (scribe) riêng biệt tùy bối cảnh.
+
+2. **Technical Review (Rà soát kỹ thuật):**
+
+- **Mục đích chính:** Đánh giá xem tài liệu kỹ thuật hoặc thiết kế (như kiến trúc hệ thống, thiết kế cơ sở dữ liệu, thiết kế giao diện kỹ thuật, đặc tả kỹ thuật) có **phù hợp với mục tiêu kỹ thuật, tiêu chuẩn kiến trúc, tính khả thi và sự nhất quán nội bộ** hay không, đồng thời phát hiện các khiếm khuyết kỹ thuật sớm.
+- **Đặc trưng:** Mức độ trang trọng trung bình; có sự tham gia của các chuyên gia/đồng nghiệp có năng lực kỹ thuật liên quan (như kiến trúc sư hệ thống, lập trình viên cấp cao, kiểm thử viên); thường có **người điều phối/chủ trì riêng (moderator/facilitator)** (không nhất thiết là tác giả) và **người ghi chép (scribe)**; có bước chuẩn bị/đánh giá cá nhân trước buổi họp.
+
+3. **Inspection (Thanh tra/Kiểm tra chính thức):**
+
+- **Mục đích chính:** Là hình thức Review có **mức độ trang trọng cao nhất** và có cấu trúc chặt chẽ nhất nhằm phát hiện tối đa khiếm khuyết dựa trên các quy tắc, tiêu chí và **danh sách kiểm tra (checklists)** đã được định nghĩa rõ, đồng thời thu thập dữ liệu đo lường (metrics — như số lượng lỗi tìm được theo từng loại, thời gian rà soát) để cải tiến quy trình.
+- **Đặc trưng:** Tuân thủ quy trình nghiêm ngặt; có các vai trò phân định rõ ràng (**Author — Tác giả**, **Moderator/Facilitator — Người điều phối**, **Reviewers — Người rà soát**, **Scribe/Recorder — Người ghi chép**, và có thể có **Inspection Leader/Management**); **bắt buộc có giai đoạn đánh giá cá nhân kỹ lưỡng trước buổi họp** sử dụng checklist; có **tiêu chí đầu vào (Entry Criteria)** và **tiêu chí thoát/hoàn tất (Exit Criteria)** rõ ràng; không dùng buổi họp Inspection để tranh luận cách sửa lỗi (việc sửa lỗi diễn ra sau đó).
+:::
+
+1. Các loại hình Review được phân biệt dựa trên mục đích, mức độ trang trọng (formality) và vai trò điều phối:
+
+- **Buổi rà soát 1** (BA trình bày bản nháp đầu tiên của luồng "Liên kết tài khoản ngân hàng" trong 45 phút để mọi người nắm rõ luồng nghiệp vụ, đặt câu hỏi và góp ý sớm): Tương ứng với **Walkthrough (Duyệt / Hướng dẫn qua tài liệu)**.
+- **Buổi rà soát 2** (Kiến trúc sư, lập trình viên cấp cao và kiểm thử viên chuẩn bị trước theo phân công, đối chiếu tài liệu "Thiết kế kiến trúc hệ thống và mô hình cơ sở dữ liệu" với chuẩn kiến trúc, có người điều phối và thư ký riêng để thảo luận khiếm khuyết kỹ thuật và tính khả thi): Tương ứng với **Technical Review (Rà soát kỹ thuật)**.
+- **Buổi rà soát 3** (Áp dụng quy trình nghiêm ngặt cao nhất cho tài liệu rủi ro tài chính cao "Đặc tả quy tắc đối soát và hoàn tiền", có Entry/Exit Criteria, sử dụng checklist theo từng góc nhìn, có Moderator và Scribe riêng, không bàn cách sửa tại chỗ và thu thập metrics cải tiến quy trình): Tương ứng với **Inspection (Thanh tra/Kiểm tra chính thức)**.
+
+2. Bảng so sánh sự khác biệt cốt lõi giữa ba kỹ thuật Review
+
+| Tiêu chí so sánh | Walkthrough (Buổi 1) | Technical Review (Buổi 2) | Inspection (Buổi 3) |
+| --- | --- | --- | --- |
+| **Mức độ trang trọng (Formality)** | **Thấp đến trung bình.** Linh hoạt, ít thủ tục hành chính; không bắt buộc có tiêu chí đầu vào/đầu ra nghiêm ngặt hay thống kê số liệu. | **Trung bình.** Có cấu trúc rõ ràng, có bước chuẩn bị/đánh giá cá nhân trước buổi họp và ghi nhận biên bản vấn đề. | **Cao nhất (Trang trọng và chặt chẽ nhất).** Tuân thủ quy trình chuẩn mực từng bước, có Entry Criteria, Exit Criteria, quy tắc/checklist rõ ràng và thu thập số liệu đo lường (metrics). |
+| **Vai trò người dẫn dắt/điều phối** | **Tác giả (Author)** trực tiếp chủ trì, dẫn dắt người tham gia đi qua từng phần của tài liệu và giải thích nội dung. | Thường có **Người điều phối (Moderator/Facilitator)** riêng biệt (không phải tác giả) điều hành thảo luận, đi kèm người ghi chép (Scribe). | **Bắt buộc có Moderator (Người điều phối) độc lập** (đã qua đào tạo/có năng lực điều hành) và **Scribe (Người ghi chép)** riêng biệt với tác giả. |
+| **Mục tiêu chính** | Tạo sự hiểu biết chung về tài liệu/sản phẩm, thu thập phản hồi ban đầu, làm rõ điểm mơ hồ và phát hiện sai sót sơ bộ. | Đánh giá tính đúng đắn, tính khả thi, sự tuân thủ chuẩn kỹ thuật/kiến trúc và phát hiện các khiếm khuyết kỹ thuật trong thiết kế/đặc tả. | Phát hiện tối đa khiếm khuyết dựa trên quy tắc/checklist, ngăn ngừa lỗi tương tự lặp lại và thu thập dữ liệu đo lường để cải tiến quy trình. |
+
+#### Nhận diện vai trò tham gia và quy tắc vận hành của Inspection
+
+Một công ty phát triển phần mềm quản lý chuỗi nhà hàng lần đầu tiên áp dụng kỹ thuật **Inspection** cho tài liệu "Đặc tả tính toán chi phí nguyên vật liệu và định mức hao hụt". Trong buổi họp Review, một số thành viên có những hành vi sau:
+
+- **Hành vi 1:** Tác giả tài liệu (BA) tự đứng ra điều phối toàn bộ cuộc họp, vừa đọc tài liệu vừa tự bảo vệ quan điểm của mình mỗi khi người khác chỉ ra điểm mâu thuẫn, đồng thời tự ghi chép sơ sài.
+- **Hành vi 2:** Một reviewer không đọc tài liệu trước ở nhà mà mở tài liệu ra xem lần đầu ngay trong buổi họp, sau đó dành `30` phút tranh luận chi tiết về việc nên viết lại đoạn mã SQL hay sửa thuật toán theo cách nào cho đẹp nhất.
+- **Hành vi 3:** Một reviewer khác sử dụng **Checklist** rà soát tài liệu đặc tả (kiểm tra tính đầy đủ, tính nhất quán, tính mơ hồ, khả năng kiểm thử được của từng yêu cầu) và ghi nhận rõ từng khiếm khuyết vào bảng theo dõi để chuyển cho tác giả xử lý sau cuộc họp.
+
+Yêu cầu:
+
+1. Hãy chỉ ra **Hành vi 1** và **Hành vi 2** đang vi phạm những nguyên tắc/vai trò nào của **Inspection** theo chuẩn ISTQB, và giải thích tại sao các hành vi đó làm giảm hiệu quả của buổi Inspection.
+2. Nêu rõ nhiệm vụ của các vai trò cốt lõi trong một buổi **Inspection** chuẩn (**Author**, **Moderator/Facilitator**, **Reviewer**, **Scribe/Recorder**) và lý do tại sao buổi Inspection không nên biến thành buổi tranh luận giải pháp sửa lỗi chi tiết.
+
+---
+
+1. Theo chuẩn quy trình **Inspection**, hai hành vi đầu tiên đã vi phạm nghiêm trọng các nguyên tắc vận hành cốt lõi:
+
+**Phân tích Hành vi 1 (Tác giả tự điều phối cuộc họp, vừa bảo vệ quan điểm vừa ghi chép sơ sài):**
+
+- *Vi phạm nguyên tắc tách bạch vai trò (Role Separation):* Trong Inspection, tác giả (**Author**) tuyệt đối **không** được kiêm nhiệm vai trò người điều phối (**Moderator**) hay người ghi chép (**Scribe**).
+- *Tác hại đối với hiệu quả Review:* Khi tác giả tự điều phối và có tâm lý phòng thủ/bảo vệ sản phẩm của mình, các thành viên khác sẽ e ngại không dám chỉ ra lỗi thẳng thắn, đồng thời cuộc họp dễ biến thành cuộc tranh cãi cá nhân. Việc vừa dẫn dắt vừa tự ghi chép sơ sài cũng làm bỏ sót nhiều khiếm khuyết đã được phát hiện.
+
+
+**Phân tích Hành vi 2 (Reviewer không chuẩn bị trước ở nhà và dành 30 phút tranh luận cách viết code/sửa thuật toán trong buổi họp):**
+
+- *Vi phạm giai đoạn Đánh giá cá nhân (Individual Review/Preparation):* Inspection yêu cầu mọi Reviewer phải đọc kỹ tài liệu và đối chiếu với checklist **trước** khi cuộc họp diễn ra. Việc mở tài liệu xem lần đầu tại cuộc họp làm lãng phí thời gian chung của cả nhóm và làm giảm sâu số lượng lỗi tìm được.
+- *Vi phạm mục tiêu của buổi họp Inspection (Defect Detection vs. Defect Resolution):* Buổi họp Inspection chỉ tập trung vào việc **phát hiện, xác nhận và ghi nhận khiếm khuyết (Defects)** chứ không dùng để thiết kế lại giải pháp hay tranh luận cách sửa chi tiết. Dành 30 phút bàn cách viết mã SQL làm lệch trọng tâm cuộc họp, gây cháy giáo án và không rà soát hết phần tài liệu còn lại.
+
+2. Nhiệm vụ các vai trò cốt lõi và lý do không tranh luận giải pháp sửa lỗi tại buổi họp
+
+**Nhiệm vụ của 4 vai trò cốt lõi trong Inspection:**
+
+- **Author (Tác giả):** Là người tạo ra sản phẩm công việc đang được rà soát (tài liệu đặc tả, thiết kế, mã nguồn); có nhiệm vụ giải thích ngắn gọn các điểm chưa rõ khi được hỏi và **tiếp nhận danh sách lỗi để chỉnh sửa sau buổi họp**.
+- **Moderator/Facilitator (Người điều phối):** Là người chịu trách nhiệm lập kế hoạch buổi Inspection, kiểm tra điều kiện đầu vào (Entry Criteria), điều hành cuộc họp đúng trọng tâm và tiến độ, giữ thái độ trung lập và kiểm tra điều kiện hoàn tất (Exit Criteria) sau khi tác giả sửa lỗi.
+- **Reviewer (Người rà soát):** Là các chuyên gia nghiệp vụ hoặc kỹ thuật (BA, Dev, Tester...) có nhiệm vụ đọc tài liệu trước cuộc họp, đối chiếu với quy tắc/checklist theo góc nhìn được phân công để tìm ra các điểm bất thường, mâu thuẫn hoặc khiếm khuyết.
+- **Scribe/Recorder (Người ghi chép):** Là người ghi lại đầy đủ, chính xác mọi khiếm khuyết được thống nhất trong buổi họp (vị trí lỗi, mô tả lỗi, mức độ nghiêm trọng) và các quyết định liên quan vào biên bản/hệ thống theo dõi.
+
+**Lý do buổi Inspection không nên biến thành buổi tranh luận cách sửa lỗi chi tiết:** Việc tìm giải pháp kỹ thuật tối ưu đòi hỏi thời gian nghiên cứu sâu và thường chỉ cần sự tham gia của tác giả cùng một vài chuyên gia kỹ thuật liên quan. Nếu đưa ra bàn luận giữa đông đủ thành viên trong cuộc họp Inspection sẽ làm tiêu tốn nguồn lực nhân sự chung, kéo dài thời gian họp quá giới hạn tập trung (thường một phiên Inspection hiệu quả chỉ nên kéo dài tối đa khoảng 1,5 đến 2 giờ) và làm giảm năng suất phát hiện lỗi trên toàn bộ tài liệu.
+
+#### Lựa chọn kỹ thuật Review phù hợp theo ngữ cảnh và mức độ rủi ro
+
+Bạn là Trưởng nhóm Kiểm thử (Test Lead) tham gia tư vấn cách thức Review cho 4 tài liệu/sản phẩm công việc trong một dự án xây dựng hệ thống **Quản lý bán vé sự kiện và hòa nhạc trực tuyến**:
+
+- **Tài liệu 1:** Bản nháp sơ bộ ý tưởng luồng "Đặt vé theo sơ đồ chỗ ngồi" do BA vừa phác thảo để đồng bộ nhận thức ban đầu giữa BA, Dev và Tester trước khi viết chi tiết.
+- **Tài liệu 2:** Tài liệu "Thiết kế giao diện lập trình ứng dụng (API Specification) và cấu trúc hàng đợi xử lý đơn hàng" cần đánh giá tính đúng đắn về mặt kỹ thuật, khả năng mở rộng và tính nhất quán giữa các mô-đun.
+- **Tài liệu 3:** Tài liệu "Đặc tả thuật toán phân bổ ghế ngồi ưu tiên và xử lý hoàn tiền tự động khi hủy sự kiện" — khu vực có rủi ro tài chính và khiếu nại cao, cần kiểm tra chặt chẽ theo checklist, đo lường lỗi để rút kinh nghiệm quy trình và đảm bảo chất lượng trước khi chuyển giao.
+- **Tài liệu 4:** Danh sách các kịch bản kiểm thử (Test Cases) do một kiểm thử viên mới viết cho tính năng "Áp dụng mã giảm giá", cần rà soát nhanh để đảm bảo hiểu đúng yêu cầu và không bỏ sót trường hợp cơ bản.
+
+Yêu cầu: Với từng tài liệu/sản phẩm công việc trên (từ `1` đến `4`), hãy đề xuất kỹ thuật Review phù hợp nhất (**Walkthrough**, **Technical Review** hay **Inspection**) và giải thích lý do lựa chọn dựa trên mục tiêu, đối tượng tham gia và mức độ rủi ro của từng tài liệu.
+
+---
+
+Dựa trên nguyên tắc **kiểm thử phụ thuộc vào ngữ cảnh (Context-dependent)** và mức độ rủi ro của từng sản phẩm công việc theo giáo trình **ISTQB Foundation Level**:
+
+**Tài liệu 1 (Bản nháp sơ bộ ý tưởng luồng "Đặt vé theo sơ đồ chỗ ngồi" cần đồng bộ nhận thức ban đầu):**
+
+- **Kỹ thuật đề xuất:** **Walkthrough**.
+- **Lý do lựa chọn:** Tài liệu mới chỉ ở dạng bản nháp ý tưởng ban đầu, mục tiêu chính là để tác giả (BA) trình bày tổng quan cho Dev và Tester cùng hiểu luồng nghiệp vụ, đặt câu hỏi làm rõ và góp ý sớm trước khi viết đặc tả chi tiết. Mức độ trang trọng thấp của Walkthrough giúp trao đổi nhanh, cởi mở và không tốn chi phí thủ tục không cần thiết ở giai đoạn phác thảo.
+
+**Tài liệu 2 (Tài liệu "Thiết kế giao diện lập trình ứng dụng API Specification và cấu trúc hàng đợi xử lý đơn hàng"):**
+
+- **Kỹ thuật đề xuất:** **Technical Review**.
+- **Lý do lựa chọn:** Đây là tài liệu kiến trúc và thiết kế kỹ thuật chuyên sâu, đòi hỏi sự thẩm định của các đồng nghiệp có chuyên môn kỹ thuật (Tech Lead, Backend Dev, QA Automation/Performance) về tính đúng đắn kỹ thuật, chuẩn giao tiếp API, khả năng chịu tải hàng đợi và tính nhất quán giữa các mô-đun trước khi lập trình. Technical Review với sự chuẩn bị trước và điều phối thảo luận kỹ thuật là lựa chọn sát hợp nhất.
+
+**Tài liệu 3 (Tài liệu "Đặc tả thuật toán phân bổ ghế ngồi ưu tiên và xử lý hoàn tiền tự động khi hủy sự kiện" — rủi ro tài chính và khiếu nại cao):**
+
+- **Kỹ thuật đề xuất:** **Inspection**.
+- **Lý do lựa chọn:** Đây là khu vực nghiệp vụ phức tạp, có tác động trực tiếp đến tài chính và quyền lợi khách hàng (rủi ro cao nếu sai sót). Do đó cần áp dụng hình thức Review trang trọng và chặt chẽ nhất là Inspection — sử dụng checklist chuyên biệt để rà soát mọi trường hợp biên của thuật toán hoàn tiền/phân bổ ghế, có Moderator độc lập kiểm soát chất lượng và thu thập số liệu lỗi (metrics) để đảm bảo tài liệu đạt chuẩn hoàn chỉnh trước khi chuyển sang giai đoạn lập trình.
+
+**Tài liệu 4 (Danh sách Test Cases do kiểm thử viên mới viết cho tính năng "Áp dụng mã giảm giá"):**
+
+- **Kỹ thuật đề xuất:** **Walkthrough** *(hoặc rà soát đồng cấp dạng Informal Review/Peer Walkthrough)*.
+- **Lý do lựa chọn:** Mục tiêu chính là hỗ trợ, hướng dẫn kiểm thử viên mới kiểm tra lại mức độ hiểu đúng yêu cầu và độ bao phủ các trường hợp cơ bản. Việc kiểm thử viên mới trực tiếp trình bày các kịch bản đã viết để Test Lead hoặc thành viên nhiều kinh nghiệm hơn góp ý nhanh giúp vừa phát hiện thiếu sót kịp thời, vừa đào tạo nâng cao năng lực cho nhân sự mới một cách hiệu quả.
+
+#### Lợi ích của Review tài liệu (Static Testing) và các yếu tố giúp Review thành công
+
+Trong một dự án phần mềm, một số thành viên cho rằng việc tổ chức các buổi Review tài liệu tốn nhiều thời gian họp hành, chuẩn bị checklist và đọc tài liệu trước nên thà bỏ qua Review và đợi đến khi có bản phần mềm chạy được (Dynamic Testing) rồi mới kiểm thử trực tiếp trên giao diện.
+
+Yêu cầu:
+
+1. Hãy phân tích tại sao việc bỏ qua Review tài liệu và chờ đến khi chạy phần mềm mới kiểm thử lại khiến dự án tốn kém thời gian và chi phí hơn (liên hệ với bản chất của **Static Testing**, nguyên lý **Early Testing** và chi phí sửa lỗi qua các giai đoạn).
+2. Đề xuất **3 yếu tố then chốt** giúp một buổi Review tài liệu trong dự án đạt hiệu quả cao, tránh hình thức hoặc sa đà lan man.
+
+---
+
+1. Quan điểm *"bỏ qua Review tài liệu để tiết kiệm thời gian và chờ chạy phần mềm rồi mới kiểm thử"* là một sai lầm phổ biến:
+
+- **Sự lây lan của khiếm khuyết (Defect Propagation):** Một điểm mơ hồ, thiếu sót hoặc mâu thuẫn trong tài liệu đặc tả yêu cầu (SRS) nếu không được phát hiện ở giai đoạn **Static Testing (Review)** sẽ di truyền sang giai đoạn thiết kế, lập trình và viết kịch bản kiểm thử. Lúc này, một lỗi nhỏ trên văn bản biến thành hàng trăm dòng mã nguồn sai và nhiều ca kiểm thử sai lệch.
+- **Chi phí sửa lỗi tăng theo cấp số nhân (liên hệ Nguyên lý 3 — Early Testing):** Sửa một câu mô tả sai trong tài liệu đặc tả trước khi viết code chỉ mất vài phút chỉnh sửa văn bản với chi phí rất thấp. Ngược lại, nếu để đến giai đoạn **Dynamic Testing** (khi phần mềm đã lập trình xong) mới phát hiện ra rằng toàn bộ luồng nghiệp vụ hoặc cấu trúc dữ liệu bị xây dựng sai do hiểu nhầm yêu cầu ban đầu, đội ngũ dự án phải tốn chi phí gấp hàng chục lần để cập nhật lại tài liệu, viết lại mã nguồn, chỉnh sửa cơ sở dữ liệu và thực hiện kiểm thử hồi quy toàn bộ hệ thống.
+- **Phát hiện những loại lỗi mà Dynamic Testing khó tìm thấy:** Review tài liệu phát hiện trực tiếp các lỗi về tính nhất quán, tính đầy đủ, sự tuân thủ tiêu chuẩn hoặc các yêu cầu bị bỏ quên hoàn toàn trong đặc tả — những thứ mà việc chạy phần mềm theo kịch bản có sẵn rất dễ bỏ qua.
+
+2. Ba yếu tố then chốt giúp một buổi Review tài liệu đạt hiệu quả cao
+
+- **Mục tiêu rõ ràng, phạm vi vừa phải và có sự chuẩn bị cá nhân kỹ lưỡng trước cuộc họp:** Mỗi phiên Review chỉ nên giới hạn khối lượng tài liệu ở mức vừa đủ để người rà soát duy trì sự tập trung; đồng thời mọi thành viên tham gia phải dành thời gian đọc kỹ tài liệu và ghi chú sẵn các vấn đề trước khi bước vào buổi họp chung.
+- **Sử dụng Danh sách kiểm tra (Checklists) phù hợp và phân công góc nhìn rà soát rõ ràng:** Cung cấp checklist tập trung vào các rủi ro trọng yếu (tính đầy đủ, tính nhất quán, điều kiện biên, xử lý ngoại lệ...) và phân công từng Reviewer chịu trách nhiệm rà soát theo vai trò chuyên môn riêng (ví dụ: BA rà soát logic nghiệp vụ, Dev rà soát tính khả thi kỹ thuật, Tester rà soát khả năng kiểm thử được) để tránh bỏ sót lỗi.
+- **Xây dựng văn hóa làm việc mang tính xây dựng, khách quan và tách bạch vai trò điều phối:** Nhấn mạnh nguyên tắc *"đánh giá sản phẩm công việc chứ không phê phán cá nhân tác giả"*, có người điều phối giữ nhịp cuộc họp tập trung vào việc phát hiện và ghi nhận khiếm khuyết thay vì sa đà tranh cãi giải pháp sửa lỗi tại chỗ.
+
+### White-box Testing, Black-box Testing và Grey-box Testing
+
+#### Phân biệt Black-box, White-box và Grey-box qua cách tiếp cận kiểm thử
+
+Trong một dự án phát triển hệ thống **Quản lý đơn hàng và xuất hóa đơn điện tử**, ba thành viên cùng kiểm thử tính năng **"Tính chiết khấu theo tổng giá trị đơn hàng và số lượng sản phẩm"** theo ba cách khác nhau:
+
+- **Cách tiếp cận 1:** Bạn chỉ đọc tài liệu đặc tả nghiệp vụ (SRS) và thao tác trực tiếp trên màn hình tạo đơn hàng của ứng dụng web. Bạn nhập các mức tổng tiền và số lượng khác nhau (ví dụ: đơn dưới `500.000 VNĐ`, đúng `500.000 VNĐ`, trên `500.000 VNĐ`, số lượng `0`, `1`, `10`) và đối chiếu kết quả hiển thị trên giao diện với bảng quy tắc chiết khấu trong tài liệu mà không mở mã nguồn hay cơ sở dữ liệu.
+- **Cách tiếp cận 2:** Lập trình viên mở trực tiếp hàm `calculateDiscount(orderAmount, itemCount)` trong mã nguồn, phân tích từng câu lệnh `if - else`, các toán tử logic `&&` / `||` và các nhánh rẽ bên trong hàm, sau đó viết bộ Unit Test sao cho mọi câu lệnh và mọi nhánh điều kiện (`True` và `False` của từng nhánh) đều được chạy qua ít nhất một lần.
+- **Cách tiếp cận 3:** Bạn thiết kế kịch bản kiểm thử cho luồng tạo đơn hàng và xuất hóa đơn dựa trên đặc tả nghiệp vụ (góc nhìn Black-box), nhưng đồng thời có nắm rõ kiến trúc hệ thống gồm hàng đợi xử lý bất đồng bộ (`Message Queue`) và cấu trúc bảng `invoices` trong cơ sở dữ liệu. Sau khi bấm tạo đơn trên giao diện, bạn truy vấn trực tiếp bảng dữ liệu và xem log xử lý hàng đợi để kiểm tra xem trạng thái hóa đơn nháp/chính thức và mã số thuế được ghi nhận đúng hay chưa, cũng như chủ động tạo dữ liệu khớp với cấu trúc bảng để kiểm tra các nhánh xử lý đặc biệt.
+
+Yêu cầu:
+
+1. Xác định **Cách tiếp cận 1**, **Cách tiếp cận 2** và **Cách tiếp cận 3** tương ứng với **Black-box Testing**, **White-box Testing** hay **Grey-box Testing**.
+2. Giải thích rõ điểm khác biệt cốt lõi về **nguồn thông tin đầu vào (thông tin nội bộ vs. đặc tả bên ngoài)** và **cách kiểm chứng kết quả** giữa ba cách tiếp cận trên.
+
+---
+
+::: info INFO
+Trong kiểm thử động (**Dynamic Testing** — thực thi chương trình để đánh giá hành vi và chất lượng), các kỹ thuật và cách tiếp cận kiểm thử thường được phân loại theo mức độ hiểu biết hoặc tiếp cận của người kiểm thử đối với cấu trúc bên trong của đối tượng kiểm thử (**Test Object**):
+
+1. **Black-box Testing (Kiểm thử hộp đen):**
+
+- **Bản chất:** Dựa trên đặc tả bên ngoài của hệ thống (tài liệu yêu cầu SRS, User Stories, quy tắc nghiệp vụ, giao diện/đầu vào - đầu ra) mà **không cần biết hoặc không phụ thuộc vào cấu trúc mã nguồn bên trong**.
+- **Trọng tâm:** Đánh giá xem hệ thống có đáp ứng đúng các yêu cầu chức năng và phi chức năng theo đặc tả hay không (tập trung vào đầu vào, đầu ra, điều kiện biên, phân vùng tương đương, bảng quyết định, chuyển đổi trạng thái).
+
+2. **White-box Testing (Kiểm thử hộp trắng/Glass-box/Structural Testing):**
+
+- **Bản chất:** Dựa trên **cấu trúc nội tại, mã nguồn, luồng điều khiển (Control Flow) hoặc luồng dữ liệu (Data Flow)** của phần mềm.
+- **Trọng tâm:** Đo lường và nâng cao độ bao phủ cấu trúc (**Structural Coverage** — như độ bao phủ câu lệnh Statement Coverage, độ bao phủ nhánh/quyết định Decision/Branch Coverage, đường đi độc lập), kiểm tra các nhánh rẽ ẩn, điều kiện logic phức tạp hoặc các đoạn mã khó kích hoạt qua giao diện thông thường.
+
+3. **Grey-box Testing (Kiểm thử hộp xám):**
+
+- **Bản chất:** Kết hợp giữa **Black-box Testing** và **White-box Testing**. Người kiểm thử không nhất thiết đọc toàn bộ mã nguồn như lập trình viên, nhưng **có kiến thức một phần về cấu trúc bên trong, kiến trúc hệ thống, cơ sở dữ liệu, API hoặc luồng xử lý** để thiết kế các kịch bản kiểm thử hộp đen thông minh, chính xác và có độ bao phủ rủi ro cao hơn.
+- **Ví dụ điển hình:** Kiểm thử API hoặc luồng thanh toán có truy vấn kiểm tra bảng dữ liệu trong cơ sở dữ liệu, đọc nhật ký hệ thống (Logs) hoặc nắm rõ cấu trúc trạng thái/hàng đợi xử lý để tạo dữ liệu kiểm thử trúng vào các nhánh xử lý quan trọng.
+
+*Lưu ý: **Static Testing** là kiểm thử không chạy mã nguồn — như Review tài liệu hoặc phân tích tĩnh — trong khi **Black-box**, **White-box** và **Grey-box** đều là các cách tiếp cận áp dụng trong **Dynamic Testing** khi thực thi chương trình.*
+:::
+
+1. Việc phân loại này dựa vào mức độ sử dụng thông tin về cấu trúc bên trong của đối tượng kiểm thử trong quá trình kiểm thử động (**Dynamic Testing**):
+
+* **Cách tiếp cận 1** (Chỉ đọc tài liệu đặc tả nghiệp vụ SRS, thao tác trên màn hình tạo đơn hàng và đối chiếu kết quả hiển thị trên giao diện mà không mở mã nguồn hay cơ sở dữ liệu): Thuộc **Black-box Testing (Kiểm thử hộp đen)**.
+* **Cách tiếp cận 2** (Mở trực tiếp hàm `calculateDiscount(orderAmount, itemCount)` trong mã nguồn, phân tích từng câu lệnh `if - else`, toán tử logic `&&` / `||` và viết Unit Test để bao phủ câu lệnh và nhánh điều kiện): Thuộc **White-box Testing (Kiểm thử hộp trắng / Structural Testing)**.
+* **Cách tiếp cận 3** (Thiết kế kịch bản dựa trên đặc tả nghiệp vụ nhưng có nắm rõ kiến trúc hàng đợi bất đồng bộ `Message Queue`, cấu trúc bảng `invoices` trong cơ sở dữ liệu và truy vấn bảng/xem log để kiểm chứng trạng thái hóa đơn và tạo dữ liệu khớp cấu trúc): Thuộc **Grey-box Testing (Kiểm thử hộp xám)**.
+
+2. Điểm khác biệt cốt lõi về nguồn thông tin đầu vào và cách kiểm chứng kết quả
+
+| Tiêu chí so sánh | Black-box Testing (Hộp đen) | White-box Testing (Hộp trắng) | Grey-box Testing (Hộp xám) |
+| --- | --- | --- | --- |
+| **Nguồn thông tin đầu vào** | Dựa trên **đặc tả bên ngoài** của hệ thống (tài liệu yêu cầu SRS, quy tắc nghiệp vụ, giao diện/đầu vào - đầu ra); không dựa vào mã nguồn bên trong. | Dựa trên **cấu trúc bên trong** (mã nguồn, luồng điều khiển, luồng dữ liệu, điều kiện rẽ nhánh của chương trình). | Kết hợp **đặc tả bên ngoài** (yêu cầu nghiệp vụ, luồng người dùng/API) với **hiểu biết một phần về cấu trúc nội tại** (lược đồ CSDL, kiến trúc dịch vụ/hàng đợi, trạng thái dữ liệu, log). |
+| **Cách kiểm chứng kết quả** | Đối chiếu **đầu ra quan sát được ở tầng giao diện/đặc tả** (ví dụ: số tiền chiết khấu hiển thị trên màn hình) với kết quả kỳ vọng theo tài liệu yêu cầu. | Đo lường **độ bao phủ cấu trúc** (Statement Coverage, Decision/Branch Coverage...) và đối chiếu giá trị trả về của hàm/đơn vị mã nguồn. | Kiểm chứng cả hành vi đầu ra lẫn **trạng thái nội tại/dữ liệu lưu trữ** (như bản ghi trong bảng `invoices`, trạng thái xử lý trên `Message Queue` hoặc nhật ký hệ thống). |
+
+#### Phân tích tình huống mã nguồn có nhánh điều kiện ẩn (White-box vs. Black-box)
+
+Một hệ thống **Tính phí giao hàng nội thành** có đoạn mã xử lý logic như sau:
+
+```text
+Nếu (khoảng cách <= 5 km):
+    phí_ship = 15000
+Ngược lại nếu (khoảng cách <= 10 km):
+    phí_ship = 25000
+Ngược lại:
+    phí_ship = 40000
+
+Nếu (trời mưa lớn VÀ đơn hàng < 200000):
+    phí_ship = phí_ship + 10000
+
+```
+
+Giả sử trong tài liệu đặc tả nghiệp vụ ban đầu, phần phụ thu trời mưa chỉ ghi chung chung là *"Có thể phụ thu khi thời tiết xấu"*, nhưng trong mã nguồn đã cài đặt cụ thể điều kiện `trời mưa lớn VÀ đơn hàng < 200000`. Một kiểm thử viên chỉ kiểm thử hộp đen theo các mốc khoảng cách (`3 km`, `7 km`, `12 km`) với trạng thái "trời không mưa" thì không bao giờ kích hoạt được nhánh cộng thêm `10.000 VNĐ` phí mưa lớn.
+
+Yêu cầu:
+
+1. Dựa trên đoạn logic trên, nếu áp dụng tiếp cận **White-box Testing** ở mức độ **bao phủ nhánh/quyết định (Branch/Decision Coverage)**, bạn cần thiết kế tối thiểu những trường hợp kiểm thử nào để đảm bảo các nhánh chính và nhánh phụ thu mưa đều được kích hoạt?
+2. Tại sao việc kết hợp tư duy **White-box/Grey-box** (hiểu cấu trúc điều kiện/luồng xử lý) với **Black-box** lại giúp giảm rủi ro bỏ sót các nhánh logic phức tạp so với chỉ kiểm thử hộp đen thuần túy?
+
+---
+
+1. Các trường hợp kiểm thử tối thiểu theo tiếp cận White-box (Branch/Decision Coverage)
+
+Để đạt **bao phủ nhánh/quyết định (Branch/Decision Coverage)** cho đoạn logic tính phí giao hàng trên, mỗi điều kiện quyết định (`if` / `else if` / `else` và điều kiện phụ thu mưa) cần được kích hoạt cả hai kết quả **Đúng (`True`)** và **Sai (`False`)** (tức là mọi nhánh thực thi đều đi qua ít nhất một lần):
+
+1. **Nhánh khoảng cách `<= 5 km` (`True`) và KHÔNG kích hoạt nhánh phụ thu mưa (`False`):** Ví dụ `khoảng cách = 3 km`, `trời mưa lớn = Không` (hoặc `Có` nhưng `đơn hàng = 250.000 VNĐ`, tức không nhỏ hơn `200.000 VNĐ`). Kết quả: `phí_ship = 15.000 VNĐ`.
+2. **Nhánh khoảng cách `<= 5 km` (`True`) và CÓ kích hoạt nhánh phụ thu mưa (`True`):** Ví dụ `khoảng cách = 4 km`, `trời mưa lớn = Có`, `đơn hàng = 150.000 VNĐ` (nhỏ hơn `200.000 VNĐ`). Kết quả: `phí_ship = 15.000 + 10.000 = 25.000 VNĐ`.
+3. **Nhánh `Ngược lại nếu (khoảng cách <= 10 km)` (`True`, sau khi nhánh `<= 5 km` là `False`) và KHÔNG phụ thu mưa (`False`):** Ví dụ `khoảng cách = 7 km`, `trời mưa lớn = Không`. Kết quả: `phí_ship = 25.000 VNĐ`.
+4. **Nhánh `Ngược lại nếu (khoảng cách <= 10 km)` (`True`) và CÓ phụ thu mưa (`True`):** Ví dụ `khoảng cách = 8 km`, `trời mưa lớn = Có`, `đơn hàng = 120.000 VNĐ`. Kết quả: `phí_ship = 25.000 + 10.000 = 35.000 VNĐ`.
+5. **Nhánh `Ngược lại` (`khoảng cách > 10 km`) và KHÔNG phụ thu mưa (`False`):** Ví dụ `khoảng cách = 12 km`, `trời mưa lớn = Không`. Kết quả: `phí_ship = 40.000 VNĐ`.
+6. **Nhánh `Ngược lại` (`khoảng cách > 10 km`) và CÓ phụ thu mưa (`True`):** Ví dụ `khoảng cách = 15 km`, `trời mưa lớn = Có`, `đơn hàng = 180.000 VNĐ`. Kết quả: `phí_ship = 40.000 + 10.000 = 50.000 VNĐ`.
+
+*(Lưu ý: Nếu yêu cầu mức độ bao phủ điều kiện phức tạp hơn như Condition/MC/DC cho biểu thức `trời mưa lớn VÀ đơn hàng < 200.000`, cần bổ sung thêm các trường hợp tách riêng từng vế điều kiện `True`/`False`).*
+
+2. Lý do kết hợp White-box/Grey-box với Black-box giảm rủi ro bỏ sót nhánh logic
+
+Khi chỉ kiểm thử **Black-box** dựa trên tài liệu đặc tả mơ hồ (*"Có thể phụ thu khi thời tiết xấu"*), kiểm thử viên không biết chính xác ngưỡng điều kiện (`trời mưa lớn` kết hợp `đơn hàng < 200.000`) và dễ bỏ qua việc tổ hợp trạng thái thời tiết với giá trị đơn hàng ở các mốc khoảng cách. Khi có tư duy **White-box** hoặc **Grey-box** (nắm được cấu trúc rẽ nhánh và điều kiện logic bên trong), người kiểm thử nhìn thấy rõ các nhánh điều kiện ẩn hoặc điều kiện ghép (`&&` / `||`) trong mã nguồn/luồng xử lý, từ đó thiết kế bộ dữ liệu **Black-box** có chủ đích để kích hoạt đủ các nhánh đó và phát hiện sớm lỗi logic hoặc sự sai lệch giữa mã nguồn và tài liệu đặc tả.
+
+#### Vận dụng Grey-box Testing trong kiểm thử tích hợp API và cơ sở dữ liệu
+
+Bạn đang kiểm thử tính năng **"Nạp tiền vào ví điện tử qua cổng thanh toán"** gồm các bước: ứng dụng gửi yêu cầu nạp tiền tới máy chủ API (`POST /api/v1/wallet/topup`), máy chủ gọi cổng thanh toán, nhận kết quả và cập nhật số dư ví của người dùng trong cơ sở dữ liệu.
+
+* Khi kiểm thử thuần túy từ giao diện ứng dụng, bạn thấy đôi khi sau khi nạp tiền thành công, số dư trên màn hình chính chưa đổi ngay nếu người dùng chưa kéo làm mới màn hình, hoặc hệ thống ghi nhận giao dịch thành công nhưng số dư ví bị cộng thiếu do lỗi làm tròn ở bước lưu cơ sở dữ liệu.
+* Nhờ có kiến thức **Grey-box**, bạn biết tên bảng lưu giao dịch (`wallet_transactions`), bảng lưu số dư (`wallets`) và các trạng thái giao dịch (`PENDING`, `SUCCESS`, `FAILED`).
+
+Yêu cầu:
+
+1. Hãy đề xuất **3 kịch bản kiểm thử theo hướng Grey-box Testing** cho luồng nạp tiền này (kết hợp thao tác/yêu cầu nghiệp vụ với việc kiểm tra trạng thái dữ liệu ở tầng cơ sở dữ liệu hoặc luồng xử lý trung gian).
+2. Nêu rõ lợi ích thực tế của cách làm **Grey-box** trong tình huống này so với việc chỉ quan sát mỗi giao diện người dùng (UI).
+
+---
+
+1. Ba kịch bản kiểm thử theo hướng Grey-box Testing cho luồng nạp tiền ví điện tử
+
+**Kiểm tra tính chính xác của số dư và lịch sử giao dịch trong cơ sở dữ liệu sau khi nạp tiền (tránh nhầm lẫn do giao diện chưa làm mới):**
+
+* *Thao tác và cách kiểm chứng Grey-box:* Thực hiện nạp `100.000 VNĐ` qua luồng `POST /api/v1/wallet/topup` với cổng thanh toán trả về thành công; sau đó truy vấn trực tiếp bảng `wallet_transactions` (kiểm tra bản ghi giao dịch mới có trạng thái `SUCCESS` và số tiền đúng `100.000 VNĐ` không) và bảng `wallets` (kiểm tra số dư trong CSDL đã tăng chính xác `100.000 VNĐ` chưa, kể cả khi màn hình UI chưa kịp cập nhật).
+
+**Kiểm tra tính nhất quán trạng thái khi giao dịch gặp lỗi hoặc đang chờ xử lý (`PENDING` / `FAILED`):**
+
+* *Thao tác và cách kiểm chứng Grey-box:* Giả lập tình huống cổng thanh toán trả về lỗi hoặc phản hồi chậm khi nạp tiền; sau đó kiểm tra trạng thái bản ghi trong bảng `wallet_transactions` (xác nhận lưu đúng `FAILED` hoặc `PENDING` theo quy tắc chứ không lưu nhầm `SUCCESS`) và đối chiếu số dư trong bảng `wallets` để đảm bảo không cộng tiền sai khi giao dịch thất bại.
+
+**Kiểm tra lỗi làm tròn số/độ chính xác thập phân khi nạp các mệnh giá lẻ hoặc quy đổi:**
+
+* *Thao tác và cách kiểm chứng Grey-box:* Thực hiện giao dịch nạp tiền có số tiền lẻ hoặc phí/chiết khấu tạo ra số thập phân; sau đó kiểm tra giá trị lưu thực tế trong cột số dư của bảng `wallets` trong cơ sở dữ liệu để phát hiện lỗi cắt cụt/làm tròn sai kiểu dữ liệu lưu trữ mà mắt thường trên giao diện có thể khó nhận ra ngay.
+
+2. Lợi ích thực tế của Grey-box so với việc chỉ quan sát giao diện người dùng (UI)
+
+- **Phân biệt đúng bản chất lỗi hiển thị (UI) và lỗi dữ liệu/nghiệp vụ (Backend/DB):** Nếu số dư trên màn hình chưa đổi vì UI chưa làm mới nhưng dữ liệu trong bảng `wallets` đã đúng, cách làm Grey-box giúp khoanh vùng ngay lỗi nằm ở tầng giao diện chứ không phải lỗi cộng tiền sai trong cơ sở dữ liệu; ngược lại, nếu UI hiển thị đúng do cache tạm nhưng trong `wallets` bị cộng sai thì phát hiện kịp thời nguy cơ sai lệch dữ liệu tài chính.
+- **Thiết kế dữ liệu kiểm thử sát cấu trúc hệ thống hơn:** Nắm được cấu trúc bảng và trạng thái nội bộ giúp kiểm thử viên tạo các tình huống kiểm thử biên và ngoại lệ chính xác, rút ngắn thời gian điều tra khi xảy ra sự cố.
+
+#### Lựa chọn phương pháp tiếp cận phù hợp theo vai trò và mục tiêu kiểm thử
+
+Trong một dự án phần mềm, có 4 tình huống kiểm thử dưới đây:
+
+- Lập trình viên viết các bài kiểm thử tự động ở cấp độ hàm/lớp để đạt độ bao phủ câu lệnh (Statement Coverage) và nhánh (Decision Coverage) cao nhất trước khi bàn giao mã nguồn.
+- Đội ngũ kiểm thử đối chiếu toàn bộ màn hình chức năng, quy tắc nghiệp vụ và điều kiện biên của hệ thống đặt lịch hẹn với tài liệu yêu cầu của khách hàng — những người kiểm thử này không đọc mã nguồn hệ thống.
+- Kỹ sư kiểm thử API/hệ thống sử dụng kiến thức về lược đồ cơ sở dữ liệu (Database Schema), cấu trúc mã lỗi API và luồng xử lý bất đồng bộ để thiết kế các ca kiểm thử dữ liệu và kiểm chứng kết quả lưu trữ sau khi gọi API.
+- Một nhóm rà soát thủ công tài liệu đặc tả yêu cầu (SRS) và sơ đồ thiết kế kiến trúc trên giấy trước khi bắt đầu lập trình để tìm điểm mâu thuẫn.
+
+Yêu cầu:
+
+1. Hãy phân loại từng tình huống trên (`1`, `2`, `3`, `4`) vào đúng nhóm tương ứng (**White-box Testing**, **Black-box Testing**, **Grey-box Testing**, hoặc **Static Testing — không phải Dynamic Testing hộp đen/trắng/xám**).
+2. Tóm tắt ngắn gọn một câu nhận diện nhanh cho từng khái niệm (**Black-box**, **White-box**, **Grey-box**) để bạn dễ áp dụng khi ôn tập hoặc phỏng vấn.
+
+---
+
+1. Phân loại 4 tình huống
+
+- **Tình huống 1** (Lập trình viên viết kiểm thử tự động ở cấp độ hàm/lớp để đạt Statement Coverage và Decision Coverage trước khi bàn giao mã nguồn): Thuộc **White-box Testing** (thực hiện trong Dynamic Testing ở cấp độ Unit/Component Testing).
+- **Tình huống 2** (Kiểm thử viên đối chiếu màn hình chức năng, quy tắc nghiệp vụ và điều kiện biên của hệ thống đặt lịch hẹn với tài liệu yêu cầu mà không đọc mã nguồn): Thuộc **Black-box Testing** (thực hiện trong Dynamic Testing).
+- **Tình huống 3** (Kỹ sư kiểm thử API/hệ thống dùng kiến thức về Database Schema, mã lỗi API và luồng xử lý bất đồng bộ để thiết kế test và kiểm chứng kết quả lưu trữ sau khi gọi API): Thuộc **Grey-box Testing** (thực hiện trong Dynamic Testing).
+- **Tình huống 4** (Nhóm rà soát thủ công tài liệu đặc tả yêu cầu SRS và sơ đồ thiết kế kiến trúc trên giấy trước khi lập trình): Thuộc **Static Testing — cụ thể là Review tài liệu** *(không phải Dynamic Testing hộp đen, hộp trắng hay hộp xám, vì không thực thi mã chương trình)*.
+
+2. Một câu nhận diện nhanh cho từng khái niệm
+
+- **Black-box Testing:** Kiểm thử dựa trên **đặc tả đầu vào - đầu ra và yêu cầu bên ngoài** mà không cần nhìn vào cấu trúc mã nguồn bên trong.
+- **White-box Testing:** Kiểm thử dựa trên **cấu trúc mã nguồn, luồng điều khiển và nhánh rẽ bên trong** để đo và nâng cao độ bao phủ cấu trúc.
+- **Grey-box Testing:** Kiểm thử kết hợp **góc nhìn đặc tả/nghiệp vụ bên ngoài với hiểu biết một phần về cấu trúc nội tại (CSDL, API, kiến trúc, log)** để thiết kế và kiểm chứng test hiệu quả hơn.
 
 # Test Design Techniques
 
@@ -1537,7 +2147,7 @@ Sử dụng Boundary Value Analysis (BVA), hãy thiết kế các tập test cas
 
 Giả định cả hai trường `Duration` và `Number of Students` đều là số nguyên. Hệ thống không chấp nhận giá trị thập phân, ký tự hoặc dữ liệu không đúng định dạng. Các test case trong bài tập tập trung vào kiểm thử ranh giới của miền giá trị số nguyên.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Để thiết kế BVA test set, trước tiên ta cần xác định các phạm vi hợp lệ, giá trị danh nghĩa, và sau đó sinh ra các giá trị biên cho từng biến đầu vào. Có 2 biến đầu vào:
 
@@ -1754,7 +2364,7 @@ Sử dụng Boundary Value Analysis (BVA), hãy thiết kế các tập test cas
 - Trình bày các test case dưới dạng bảng.
 - Đối với Worst-case BVA và Robust Worst-case BVA, chỉ trình bày một vài test case đại diện.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Để thiết kế các tập test case BVA, trước ta cần xác định các phạm vi hợp lệ, các giá trị nominal, và các giá trị biên cho từng biến đầu vào. Có 4 biến đầu vào:
 
@@ -1946,7 +2556,7 @@ Sử dụng Equivalence Class Partitioning (ECP), hãy thiết kế các tập t
 - Trình bày các test case dưới dạng bảng.
 - Đối với Strong Robust ECP, chỉ trình bày một vài test case đại diện.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Để thiết kế các tập test case ECP, trước tiên ta cần xác định các equivalence classes cho từng biến đầu vào. Hệ thống chỉ chấp nhận đặt vé khi cả hai đầu vào đều thuộc về các equivalence classes hợp lệ:
 
@@ -2072,7 +2682,7 @@ Sử dụng kỹ thuật Equivalence Partitioning (ECP), hãy thiết kế các 
 - Xác định các tương đương (equivalence classes) cho từng đầu vào.
 - Trình bày các test case dưới dạng bảng (đối với Strong Robust ECP, chỉ trình bày một vài test case đại diện).
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Để thiết kế các tập test case ECP, trước tiên ta cần xác định các equivalence classes cho từng biến đầu vào. Hệ thống chỉ chấp nhận yêu cầu đặt tủ khi cả hai đầu vào đều thuộc về các equivalence classes hợp lệ:
 
@@ -2185,7 +2795,7 @@ Quy tắc xử lý và phê duyệt của hệ thống như sau:
 - Hồ sơ bị từ chối theo quy tắc nghiệp vụ nếu `Employment Type` là F, hoặc nếu Credit Score thuộc nhóm Weak và Monthly Income thuộc Tier 1, mặc dù cả hai giá trị đầu vào đều hợp lệ.
 - Hệ thống hiển thị Thông báo lỗi (Error) nếu có bất kỳ trường nào có dữ liệu không hợp lệ (out of range/invalid character/blank).
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Để thiết kế các tập test case ECP, trước tiên ta cần xác định các equivalence classes cho từng biến đầu vào bằng cách xây dựng bảng Phân tích các Lớp Tương Đương (Equivalence Classes):
 
@@ -2301,7 +2911,7 @@ Sử dụng Decision Table Testing, hãy xây dựng một Decision Table cho c�
 - Rút ra các test case từ decision table.
 - Giải thích xem bài toán có chứa quy tắc vô lý/bất khả thi (impossible rule) nào không.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 Trước tiên, ta cần xác định các business conditions:
 - C1: Tài khoản có đang hoạt động không?
@@ -2546,7 +3156,7 @@ Bảng Test Coverage Matrix:
 
 Hãy thiết kể bảng test case đầy đủ, và xác định ít nhất năm lỗi có thể xảy ra nếu lập trình viên triển khai sai logic trạng thái.
 
-**LỜI GIẢI CHI TIẾT**
+---
 
 State Transition Testing là một kỹ thuật Black Box Testing dựa trên mô hình, dùng để kiểm tra hành vi của hệ thống khi nó chuyển từ trạng thái này sang trạng thái khác dưới tác động của các sự kiện.
 
