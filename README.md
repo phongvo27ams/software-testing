@@ -859,7 +859,7 @@ Yêu cầu:
 
 * **Làm phát sinh hàng loạt kịch bản ở trạng thái `Blocked` ngay từ những ngày đầu:** Các luồng phụ thuộc vào xác thực OTP hoặc dữ liệu địa giới hành chính mới không thể thực hiện trọn vẹn, khiến tiến độ thực thi thực tế bị đình trệ dù kịch bản đã được thiết kế sẵn.
 * **Tiêu tốn thời gian điều tra lỗi môi trường và làm lệch bức tranh chất lượng ban đầu:** Tester mất thời gian xác minh xem lỗi xuất phát từ mã nguồn ứng dụng hay từ cấu hình/dữ liệu môi trường chưa sẵn sàng, làm giảm số lượng kịch bản có thể chạy hoàn chỉnh trong quỹ thời gian `5` ngày.
-* **Đẩy áp lực sửa lỗi và kiểm thử lại (Re-testing / Regression) dồn về cuối đợt:** Khi môi trường được sửa muộn, các luồng bị chặn mới bắt đầu được chạy và phát hiện lỗi muộn hơn, làm thu hẹp khoảng thời gian kiểm thử lại và kiểm thử hồi quy trước khi chốt kết quả.
+* **Đẩy áp lực sửa lỗi và kiểm thử lại (Re-testing/Regression) dồn về cuối đợt:** Khi môi trường được sửa muộn, các luồng bị chặn mới bắt đầu được chạy và phát hiện lỗi muộn hơn, làm thu hẹp khoảng thời gian kiểm thử lại và kiểm thử hồi quy trước khi chốt kết quả.
 
 2. Phân loại, xử lý trạng thái và báo cáo minh bạch trong Test Execution
 
@@ -872,7 +872,29 @@ Trong giai đoạn **Test Execution**, cần phân loại rõ trạng thái và 
 
 Khi báo cáo cho **Test Lead** và **PM**, cần trình bày tách bạch: tổng số Test Case, số lượng đã thực thi (`Passed` + `Failed`), số lượng chưa thể chạy do `Blocked` (kèm nguyên nhân môi trường/phụ thuộc cụ thể), số lượng lỗi mở theo mức độ nghiêm trọng và tỷ lệ hoàn thành **Confirmation/Regression Testing**, giúp Test Lead và PM có bức tranh trung thực để điều phối xử lý điểm nghẽn và đánh giá rủi ro tiến độ.
 
+#### Đánh giá tầm quan trọng của giai đoạn Đóng kiểm thử (Test Closure)
 
+Một dự án xây dựng phần mềm **Quản lý bán hàng cho chuỗi cửa hàng thời trang** vừa hoàn thành giai đoạn thực thi kiểm thử và bàn giao bản phát hành đầu tiên. Một số thành viên trong nhóm nói rằng: *"Đã chạy xong Test Case và sửa lỗi rồi thì coi như xong việc, không cần làm bước Test Closure, tổng kết số liệu hay lưu trữ tài liệu kiểm thử làm gì cho mất công."*
+
+Yêu cầu:
+
+1. Hãy phân tích **3 rủi ro hoặc thiệt hại thực tế** mà dự án/nhóm kiểm thử có thể gặp phải ở các phiên bản cập nhật sau hoặc khi bàn giao bảo trì nếu bỏ qua giai đoạn **Test Closure**.
+2. Nêu **4 nội dung cốt lõi** cần có trong **Báo cáo tổng kết kiểm thử (Test Summary Report)** ở cuối chu kỳ kiểm thử để giúp các bên liên quan đánh giá chất lượng và quyết định phù hợp.
+
+---
+
+1. Ba rủi ro hoặc thiệt hại thực tế nếu bỏ qua giai đoạn Test Closure
+
+- **Mất mát hoặc phân mảnh tài sản kiểm thử (Testware) cho các đợt cập nhật và bảo trì sau:** Nếu không lưu trữ, sắp xếp và bàn giao có hệ thống bộ Test Case, Test Data, môi trường/cấu hình và lịch sử lỗi/kết quả kiểm thử, các chu kỳ nâng cấp hoặc bảo trì về sau sẽ phải làm lại từ đầu, gây tốn kém nguồn lực và dễ bỏ sót các luồng nghiệp vụ đặc thù của chuỗi cửa hàng thời trang.
+- **Thiếu căn cứ đánh giá chất lượng minh bạch khi ra quyết định phát hành hoặc nghiệm thu:** Không đối chiếu đầy đủ các kết quả với **Exit Criteria** và không tổng hợp báo cáo tổng kết khiến PM, PO và các bên liên quan thiếu bức tranh toàn cảnh về các lỗi còn tồn đọng, rủi ro chưa xử lý hoặc phạm vi chưa kịp kiểm thử trước khi bàn giao.
+- **Lặp lại sai lầm cũ trong quy trình và dữ liệu/môi trường ở các chu kỳ tiếp theo:** Nếu không tổng kết số liệu đo lường (**Metrics**) và tổ chức rút kinh nghiệm (**Lessons Learned**), các điểm nghẽn về chuẩn bị dữ liệu, phối hợp sửa lỗi hoặc phân bổ thời gian kiểm thử sẽ tiếp tục tái diễn ở những phiên bản kế tiếp.
+
+2. Bốn nội dung cốt lõi cần có trong Báo cáo tổng kết kiểm thử (Test Summary Report)
+
+- **Phạm vi kiểm thử, môi trường và mức độ hoàn thành theo kế hoạch:** Nêu rõ phiên bản được kiểm thử, phạm vi đã thực hiện/chưa thực hiện, tình trạng môi trường kiểm thử và sự đối chiếu với các tiêu chí kết thúc (**Exit Criteria**).
+- **Thống kê kết quả thực thi kiểm thử:** Tổng hợp số lượng/tỷ lệ Test Case theo trạng thái (`Passed`, `Failed`, `Blocked`, chưa chạy) theo từng nhóm chức năng hoặc mức độ ưu tiên.
+- **Tình hình khiếm khuyết (Defects) và đánh giá rủi ro chất lượng còn tồn đọng:** Thống kê số lượng lỗi đã phát hiện, đã sửa/xác minh lại và đặc biệt là danh sách các lỗi còn mở (**Open Defects**) kèm phân tích mức độ nghiêm trọng, tác động nghiệp vụ và phương án xử lý/giảm thiểu rủi ro.
+- **Khuyến nghị ra quyết định và bài học kinh nghiệm:** Đưa ra đánh giá khách quan về mức độ sẵn sàng của sản phẩm/phiên bản để hỗ trợ ra quyết định phát hành/nghiệm thu, kèm các ghi nhận rút kinh nghiệm cho các chu kỳ kiểm thử tiếp theo.
 
 # Testing Levels and Testing Types
 
@@ -2120,6 +2142,215 @@ Yêu cầu:
 - **Grey-box Testing:** Kiểm thử kết hợp **góc nhìn đặc tả/nghiệp vụ bên ngoài với hiểu biết một phần về cấu trúc nội tại (CSDL, API, kiến trúc, log)** để thiết kế và kiểm chứng test hiệu quả hơn.
 
 # Test Design Techniques
+
+## Requirement Analysis
+
+### Cách đọc hiểu tài liệu SRS (Software Requirement Specification), User Story và Acceptance Criteria
+
+#### Rà soát tài liệu SRS để phát hiện điểm mơ hồ, mâu thuẫn và thiếu sót (Testability Review)
+
+Bạn nhận được một đoạn trích từ tài liệu **SRS** của tính năng **"Đổi điểm tích lũy thành phiếu giảm giá (Voucher)"** trên ứng dụng bán lẻ như sau:
+
+- **REQ-01:** Khách hàng thành viên có thể dùng điểm tích lũy để đổi lấy Voucher giảm giá trên ứng dụng một cách nhanh chóng và tiện lợi.
+- **REQ-02:** Tỷ lệ quy đổi chuẩn là `1.000 điểm = 10.000 VNĐ`. Mỗi lần đổi tối thiểu `5.000 điểm` và tối đa `50.000 điểm`.
+- **REQ-03:** Voucher sau khi đổi có thời hạn sử dụng trong `30 ngày` và chỉ áp dụng cho đơn hàng có giá trị lớn hơn mệnh giá Voucher.
+- **REQ-04:** Khách hàng hạng VIP được ưu đãi đổi tối đa `100.000 điểm` mỗi lần và điểm đã đổi không bao giờ bị hoàn lại trong mọi trường hợp.
+- **REQ-05:** Nếu đơn hàng sử dụng Voucher bị hủy do lỗi hệ thống của cửa hàng, toàn bộ điểm dùng để đổi Voucher đó sẽ được hoàn trả lại vào tài khoản của khách hàng trong vòng `24 giờ`.
+
+Yêu cầu:
+
+1. Với tư duy của một Kiểm thử viên trong giai đoạn **Requirement Analysis**, hãy chỉ ra **ít nhất 4 điểm bất thường** (bao gồm điểm mơ hồ/không đo lường được, điểm mâu thuẫn giữa các yêu cầu và các tình huống biên/ngoại lệ bị bỏ sót) trong đoạn trích SRS trên.
+2. Hãy viết **4 câu hỏi làm rõ (Clarification Questions)** cụ thể, súc tích và mang tính xây dựng để gửi cho Chuyên viên phân tích nghiệp vụ (BA) trước khi bạn bắt tay vào thiết kế Test Cases.
+
+---
+
+::: info INFO
+Trong giai đoạn **Requirement Analysis (Phân tích yêu cầu)**, nhiệm vụ của kiểm thử viên không chỉ là đọc thuộc lòng tài liệu mà phải **đánh giá tính kiểm thử được (Testability)**, phát hiện sớm các khiếm khuyết trên văn bản (điểm mơ hồ, mâu thuẫn, thiếu sót) và trích xuất các **Điều kiện kiểm thử (Test Conditions)** chính xác.
+
+1. **Tài liệu SRS (Software Requirement Specification — Đặc tả yêu cầu phần mềm):**
+
+- Thường dùng trong các dự án theo mô hình truyền thống hoặc hệ thống nghiệp vụ phức tạp; mô tả chi tiết các **yêu cầu chức năng (Functional Requirements)**, **yêu cầu phi chức năng (Non-functional Requirements)**, luồng dữ liệu, quy tắc nghiệp vụ (**Business Rules**), giao diện và ràng buộc hệ thống.
+- **Cách đọc hiểu hiệu quả cho Tester:** Tách bạch từng yêu cầu theo cấu trúc **Đầu vào (Inputs) $\rightarrow$ Điều kiện/Quy tắc xử lý (Business Logic/Rules) $\rightarrow$ Đầu ra (Outputs) $\rightarrow$ Ngoại lệ & Xử lý lỗi (Exceptions)**. Đồng thời kiểm tra 5 tiêu chí chất lượng yêu cầu: *Rõ ràng (Unambiguous), Đầy đủ (Complete), Nhất quán (Consistent), Có thể kiểm chứng được (Verifiable/Testable) và Khả thi (Feasible)*.
+
+2. **User Story (Câu chuyện người dùng — Phổ biến trong Agile/Scrum):**
+
+- Mô tả ngắn gọn giá trị nghiệp vụ dưới góc nhìn người dùng theo cấu trúc chuẩn:
+> **As a** `[Vai trò người dùng — Who]`, **I want to** `[Hành động / Chức năng — What]`, **so that** `[Mục tiêu / Giá trị mang lại — Why]`.
+- Một User Story tốt thường được đánh giá theo bộ tiêu chí **INVEST** (*Independent — Độc lập, Negotiable — Có thể thương lượng, Valuable — Có giá trị, Estimable — Có thể ước lượng, Small — Đủ nhỏ, Testable — Có thể kiểm thử được*).
+
+3. **Acceptance Criteria (AC — Tiêu chí chấp nhận):**
+
+- Là tập hợp các điều kiện cụ thể mà phần mềm phải thỏa mãn để **Product Owner (PO)** hoặc khách hàng chấp nhận User Story đó là hoàn thành (**Done**). AC đóng vai trò là ranh giới phạm vi và là căn cứ trực tiếp để viết **Test Conditions** và **Test Cases**.
+- Hai cách viết AC phổ biến nhất trong thực tế:
+  - **Dạng gạch đầu dòng theo quy tắc (Rule-oriented/Checklist):** Liệt kê trực tiếp các điều kiện nghiệp vụ và hành vi mong đợi.
+  - **Dạng kịch bản hành vi (Scenario-oriented — Gherkin):** Sử dụng cấu trúc **Given** *(Ngữ cảnh / Điều kiện tiên quyết)* $\rightarrow$ **When** *(Hành động kích hoạt)* $\rightarrow$ **Then** *(Kết quả kỳ vọng quan sát được)*.
+:::
+
+1. Các điểm bất thường trong đoạn trích SRS
+
+Một tài liệu yêu cầu tốt phải rõ ràng, nhất quán, đầy đủ và có thể kiểm chứng được. Trong đoạn trích SRS trên có 5 điểm bất thường tiêu biểu:
+
+- **Mơ hồ, không định lượng được (Unverifiable/Ambiguous) tại `REQ-01`:** Cụm từ *"một cách nhanh chóng và tiện lợi"* mang tính cảm tính, không có ngưỡng đo lường cụ thể (ví dụ: thời gian phản hồi tối đa bao nhiêu giây, số bước thao tác tối đa là bao nhiêu), khiến kiểm thử viên không có tiêu chí khách quan để kết luận Đạt hay Không đạt.
+- **Mâu thuẫn trực tiếp giữa `REQ-04` và `REQ-05`:** Ở `REQ-04`, hệ thống quy định *"điểm đã đổi không bao giờ bị hoàn lại trong mọi trường hợp"*, nhưng ở `REQ-05` lại quy định *"Nếu đơn hàng sử dụng Voucher bị hủy do lỗi hệ thống của cửa hàng, toàn bộ điểm dùng để đổi Voucher đó sẽ được hoàn trả lại vào tài khoản của khách hàng trong vòng `24 giờ`"*. Hai quy định này đối nghịch nhau về mặt logic nghiệp vụ.
+- **Thiếu quy tắc làm tròn/bội số điểm quy đổi tại `REQ-02`:** `REQ-02` nêu tỷ lệ `1.000 điểm = 10.000 VNĐ`, tối thiểu `5.000 điểm` và tối đa `50.000 điểm`, nhưng không nói rõ khách hàng có bắt buộc phải đổi theo bội số của `1.000 điểm` hay không (ví dụ: nhập `5.500 điểm` thì xử lý thế nào).
+- **Thiếu điều kiện biên và xử lý hoàn tiền/mệnh giá tại `REQ-03`:** `REQ-03` quy định đơn hàng phải có giá trị *"lớn hơn mệnh giá Voucher"*, nhưng không nêu trường hợp bằng mệnh giá Voucher (`=`) và không quy định xử lý khi giá trị đơn hàng sau khi áp dụng Voucher nhỏ hơn mệnh giá Voucher (ví dụ: đơn hàng hủy một phần sản phẩm sau khi đặt, hoặc Voucher không được thối lại tiền thừa).
+- **Thiếu các tình huống ngoại lệ/biên phổ biến:** Chưa nêu rõ cách xử lý khi số dư điểm của khách hàng nhỏ hơn `5.000 điểm`, khi Voucher hết hạn `30 ngày` hoặc đã sử dụng rồi bị hủy đơn do lỗi từ phía khách hàng, cũng như cách tính mốc `24 giờ` hoàn điểm (tính từ thời điểm ghi nhận lỗi hủy đơn hay từ thời điểm đơn bị hủy).
+
+2. Bốn câu hỏi làm rõ (Clarification Questions) gửi BA
+
+- **Về mâu thuẫn `REQ-04` và `REQ-05`:** Trường hợp đơn hàng áp dụng Voucher bị hủy do lỗi hệ thống của cửa hàng sẽ ưu tiên áp dụng quy tắc hoàn điểm trong `24 giờ` theo `REQ-05` hay áp dụng quy tắc không hoàn điểm theo `REQ-04`? Nếu hoàn điểm thì có áp dụng cho cả khách hàng hạng VIP không?
+- **Về bội số điểm và bước nhảy tại `REQ-02`:** Người dùng có bắt buộc chỉ được nhập số điểm là bội số của `1.000 điểm` (từ `5.000` đến `50.000` điểm, hoặc `100.000` điểm với hạng VIP) hay được nhập số lẻ khác? Nếu nhập sai bội số thì hệ thống thông báo thế nào?
+- **Về điều kiện giá trị đơn hàng tại `REQ-03`:** Cụm từ *"giá trị lớn hơn mệnh giá Voucher"* áp dụng cho tổng giá trị đơn hàng trước phí vận chuyển hay sau khi trừ khuyến mãi khác, và nếu đơn hàng có giá trị bằng đúng mệnh giá Voucher thì có được áp dụng không?
+- **Về tiêu chí định lượng cho `REQ-01`:** Có ngưỡng thời gian phản hồi tối đa hoặc giới hạn số thao tác nào được quy định cho luồng đổi điểm lấy Voucher để làm cơ sở đánh giá yêu cầu này hay không?
+
+#### Bóc tách User Story và Acceptance Criteria (dạng Given - When - Then) thành Test Conditions
+
+Trong một dự án **Agile/Scrum** xây dựng nền tảng **Đặt lịch học gia sư trực tuyến**, bạn nhận được **User Story** và bộ **Acceptance Criteria (AC)** sau từ Product Owner:
+
+**User Story US-14:**
+
+> **As a** Học viên đã đăng ký tài khoản,
+> **I want to** hủy lịch học đã đặt trước giờ học diễn ra,
+> **so that** tôi có thể chủ động sắp xếp thời gian khi có việc bận đột xuất và được bảo toàn học phí theo quy định.
+
+**Acceptance Criteria (AC):**
+
+- **AC-01 (Hủy sớm trước `24 giờ`):**
+  - **Given** học viên có một buổi học ở trạng thái "Đã xác nhận" và thời điểm hủy cách giờ bắt đầu học lớn hơn hoặc bằng `24 giờ`,
+  - **When** học viên chọn "Hủy lịch học" và xác nhận lý do hủy,
+  - **Then** hệ thống chuyển trạng thái buổi học sang "Đã hủy", hoàn `100%` số buổi học về gói học của học viên và gửi thông báo cho gia sư.
+
+- **AC-02 (Hủy muộn trong vòng dưới `24 giờ` nhưng trên `2 giờ`):**
+  - **Given** học viên có một buổi học ở trạng thái "Đã xác nhận" và thời gian còn lại trước giờ học nhỏ hơn `24 giờ` nhưng lớn hơn hoặc bằng `2 giờ`,
+  - **When** học viên chọn "Hủy lịch học" và xác nhận lý do hủy,
+  - **Then** hệ thống hiển thị cảnh báo phí hủy `50%` trước khi xác nhận; nếu học viên đồng ý, hệ thống chuyển trạng thái sang "Đã hủy", chỉ hoàn `50%` giá trị buổi học vào ví tín dụng nội bộ và gửi thông báo cho gia sư.
+
+- **AC-03 (Sát giờ học dưới `2 giờ` hoặc buổi học đã bắt đầu):**
+  - **Given** thời gian còn lại trước giờ bắt đầu học nhỏ hơn `2 giờ` (hoặc buổi học đang diễn ra/đã hoàn tất),
+  - **When** học viên truy cập chi tiết buổi học,
+  - **Then** nút "Hủy lịch học" bị vô hiệu hóa (hoặc ẩn đi) và hệ thống không cho phép hủy tự động trên ứng dụng.
+
+Yêu cầu:
+
+1. Hãy phân tích cấu trúc **Who — What — Why** của `US-14` và giải thích giá trị của phần **Why (so that...)** đối với người kiểm thử.
+2. Từ 3 tiêu chí **Given - When - Then** trên, hãy trích xuất danh sách đầy đủ các **Điều kiện kiểm thử (Test Conditions)** (bao gồm các trạng thái buổi học, các mốc giá trị biên thời gian `24 giờ` và `2 giờ`, luồng xác nhận/từ chối cảnh báo và dữ liệu hoàn trả).
+3. Chỉ ra **2 tình huống ngoại lệ/biên mở rộng** mà bộ AC trên chưa đề cập rõ nhưng Tester nên trao đổi thêm với PO trong buổi **Backlog Refinement/Sprint Planning**.
+
+---
+
+1. Phân tích cấu trúc Who — What — Why của `US-14` và giá trị của phần Why
+
+- **Who (As a):** Học viên đã đăng ký tài khoản.
+- **What (I want to):** Hủy lịch học đã đặt trước giờ học diễn ra.
+- **Why (so that):** Chủ động sắp xếp thời gian khi có việc bận đột xuất và được bảo toàn học phí theo quy định.
+
+Giá trị của phần `Why (so that...)` đối với người kiểm thử:** Phần `Why` giúp kiểm thử viên hiểu **mục đích kinh doanh và giá trị cốt lõi** đứng sau yêu cầu. Nhờ đó, Tester không chỉ kiểm tra đúng/sai bề mặt nút bấm mà còn đánh giá được xem hành vi hệ thống có thực sự bảo vệ quyền lợi hợp lý của học viên và tuân thủ đúng chính sách hoàn học phí/ví tín dụng hay không, từ đó phát hiện các lỗi đi ngược lại mục tiêu nghiệp vụ dù bề ngoài có vẻ hoạt động.
+
+2. Danh sách các Điều kiện kiểm thử (Test Conditions) trích xuất từ `AC-01` đến `AC-03`
+
+- **Trạng thái ban đầu của buổi học:** Buổi học đang ở trạng thái "Đã xác nhận" so với các trạng thái khác (đang diễn ra, đã hoàn tất, đã hủy trước đó).
+
+- **Mốc thời gian hủy so với giờ bắt đầu học (bao gồm các giá trị biên):**
+  - Hủy sớm: thời gian còn lại lớn hơn hoặc bằng `24 giờ` (cần kiểm tra cả giá trị biên đúng `24 giờ`, lớn hơn `24 giờ`).
+  - Hủy muộn hợp lệ cho phép hủy có phí: thời gian còn lại nhỏ hơn `24 giờ` nhưng lớn hơn hoặc bằng `2 giờ` (cần kiểm tra giá trị biên ngay dưới `24 giờ`, giá trị biên đúng `2 giờ`, và khoảng giữa như `10 giờ`).
+  - Quá sát giờ hoặc đã học: thời gian còn lại nhỏ hơn `2 giờ` (ví dụ `1 giờ 59 phút`, `30 phút`), buổi học đang diễn ra hoặc đã kết thúc.
+
+- **Quy trình xác nhận hủy và xử lý cảnh báo phí hủy `50%`:**
+  - Hiển thị cảnh báo mất `50%` giá trị buổi học trước khi chốt hủy ở khung dưới `24 giờ` đến `2 giờ`.
+  - Học viên đồng ý xác nhận hủy vs. học viên bấm quay lại/không đồng ý hủy (đơn phải giữ nguyên trạng thái "Đã xác nhận").
+
+4. **Cập nhật trạng thái, hoàn trả quyền lợi và thông báo:**
+
+- Chuyển trạng thái buổi học thành "Đã hủy".
+- Hủy sớm ($\ge 24\text{h}$): hoàn `100%` số buổi học về gói học.
+- Hủy muộn ($2\text{h} \le \Delta t < 24\text{h}$): hoàn `50%` giá trị buổi học vào ví tín dụng nội bộ (không cộng trả nhầm thành số buổi học trong gói).
+- Gửi thông báo cho gia sư ở các trường hợp hủy thành công theo quy định.
+- Sát giờ ($< 2\text{h}$) hoặc đã diễn ra/hoàn tất: vô hiệu hóa hoặc ẩn nút "Hủy lịch học", chặn hủy tự động trên ứng dụng.
+
+3. Hai tình huống ngoại lệ/biên mở rộng nên trao đổi thêm với PO
+
+- **Trường hợp hủy khi đồng hồ đếm ngược tiến sát mốc `24 giờ` hoặc `2 giờ` trong lúc học viên đang mở màn hình xác nhận:** Ví dụ học viên mở hộp thoại xác nhận lúc còn `24 giờ 01 phút` nhưng bấm xác nhận sau `2 phút` (lúc chỉ còn `23 giờ 59 phút`) — hệ thống sẽ tính theo thời điểm bấm nút xác nhận cuối cùng hay thời điểm mở màn hình?
+- **Cách tính giá trị hoàn `50%` vào ví tín dụng nội bộ khi buổi học thuộc gói ưu đãi/combo:** Ví dụ gói học mua theo combo giảm giá hoặc có áp dụng mã khuyến mãi thì `50%` giá trị buổi học được tính trên đơn giá gốc của buổi học, đơn giá thực trả chia bình quân theo gói, hay giá trị quy đổi quy định riêng?
+
+#### Chuyển hóa đoạn mô tả nghiệp vụ thô thành User Story và Acceptance Criteria chuẩn
+
+Trong một buổi trao đổi nhanh, khách hàng (chủ chuỗi phòng tập Gym & Yoga) mô tả yêu cầu mới như sau:
+
+> *"Tôi muốn hội viên khi đi tập có thể tự đặt trước chỗ cho các lớp Yoga nhóm trên app điện thoại để khỏi bị hết thảm tập. Mỗi lớp chỉ nhận tối đa `20` người. Hội viên chỉ đặt được các lớp diễn ra trong vòng `7` ngày tới và mỗi hội viên không được đặt trùng 2 lớp cùng khung giờ. Nếu lớp đã đủ `20` người thì họ có thể bấm vào danh sách chờ (Waitlist), khi có người hủy thì hệ thống tự đẩy người đầu tiên trong danh sách chờ vào lớp chính thức."*
+
+Yêu cầu:
+
+1. Hãy viết lại yêu cầu trên thành một **User Story** chuẩn theo mẫu **As a... I want to... so that...**.
+2. Viết bộ **Acceptance Criteria (AC)** hoàn chỉnh gồm **ít nhất 4 tiêu chí** (kết hợp dạng quy tắc rõ ràng hoặc dạng **Given - When - Then**) bao phủ: đặt chỗ thành công, giới hạn `20` học viên và danh sách chờ (Waitlist), giới hạn khung `7` ngày và quy tắc chống đặt trùng khung giờ.
+
+---
+
+1. Viết lại thành User Story chuẩn
+
+> **As a** Hội viên phòng tập Gym & Yoga,
+> **I want to** tự đặt chỗ trước cho các lớp Yoga nhóm trên ứng dụng điện thoại (hoặc vào danh sách chờ khi lớp đã đủ chỗ),
+> **so that** tôi chủ động giữ được thảm tập cho khung giờ mong muốn trong vòng `7` ngày tới mà không bị trùng lịch hay mất công khi lớp đã kín chỗ.
+
+2. Bộ Acceptance Criteria (AC) hoàn chỉnh
+
+**AC-01 (Đặt chỗ thành công khi lớp còn chỗ trống và hợp lệ điều kiện):**
+- **Given** hội viên đăng nhập trên ứng dụng, chọn lớp Yoga nhóm diễn ra trong vòng `7` ngày tới (từ thời điểm hiện tại đến hết ngày thứ `7`), lớp hiện có dưới `20` hội viên đã đặt chỗ và hội viên chưa có lịch đặt nào trùng khung giờ với lớp này,
+- **When** hội viên xác nhận đặt chỗ,
+- **Then** hệ thống ghi nhận đặt chỗ thành công, tăng số lượng người đã đặt của lớp thêm `1` và hiển thị lớp trong danh sách lịch tập đã đặt của hội viên.
+
+**AC-02 (Giới hạn tối đa `20` người và tham gia danh sách chờ — Waitlist):**
+- **Given** lớp Yoga nhóm đã đạt đủ `20/20` hội viên đặt chỗ (và hội viên không vi phạm giới hạn `7` ngày hay trùng khung giờ),
+- **When** hội viên truy cập lớp và chọn tham gia danh sách chờ (**Waitlist**),
+- **Then** hệ thống đưa hội viên vào cuối danh sách chờ của lớp, hiển thị vị trí chờ hiện tại và thông báo rõ trạng thái đang chờ chỗ.
+
+**AC-03 (Tự động chuyển người đầu danh sách chờ thành đặt chỗ chính thức khi có người hủy):**
+- **Given** lớp Yoga nhóm đang đủ `20` chỗ và có ít nhất một hội viên đang nằm trong **Waitlist**,
+- **When** một hội viên đã có chỗ chính thức hủy đặt chỗ của lớp đó,
+- **Then** hệ thống tự động chuyển hội viên đứng đầu danh sách chờ sang trạng thái "Đã đặt chỗ chính thức", cập nhật danh sách chờ cho các hội viên còn lại và gửi thông báo xác nhận cho người được chuyển vào lớp.
+
+**AC-04 (Chặn đặt lớp ngoài phạm vi `7` ngày hoặc trùng khung giờ):**
+- **Given** hội viên chọn lớp Yoga nhóm diễn ra sau mốc `7` ngày tới (ví dụ ngày thứ `8`) hoặc lớp có khung giờ giao nhau/trùng với một lớp khác mà hội viên đã đặt chỗ,
+- **When** hội viên thực hiện thao tác đặt chỗ,
+- **Then** hệ thống từ chối đặt chỗ và hiển thị thông báo rõ ràng về lý do (chỉ được đặt trước trong vòng `7` ngày tới hoặc đã có lịch trùng khung giờ).
+
+#### Thiết lập Ma trận truy vết yêu cầu (RTM — Requirements Traceability Matrix)
+
+Trong giai đoạn phân tích và thiết kế kiểm thử cho tính năng **"Đăng nhập và quản lý phiên làm việc"**, bạn có 3 mã yêu cầu từ tài liệu SRS:
+
+- `REQ-AUTH-01`: Đăng nhập hợp lệ bằng Email và Mật khẩu đúng.
+- `REQ-AUTH-02`: Khóa tạm thời tài khoản `15 phút` sau `5` lần nhập sai mật khẩu liên tiếp.
+- `REQ-AUTH-03`: Tự động đăng xuất phiên làm việc sau `30 phút` người dùng không có thao tác tương tác nào trên hệ thống.
+
+Bạn đã thiết kế 5 kịch bản kiểm thử (`TC-01` đến `TC-05`):
+
+- `TC-01`: Đăng nhập thành công với Email và Mật khẩu hợp lệ.
+- `TC-02`: Đăng nhập thất bại khi nhập sai mật khẩu `1` lần (tài khoản chưa bị khóa).
+- `TC-03`: Nhập sai mật khẩu đúng `5` lần liên tiếp $\rightarrow$ tài khoản bị khóa `15 phút`; thử đăng nhập lại ngay trong phút thứ `5` vẫn bị chặn.
+- `TC-04`: Tài khoản bị khóa `15 phút`, chờ qua phút thứ `16` và nhập đúng mật khẩu $\rightarrow$ đăng nhập thành công.
+- `TC-05`: Đăng nhập thành công bằng nút "Đăng nhập với Google".
+
+Yêu cầu:
+
+1. Hãy lập bảng **Ma trận truy vết yêu cầu (RTM)** ánh xạ giữa các mã yêu cầu (`REQ-AUTH-01`, `REQ-AUTH-02`, `REQ-AUTH-03`) và các kịch bản kiểm thử (`TC-01` đến `TC-05`).
+2. Dựa vào bảng RTM vừa lập, hãy chỉ ra **2 vấn đề về độ bao phủ phạm vi kiểm thử** đang tồn tại (yêu cầu nào chưa có Test Case bao phủ và Test Case nào đang nằm ngoài phạm vi yêu cầu đã nêu).
+
+---
+
+1. Bảng Ma trận truy vết yêu cầu (RTM)
+
+| Mã Yêu cầu (Requirement ID) | Mô tả yêu cầu tóm tắt | Test Cases ánh xạ tới (`TC-01` $\rightarrow$ `TC-05`) | Trạng thái bao phủ |
+| --- | --- | --- | --- |
+| `REQ-AUTH-01` | Đăng nhập hợp lệ bằng Email và Mật khẩu đúng | `TC-01` (và có liên quan bước đầu tới `TC-02`, `TC-03`, `TC-04`) | **Đã có bao phủ** |
+| `REQ-AUTH-02` | Khóa tạm thời `15 phút` sau `5` lần nhập sai mật khẩu liên tiếp | `TC-02`, `TC-03`, `TC-04` | **Đã có bao phủ** |
+| `REQ-AUTH-03` | Tự động đăng xuất sau `30 phút` không có thao tác tương tác | *(Không có Test Case nào)* | **Chưa được bao phủ (Gap)** |
+| *(Ngoài danh sách REQ nêu trên)* | Đăng nhập bằng nút "Đăng nhập với Google" | `TC-05` | **Nằm ngoài phạm vi REQ đã cho** |
+
+2. Hai vấn đề về độ bao phủ phạm vi kiểm thử từ bảng RTM
+
+- **Yêu cầu `REQ-AUTH-03` chưa có Test Case nào bao phủ:** Tính năng tự động đăng xuất phiên làm việc sau `30 phút` không tương tác chưa có kịch bản kiểm thử nào kiểm tra (cả trường hợp chưa đủ `30 phút` vẫn giữ phiên lẫn trường hợp đủ/quá `30 phút` bị đăng xuất tự động), dẫn đến nguy cơ bỏ sót lỗi bảo mật/phiên làm việc khi phát hành. Cần bổ sung Test Case cho `REQ-AUTH-03`.
+- **Kịch bản `TC-05` ("Đăng nhập với Google") đang nằm ngoài phạm vi yêu cầu đã nêu:** Không có mã yêu cầu nào trong nhóm `REQ-AUTH-01` đến `REQ-AUTH-03` đặc tả tính năng đăng nhập bằng Google. Cần kiểm tra lại với BA/PO xem đây là yêu cầu mới bị thiếu trong tài liệu SRS/RTM (cần bổ sung mã yêu cầu vào đặc tả trước khi kiểm thử) hay là tính năng nằm ngoài phạm vi đợt này (cần loại bỏ/hoãn khỏi phạm vi kiểm thử hiện tại để tránh kiểm thử lan man).
+
+### Kỹ năng đặt câu hỏi làm rõ yêu cầu (Q&A) với Business Analyst (BA) và Product Owner (PO)
 
 ## Black-box Testing Techniques
 
