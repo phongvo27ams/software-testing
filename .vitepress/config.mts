@@ -67,8 +67,15 @@ export default defineConfig({
     },
     config(md) {
       // Dùng KaTeX thay MathJax3 (SVG) để có thể bôi đen và copy công thức toán như text thường
-      // Tắt strict mode để tránh cảnh báo Unicode tiếng Việt trong \text{...}
-      md.use(katex, { strict: false })
+      // Bỏ qua cảnh báo ký tự Unicode tiếng Việt trong @mdit/plugin-katex
+      md.use(katex, {
+        logger: (errorCode) =>
+          errorCode === 'unknownSymbol' ||
+          errorCode === 'symbolNotInFont' ||
+          errorCode === 'newLineInDisplayMode'
+            ? 'ignore'
+            : 'warn'
+      })
 
       const defaultFence = md.renderer.rules.fence!
       md.renderer.rules.fence = (tokens, idx, options, env, self) => {
