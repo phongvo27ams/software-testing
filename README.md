@@ -2930,6 +2930,212 @@ Thiết kế test case:
 
 ### Equivalence Partitioning
 
+#### Phân tích và tính toán số lượng Test Case theo 4 biến thể ECP
+
+Một hệ thống **Tính phí gửi bưu kiện nội địa** nhận đầu vào là **2 tham số chính**:
+
+**Tham số 1 — Khối lượng gói hàng ($W$, đơn vị kg):**
+
+- Hợp lệ gồm 2 phân vùng theo bậc cước:
+  - $W_1$: Từ `0.1` đến `2.0` kg (gói nhẹ — giá đại diện: `1.0` kg).
+  - $W_2$: Lớn hơn `2.0` đến `10.0` kg (gói tiêu chuẩn — giá đại diện: `5.0` kg).
+
+- Không hợp lệ gồm 2 phân vùng:
+  - $W_{inv1}$: Nhỏ hơn hoặc bằng `0` kg (giá trị đại diện: `0` kg).
+  - $W_{inv2}$: Lớn hơn `10.0` kg (giá trị đại diện: `12.0` kg).
+
+**Tham số 2 — Khu vực giao hàng ($Z$):**
+
+- Hợp lệ gồm 3 phân vùng:
+
+  - $Z_1$: Nội thành (giá trị đại diện: `"Nội thành"`).
+  - $Z_2$: Ngoại thành (giá trị đại diện: `"Ngoại thành"`).
+  - $Z_3$: Liên tỉnh (giá trị đại diện: `"Liên tỉnh"`).
+
+- Không hợp lệ gồm 1 phân vùng:
+
+  - $Z_{inv1}$: Khu vực không hỗ trợ / bỏ trống (giá trị đại diện: `"Hải đảo ngoài vùng phủ"`).
+
+Yêu cầu:
+
+1. Tính **số lượng Test Case** cần thiết cho bài toán trên khi áp dụng lần lượt 4 biến thể: **Weak Normal ECP**, **Strong Normal ECP**, **Weak Robust ECP**, **Strong Robust ECP**
+2. Liệt kê chi tiết danh sách các Test Case (cặp giá trị $(W, Z)$) cho biến thể **Weak Normal ECP** và **Weak Robust ECP**.
+
+---
+
+::: info INFO
+Trong thực tế kiểm thử hộp đen, một chức năng hiếm khi chỉ có một biến đầu vào duy nhất. Khi có từ **2 biến đầu vào trở lên**, kỹ thuật **Equivalence Class Partitioning (ECP)** được mở rộng thành **4 biến thể (Variants)** kinh điển, chia thành hai nhóm chính dựa trên việc xét hành vi hợp lệ hay không hợp lệ:
+
+1. **Weak Normal Equivalence Class Testing (Phân vùng tương đương Chuẩn Yếu):**
+
+- **Mục đích:** Chỉ kiểm thử các **phân vùng hợp lệ (Valid Equivalence Classes)** của các biến.
+- **Cách thực hiện:** Chọn mỗi phân vùng hợp lệ của mỗi biến **ít nhất một lần** bằng cách ghép ngang các giá trị hợp lệ lại với nhau.
+- **Số lượng Test Case tối thiểu:** Bằng số phân vùng hợp lệ của biến có **nhiều phân vùng hợp lệ nhất** ($\max(V_1, V_2, \dots, V_n)$).
+
+2. **Strong Normal Equivalence Class Testing (Phân vùng tương đương Chuẩn Mạnh):**
+
+- **Mục đích:** Kiểm thử **tất cả các tổ hợp (tích Đề-các — Cartesian Product)** của các **phân vùng hợp lệ** giữa các biến đầu vào, nhằm phát hiện lỗi tương tác giữa các điều kiện hợp lệ khác nhau.
+- **Số lượng Test Case:** Bằng tích số lượng phân vùng hợp lệ của tất cả các biến ($V_1 \times V_2 \times \dots \times V_n$).
+
+3. **Weak Robust Equivalence Class Testing (Phân vùng tương đương Vững Mạnh Yếu):**
+
+- **Mục đích:** Mở rộng từ **Weak Normal** bằng cách bổ sung kiểm thử các **phân vùng không hợp lệ (Invalid Equivalence Classes)** theo quy tắc **mỗi Test Case chỉ chứa đúng 1 giá trị không hợp lệ** (các biến còn lại đều giữ ở giá trị hợp lệ) để tránh hiện tượng che lấp lỗi (defect masking).
+- **Số lượng Test Case:** Bằng số lượng Test Case của **Weak Normal** cộng với tổng số phân vùng không hợp lệ của tất cả các biến ($\max(V_i) + \sum I_i$).
+
+4. **Strong Robust Equivalence Class Testing (Phân vùng tương đương Vững Mạnh Mạnh):**
+
+- **Mục đích:** Kiểm thử **tất cả các tổ hợp** của cả phân vùng hợp lệ lẫn phân vùng không hợp lệ trên tất cả các biến.
+- **Số lượng Test Case:** Bằng tích tổng số phân vùng (cả hợp lệ và không hợp lệ) của tất cả các biến ($\prod (V_i + I_i)$). Thường tốn kém rất nhiều công sức nên chỉ áp dụng cho các hệ thống có yêu cầu an toàn hoặc rủi ro cực kỳ cao.
+:::
+
+1. Từ dữ kiện đề bài, ta xác định số lượng phân vùng của từng tham số như sau:
+
+**Tham số 1 — Khối lượng gói hàng ($W$):**
+
+- Số phân vùng hợp lệ: $V_1 = 2$ ($W_1$: `[0.1, 2.0]` kg; $W_2$: `(2.0, 10.0]` kg).
+- Số phân vùng không hợp lệ: $I_1 = 2$ ($W_{inv1}$: `<= 0` kg; $W_{inv2}$: `> 10.0` kg).
+
+**Tham số 2 — Khu vực giao hàng ($Z$):**
+
+- Số phân vùng hợp lệ: $V_2 = 3$ ($Z_1$: Nội thành; $Z_2$: Ngoại thành; $Z_3$: Liên tỉnh).
+- Số phân vùng không hợp lệ: $I_2 = 1$ ($Z_{inv1}$: Khu vực không hỗ trợ).
+
+Áp dụng công thức tính toán cho từng biến thể:
+
+- **Weak Normal ECP (Phân vùng tương đương Chuẩn Yếu):** $\max(V_1, V_2) = \max(2, 3) = 3$ Test Cases.
+
+- **Strong Normal ECP (Phân vùng tương đương Chuẩn Mạnh):** $V_1 \times V_2 = 2 \times 3 = 6$ Test Cases.
+
+- **Weak Robust ECP (Phân vùng tương đương Vững Mạnh Yếu):** $\max(V_1, V_2) + (I_1 + I_2) = 3 + (2 + 1) = 6$ Test Cases.
+
+- **Strong Robust ECP (Phân vùng tương đương Vững Mạnh Mạnh):** $(V_1 + I_1) \times (V_2 + I_2) = (2 + 2) \times (3 + 1) = 4 \times 4 = 16$ Test Cases.
+
+2. Danh sách chi tiết Test Case cho Weak Normal ECP và Weak Robust ECP
+
+**Danh sách 3 Test Case cho Weak Normal ECP** (đảm bảo mọi phân vùng hợp lệ $W_1, W_2$ và $Z_1, Z_2, Z_3$ đều xuất hiện ít nhất 1 lần):
+
+- `TC-WN-01`: $(W_1, Z_1) \rightarrow$ Khối lượng `1.0` kg, Khu vực `"Nội thành"` (Cả hai đều hợp lệ).
+- `TC-WN-02`: $(W_2, Z_2) \rightarrow$ Khối lượng `5.0` kg, Khu vực `"Ngoại thành"` (Cả hai đều hợp lệ).
+- `TC-WN-03`: $(W_1, Z_3) \rightarrow$ Khối lượng `1.0` kg, Khu vực `"Liên tỉnh"` (Cả hai đều hợp lệ; dùng lại $W_1$ hoặc $W_2$ để ghép với phân vùng hợp lệ thứ 3 của $Z$).
+
+**Danh sách 6 Test Case cho Weak Robust ECP** (bao gồm 3 Test Case hợp lệ từ Weak Normal và 3 Test Case không hợp lệ độc lập — mỗi Test Case chỉ chứa đúng 1 giá trị không hợp lệ):
+
+- `TC-WR-01`: $(1.0\text{ kg}, \text{"Nội thành"})$ — Hợp lệ (`Weak Normal`).
+- `TC-WR-02`: $(5.0\text{ kg}, \text{"Ngoại thành"})$ — Hợp lệ (`Weak Normal`).
+- `TC-WR-03`: $(1.0\text{ kg}, \text{"Liên tỉnh"})$ — Hợp lệ (`Weak Normal`).
+- `TC-WR-04`: $(0\text{ kg}, \text{"Nội thành"})$ — Kiểm tra phân vùng không hợp lệ $W_{inv1}$ (`<= 0` kg), giữ $Z$ hợp lệ.
+- `TC-WR-05`: $(12.0\text{ kg}, \text{"Nội thành"})$ — Kiểm tra phân vùng không hợp lệ $W_{inv2}$ (`> 10.0` kg), giữ $Z$ hợp lệ.
+- `TC-WR-06`: $(1.0\text{ kg}, \text{"Hải đảo ngoài vùng phủ"})$ — Kiểm tra phân vùng không hợp lệ $Z_{inv1}$, giữ $W$ hợp lệ.
+
+#### Vận dụng Strong Normal ECP để phát hiện lỗi tương tác giữa các điều kiện hợp lệ
+
+Một nền tảng **Đặt vé xem phim trực tuyến** có tính năng áp dụng ưu đãi dựa trên **2 biến đầu vào hợp lệ**:
+
+**Biến 1 — Hạng thành viên ($M$):**
+
+- $M_1$: Thành viên Thường (`Standard`)
+- $M_2$: Thành viên Bạc (`Silver`)
+- $M_3$: Thành viên Vàng (`Gold`)
+
+**Biến 2 — Khung giờ chiếu ($T$):**
+
+- $T_1$: Suất chiếu sớm trước `17:00` (`Matinee`)
+- $T_2$: Suất chiếu tối từ `17:00` trở đi (`Evening`)
+
+Giả sử trong mã nguồn hệ thống có một lỗi logic chỉ xảy ra khi **Thành viên Vàng (`Gold`) đặt vé vào Suất chiếu sớm (`Matinee`)** — hệ thống cộng dồn hai mức giảm giá vượt quá mức sàn quy định. Nếu một kiểm thử viên chỉ áp dụng **Weak Normal ECP**, họ chỉ thiết kế 3 kịch bản: `(Standard, Matinee)`, `(Silver, Evening)` và `(Gold, Evening)`.
+
+Yêu cầu:
+
+1. Giải thích tại sao bộ kịch bản theo **Weak Normal ECP** trên lại bỏ sót lỗi của cặp `(Gold, Matinee)` dù vẫn đảm bảo mỗi phân vùng hợp lệ của $M$ và $T$ đều xuất hiện ít nhất một lần.
+2. Hãy thiết kế đầy đủ bộ kịch bản theo biến thể **Strong Normal ECP** cho bài toán trên và chỉ ra tổng số Test Case thu được.
+
+---
+
+1. Lý do bộ kịch bản theo Weak Normal ECP bỏ sót lỗi của cặp `(Gold, Matinee)`
+
+- **Bản chất của Weak Normal ECP:** Kỹ thuật này chỉ yêu cầu mỗi phân vùng hợp lệ của từng biến độc lập xuất hiện **ít nhất một lần** trong bộ kiểm thử (ví dụ: `Gold` đã xuất hiện trong `(Gold, Evening)` và `Matinee` đã xuất hiện trong `(Standard, Matinee)`).
+- **Hạn chế khi có tương tác logic giữa các biến:** Khi hai biến đầu vào **Hạng thành viên ($M$)** và **Khung giờ chiếu ($T$)** có sự giao thoa trong công thức tính ưu đãi (như cộng dồn giảm giá), lỗi có thể chỉ phát sinh tại một **tổ hợp cụ thể** giữa hai điều kiện hợp lệ. Vì Weak Normal không kiểm thử tất cả các cặp kết hợp, tổ hợp `(Gold, Matinee)` bị bỏ qua và lỗi cộng dồn vượt mức sàn không bị phát hiện.
+
+2. Bộ kịch bản đầy đủ theo biến thể Strong Normal ECP
+
+Với biến $M$ có `3` phân vùng hợp lệ (`Standard`, `Silver`, `Gold`) và biến $T$ có `2` phân vùng hợp lệ (`Matinee`, `Evening`), biến thể **Strong Normal ECP** sinh ra tích Đề-các gồm:
+
+$$\text{Tổng số Test Case} = 3 \times 2 = 6\text{ Test Cases}$$
+
+Danh sách chi tiết 6 kịch bản kiểm thử:
+
+- `TC-SN-01`: Hạng thành viên = `Standard`, Khung giờ = `Matinee` (Suất chiếu sớm trước `17:00`).
+- `TC-SN-02`: Hạng thành viên = `Standard`, Khung giờ = `Evening` (Suất chiếu tối từ `17:00` trở đi).
+- `TC-SN-03`: Hạng thành viên = `Silver`, Khung giờ = `Matinee` (Suất chiếu sớm trước `17:00`).
+- `TC-SN-04`: Hạng thành viên = `Silver`, Khung giờ = `Evening` (Suất chiếu tối từ `17:00` trở đi).
+- `TC-SN-05`: Hạng thành viên = `Gold`, Khung giờ = `Matinee` (Suất chiếu sớm trước `17:00`) — *Kịch bản trực tiếp phát hiện lỗi cộng dồn ưu đãi vượt mức sàn*.
+- `TC-SN-06`: Hạng thành viên = `Gold`, Khung giờ = `Evening` (Suất chiếu tối từ `17:00` trở đi).
+
+#### Lựa chọn biến thể ECP phù hợp theo bối cảnh rủi ro và nguồn lực dự án
+
+Bạn là Trưởng nhóm Kiểm thử (Test Lead) cần chọn biến thể **ECP** tối ưu cho 3 bài toán thực tế dưới đây:
+
+- **Tình huống A:** Kiểm thử một biểu mẫu đăng ký nhận bản tin khuyến mãi qua email gồm 4 trường độc lập (Họ tên, Email, Số điện thoại, Thành phố), trong đó các trường hợp lệ không có công thức tính toán phụ thuộc chéo với nhau, nhưng cần kiểm tra chặt chẽ các thông báo lỗi khi từng trường bị nhập sai định dạng hoặc bỏ trống, đồng thời tránh tình trạng một lỗi ở trường đầu che lấp lỗi của trường sau.
+- **Tình huống B:** Kiểm thử mô-đun tính lãi suất tiết kiệm ngân hàng dựa trên 3 yếu tố kết hợp chặt chẽ với nhau: **Kỳ hạn gửi** (`1 tháng`, `6 tháng`, `12 tháng`), **Hình thức nhận lãi** (`Đầu kỳ`, `Hàng tháng`, `Cuối kỳ`) và **Phân khúc khách hàng** (`Cá nhân`, `Doanh nghiệp`). Mọi tổ hợp hợp lệ của 3 yếu tố này đều tạo ra một mức lãi suất riêng trong bảng biểu lãi suất của ngân hàng.
+- **Tình huống C:** Kiểm thử bộ điều khiển kích hoạt túi khí và cảnh báo an toàn trên thiết bị y tế/ô tô dựa trên 2 cảm biến đầu vào (mỗi cảm biến có 2 vùng trạng thái hợp lệ và 2 vùng trạng thái tín hiệu lỗi/nhiễu), nơi sự kết hợp đồng thời giữa tín hiệu lỗi của cảm biến này với trạng thái hợp lệ hoặc lỗi của cảm biến kia có thể gây ra rủi ro an toàn nghiêm trọng.
+
+Yêu cầu:
+
+Với từng tình huống (**A**, **B**, **C**), hãy xác định biến thể **ECP** phù hợp nhất (**Weak Normal**, **Strong Normal**, **Weak Robust**, hoặc **Strong Robust**) và giải thích ngắn gọn lý do lựa chọn.
+
+---
+
+**Tình huống A (Biểu mẫu đăng ký nhận bản tin gồm 4 trường độc lập, cần kiểm tra kỹ thông báo lỗi từng trường và tránh che lấp lỗi):**
+
+- **Biến thể phù hợp nhất:** **Weak Robust ECP**.
+- **Lý do lựa chọn:** Các trường hợp lệ không có công thức phụ thuộc chéo phức tạp nên chỉ cần nhóm hợp lệ cơ bản theo **Weak Normal** là đủ; đồng thời yêu cầu kiểm tra chặt chẽ các trường hợp nhập sai định dạng/bỏ trống của từng trường mà không để lỗi trường này che lấp lỗi trường kia (**Single Fault Assumption** — mỗi kịch bản chỉ đưa 1 phân vùng không hợp lệ).
+
+**Tình huống B (Mô-đun tính lãi suất tiết kiệm ngân hàng phụ thuộc chặt chẽ vào 3 yếu tố hợp lệ: Kỳ hạn, Hình thức nhận lãi, Phân khúc khách hàng):**
+
+- **Biến thể phù hợp nhất:** **Strong Normal ECP** *(có thể mở rộng thêm các ca biên/không hợp lệ cơ bản cho số tiền gửi nếu cần)*.
+- **Lý do lựa chọn:** Mọi tổ hợp hợp lệ giữa 3 yếu tố ($3 \times 3 \times 2 = 18$ tổ hợp) đều tạo ra một mức lãi suất riêng trong bảng biểu lãi suất của ngân hàng. Nếu chỉ dùng Weak Normal (chỉ `3` ca), ta sẽ bỏ sót `15` tổ hợp mức lãi suất khác. Do đó, **Strong Normal ECP** là lựa chọn chuẩn xác để đảm bảo bao phủ toàn bộ các tổ hợp quy tắc nghiệp vụ hợp lệ.
+
+**Tình huống C (Bộ điều khiển kích hoạt túi khí và cảnh báo an toàn trên thiết bị y tế/ô tô với 2 cảm biến đầu vào):**
+
+- **Biến thể phù hợp nhất:** **Strong Robust ECP**.
+- **Lý do lựa chọn:** Đây là hệ thống yêu cầu độ an toàn cực kỳ cao (Safety-critical System), đồng thời số lượng biến và phân vùng nhỏ ($(2+2) \times (2+2) = 16$ tổ hợp). Việc kết hợp đồng thời trạng thái lỗi của cảm biến này với trạng thái hợp lệ hoặc lỗi của cảm biến kia có thể dẫn đến rủi ro mất an toàn nghiêm trọng, nên chi phí thực hiện toàn bộ 16 tổ hợp của **Strong Robust ECP** hoàn toàn xứng đáng và khả thi.
+
+#### Phân tích nhược điểm của Strong Robust ECP và cách tối ưu trong thực tế
+
+Trong một dự án phát triển cổng thanh toán doanh nghiệp có **4 tham số đầu vào**, mỗi tham số có `3` phân vùng hợp lệ và `2` phân vùng không hợp lệ (tổng cộng `5` phân vùng cho mỗi tham số). Một thành viên trong nhóm đề xuất áp dụng **Strong Robust ECP** cho toàn bộ 4 tham số này để đảm bảo "không bỏ sót bất kỳ tổ hợp nào".
+
+Yêu cầu:
+
+1. Hãy tính tổng số Test Case sinh ra nếu áp dụng **Strong Robust ECP** cho cả 4 tham số trên, và so sánh với số lượng Test Case nếu áp dụng **Weak Robust ECP**.
+2. Nêu **2 lý do thực tế** giải thích tại sao việc áp dụng máy móc **Strong Robust ECP** cho nhiều biến thường không khả thi trong dự án phần mềm thông thường, và đề xuất hướng xử lý hợp lý hơn.
+
+---
+
+1. Tính toán và so sánh số lượng Test Case
+
+Với **4 tham số đầu vào**, mỗi tham số có $V_i = 3$ phân vùng hợp lệ và $I_i = 2$ phân vùng không hợp lệ (tổng cộng $3 + 2 = 5$ phân vùng mỗi tham số):
+
+- **Số lượng Test Case theo Strong Robust ECP:**
+
+$$5 \times 5 \times 5 \times 5 = 5^4 = 625\text{ Test Cases}$$
+
+
+- **Số lượng Test Case theo Weak Robust ECP:**
+
+$$\max(3, 3, 3, 3) + (2 + 2 + 2 + 2) = 3 + 8 = 11\text{ Test Cases}$$
+
+Như vậy, **Strong Robust ECP** sinh ra `625` kịch bản — gấp hơn `56` lần so với `11` kịch bản của **Weak Robust ECP**.
+
+2. Hai lý do thực tế khiến Strong Robust ECP ít khả thi và hướng tối ưu hợp lý
+
+- **Bùng nổ tổ hợp (Combinatorial Explosion) gây tốn kém chi phí và thời gian:** Khi số lượng biến hoặc số phân vùng tăng lên, số lượng Test Case tăng theo cấp số nhân (`625` ca chỉ cho một nhóm 4 tham số), vượt quá quỹ thời gian và ngân sách kiểm thử của đa số dự án thông thường.
+- **Phần lớn tổ hợp nhiều lỗi đồng thời có giá trị thông tin thấp và dễ che lấp lỗi:** Trong `625` ca của Strong Robust ECP, có tới $625 - 81 = 544$ ca chứa từ `1` đến `4` giá trị không hợp lệ cùng lúc. Khi có `2` hoặc `3` tham số cùng không hợp lệ, hệ thống thường dừng lại ở kiểm tra hợp lệ đầu tiên, khiến nhiều kịch bản trở nên trùng lặp hành vi thực tế và không mang lại thêm thông tin lỗi mới.
+
+**Hướng xử lý tối ưu trong thực tế dự án:**
+
+- Áp dụng **Weak Robust ECP** làm nền tảng chuẩn để kiểm tra gọn các luồng hợp lệ và kiểm tra độc lập từng phân vùng không hợp lệ (không bị che lấp lỗi).
+- Chỉ áp dụng tổ hợp kiểu **Strong Normal** (hoặc **Pairwise/All-Pairs Testing** — kiểm thử theo cặp) cho nhóm biến thực sự có tương tác nghiệp vụ chặt chẽ với nhau, và chỉ dùng **Strong Robust** cho những tổ hợp lỗi đặc biệt có rủi ro cao đã được xác định qua phân tích rủi ro (**Risk-based Testing**).
+
 #### Movie Ticket Booking
 
 Một hệ thống đặt vé xem phim cho phép khách hàng đặt vé bằng cách nhập hai thông tin:
@@ -3773,54 +3979,368 @@ Phân tích các lỗi tiềm ẩn: Dưới đây là những lỗi thường g�
 
 Trong thực tế, BUG-08 và BUG-09 đặc biệt đáng quan tâm vì chúng liên quan đến xử lý bất đồng bộ và các yêu cầu đến gần như đồng thời.
 
+---
+
+## Experience-based Techniques
+
+### Error Guessing
+
+#### Đoán lỗi cho biểu mẫu nhập liệu và đăng ký tài khoản (Form & Input Validation)
+
+Bạn đang kiểm thử màn hình **"Đăng ký tài khoản khách hàng mới"** của một ứng dụng ngân hàng số. Biểu mẫu gồm 4 trường thông tin cơ bản:
+
+- **Họ và tên:** Chuỗi văn bản, bắt buộc nhập.
+- **Ngày sinh:** Chọn hoặc nhập theo định dạng `DD/MM/YYYY`, yêu cầu đủ `18` tuổi trở lên.
+- **Số điện thoại:** Gồm `10` chữ số, bắt đầu bằng số `0`.
+- **Mật khẩu:** Từ `8` đến `20` ký tự, bao gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.
+
+Các kịch bản kiểm thử hộp đen cơ bản (nhập đúng định dạng, nhập thiếu độ dài, nhập tuổi nhỏ hơn `18`) đều đã đạt (**Pass**).
+
+Vận dụng kỹ thuật **Error Guessing**, hãy dự đoán và liệt kê **ít nhất 6 tình huống dễ gây lỗi** mà lập trình viên thường bỏ sót khi xử lý 4 trường thông tin trên (ví dụ liên quan đến khoảng trắng, sao chép-dán dữ liệu, ngày tháng đặc biệt, ký tự mã hóa/tiếng Việt có dấu, hoặc hành vi nhập liệu bất thường). Với mỗi tình huống, nêu rõ *dữ liệu/thao tác thử nghiệm* và *lỗi tiềm ẩn có thể xảy ra*.
+
+::: info INFO
+**Error Guessing (Đoán lỗi)** là kỹ thuật thiết kế kiểm thử dựa trên kinh nghiệm, trong đó kiểm thử viên sử dụng kiến thức, trực giác và kinh nghiệm tích lũy của bản thân để **dự đoán các sai lầm (Errors)** mà lập trình viên có thể mắc phải, các **khiếm khuyết (Defects)** có thể tồn tại trong mã nguồn và các **sự cố (Failures)** có thể xảy ra khi vận hành, từ đó thiết kế các kịch bản kiểm thử nhằm phơi bày chúng.
+
+1. **Nguồn tri thức làm cơ sở cho Error Guessing:**
+
+- **Hiểu biết về cách ứng dụng hoạt động trong quá khứ:** Những khu vực chức năng thường xuyên phát sinh lỗi ở các phiên bản trước.
+- **Hiểu biết về các loại sai lầm lập trình viên thường mắc phải:** Ví dụ như quên xử lý giá trị rỗng (`Null`/Empty), lỗi chia cho số `0`, lỗi tràn bộ nhớ, quên kiểm tra ký tự đặc biệt, lỗi múi giờ/năm nhuận, hoặc không xử lý tình huống người dùng bấm nút liên tục nhiều lần.
+- **Kinh nghiệm từ các hệ thống tương tự:** Những lỗi kinh điển thường gặp trên các ứng dụng web, di động hoặc hệ thống thanh toán có kiến trúc tương đồng.
+
+2. **Phương pháp tiếp cận có cấu trúc — Fault Attacks (Tấn công lỗi):** Để Error Guessing không chỉ dừng lại ở cảm tính rời rạc, ISTQB đề xuất kỹ thuật **Fault Attacks**: kiểm thử viên xây dựng sẵn một **danh sách các lỗi, khiếm khuyết và sự cố tiềm ẩn (Fault/Error List)** dựa trên kinh nghiệm, dữ liệu lỗi quá khứ và tri thức chung về phần mềm, sau đó thiết kế có hệ thống các bài kiểm thử để "tấn công" trực tiếp vào từng mục trong danh sách đó.
+
+3. **Vai trò và giới hạn của Error Guessing:**
+
+- **Vai trò bổ trợ:** Error Guessing rất hiệu quả trong việc tìm ra các lỗi tinh vi, các tình huống sử dụng bất thường mà các kỹ thuật có hệ thống (như Phân vùng tương đương, Phân tích giá trị biên) có thể bỏ sót.
+- **Giới hạn:** Hiệu quả phụ thuộc rất lớn vào trình độ và kinh nghiệm của người kiểm thử; không thể đo lường độ bao phủ một cách khách quan như các kỹ thuật hộp đen/hộp trắng. Do đó, Error Guessing **luôn được dùng để bổ trợ, không dùng để thay thế hoàn toàn** các kỹ thuật kiểm thử có hệ thống.
+:::
+
+---
+
+Dù các kịch bản hộp đen cơ bản đã đạt, lập trình viên thường mắc sai sót ở các tình huống xử lý chuỗi, định dạng ẩn và lịch dương. Dưới đây là **6 tình huống đoán lỗi tiêu biểu** cho 4 trường thông tin trên:
+
+| STT | Trường thông tin | Dữ liệu / Thao tác thử nghiệm | Lỗi tiềm ẩn có thể xảy ra |
+| --- | --- | --- | --- |
+| **1** | **Họ và tên** | Nhập chuỗi chỉ gồm toàn khoảng trắng (`"     "`) hoặc có nhiều khoảng trắng thừa ở đầu và cuối chuỗi (`"  Nguyen Van A  "`). | Lập trình viên chỉ kiểm tra `length > 0` mà quên cắt khoảng trắng (`trim()`), dẫn đến hệ thống chấp nhận tên trống hoặc lưu dữ liệu rác vào cơ sở dữ liệu. |
+| **2** | **Họ và tên** | Nhập tên tiếng Việt có dấu đầy đủ, chữ dài bất thường (`> 100` ký tự) hoặc chứa ký tự đặc biệt/mã kịch bản (`O'Connor`, `<script>alert(1)</script>`). | Lỗi phông chữ/mã hóa ký tự (Encoding UTF-8), tràn độ dài cột trong cơ sở dữ liệu (Database Truncation/Crash), hoặc lỗ hổng bảo mật **XSS/SQL Injection**. |
+| **3** | **Ngày sinh** | Nhập ngày nhuận `29/02/2004` (năm nhuận hợp lệ), `29/02/2003` (năm không nhuận — không tồn tại), hoặc ngày sinh rơi vào **đúng ngày tròn 18 tuổi** hôm nay. | Lỗi tính toán năm nhuận (chấp nhận ngày `29/02` của năm không nhuận hoặc từ chối năm nhuận hợp lệ); lỗi so sánh sai dấu (`>` thay vì `>=`) khiến người vừa tròn `18` tuổi trong ngày bị từ chối. |
+| **4** | **Số điện thoại** | **Sao chép và dán (Copy-Paste)** số điện thoại có định dạng sẵn từ danh bạ như `+84 912 345 678`, `0912-345-678` hoặc dán chuỗi chứa chữ cái vào ô chỉ cho phép nhập số. | Bộ lọc bàn phím (chặn gõ chữ) thường bị vô hiệu hóa khi người dùng dùng thao tác dán (Paste), khiến hệ thống chấp nhận chuỗi sai định dạng hoặc báo lỗi không rõ ràng do không tự động chuẩn hóa `+84` và khoảng trắng. |
+| **5** | **Mật khẩu** | Nhập mật khẩu hợp lệ về độ dài và nhóm ký tự nhưng có chứa **khoảng trắng ở giữa** (`"Abc 123@#"`) hoặc chứa **ký tự tiếng Việt có dấu/biểu tượng cảm xúc** (`"MậtKhẩu1@"`). | Lập trình viên viết biểu thức chính quy (Regex) không lường trước khoảng trắng hoặc ký tự Unicode, dẫn đến việc lưu sai chuỗi băm (Hash) hoặc người dùng đăng ký thành công nhưng không thể đăng nhập lại được. |
+| **6** | **Toàn bộ biểu mẫu** | Nhập thông tin hợp lệ cho cả 4 trường, nhưng cố tình dùng **Số điện thoại đã từng đăng ký** trước đó (hoặc số điện thoại khác chữ hoa/thường nếu có email đi kèm), sau đó bấm "Đăng ký". | Lỗi kiểm tra trùng lặp dữ liệu (Duplicate Check) không xử lý ngoại lệ ở tầng máy chủ, gây ra lỗi hệ thống chung chung (`500 Internal Server Error`) thay vì thông báo lịch sự rằng số điện thoại đã tồn tại. |
+
+#### Đoán lỗi cho luồng nghiệp vụ thanh toán và trạng thái bất thường (Business Logic & Concurrency)
+
+Một sàn thương mại điện tử tổ chức chương trình khuyến mãi giờ vàng (Flash Sale) cho một mẫu điện thoại chỉ có số lượng tồn kho là `5` chiếc. Quy trình mua hàng gồm: chọn sản phẩm vào giỏ $\rightarrow$ áp dụng mã giảm giá (mỗi tài khoản chỉ được dùng `1` lần) $\rightarrow$ bấm nút **"Thanh toán ngay"** để trừ tiền qua ví điện tử liên kết.
+
+Dựa trên kinh nghiệm thực tế về các hệ thống giao dịch trực tuyến, hãy sử dụng kỹ thuật **Error Guessing** để đề xuất **5 kịch bản "tấn công" vào luồng nghiệp vụ và trạng thái hệ thống** nhằm phát hiện các lỗi nghiêm trọng (liên quan đến thao tác người dùng bất thường, xử lý đồng thời, kết nối mạng hoặc điều hướng trình duyệt). Nêu rõ *hành động kiểm thử* và *sự cố nghiêm trọng (Failure) cần phòng tránh* cho từng kịch bản.
+
+---
+
+Trong các hệ thống giao dịch thương mại điện tử có giới hạn tồn kho và mã giảm giá, những lỗi nghiêm trọng nhất thường không nằm ở luồng chạy đơn lẻ mà nằm ở **tính đồng thời (Concurrency)**, **trạng thái mạng** và **hành vi thao tác bất thường của người dùng**. Dưới đây là **5 kịch bản tấn công theo Error Guessing**:
+
+**Tấn công bằng thao tác bấm nút liên tiếp (Double-click/Rapid Clicking):**
+
+- *Hành động kiểm thử:* Tại bước xác nhận đơn hàng, người dùng bấm liên tục `3 - 5` lần thật nhanh vào nút **"Thanh toán ngay"** khi mạng hơi chậm.
+- *Sự cố nghiêm trọng cần phòng tránh:* Hệ thống không vô hiệu hóa nút bấm sau lần nhấn đầu tiên và không có cơ chế chống trùng lặp giao dịch (Idempotency), dẫn đến **tạo ra nhiều đơn hàng giống hệt nhau và trừ tiền nhiều lần** trên ví điện tử của khách hàng.
+
+**Tấn công tranh chấp tồn kho đồng thời (Race Condition/Overselling):**
+
+- *Hành động kiểm thử:* Giả lập `10` tài khoản khác nhau cùng cho sản phẩm vào giỏ và bấm **"Thanh toán ngay"** tại cùng một mili-giây khi tồn kho chỉ còn đúng `5` chiếc.
+- *Sự cố nghiêm trọng cần phòng tránh:* Hệ thống không khóa bản ghi tồn kho (Database Locking) đúng cách, dẫn đến **bán vượt số lượng tồn kho (Overselling)** — cả `10` khách đều bị trừ tiền và báo đặt hàng thành công trong khi kho chỉ có `5` chiếc (tồn kho bị âm `-5`).
+
+**Tấn công lạm dụng mã giảm giá dùng 1 lần trên nhiều phiên (Multi-session Voucher Abuse):**
+
+- *Hành động kiểm thử:* Đăng nhập cùng `1` tài khoản trên `2` thiết bị (hoặc `2` tab trình duyệt), cùng áp dụng mã giảm giá `1` lần duy nhất cho `2` đơn hàng khác nhau và bấm thanh toán gần như đồng thời.
+- *Sự cố nghiêm trọng cần phòng tránh:* Hệ thống chỉ kiểm tra trạng thái mã giảm giá ở bước nhập mã mà không kiểm tra lại và khóa mã ở bước chốt thanh toán, khiến **1 tài khoản sử dụng trái phép mã giảm giá nhiều hơn 1 lần**, gây thất thoát tài chính.
+
+**Tấn công ngắt kết nối mạng giữa chừng (Network Drop/Timeout Handling):**
+
+- *Hành động kiểm thử:* Ngắt kết nối Wi-Fi/4G (hoặc bật chế độ máy bay) ngay tại khoảnh khắc ví điện tử vừa xác nhận trừ tiền xong và đang gửi tín hiệu phản hồi về sàn thương mại điện tử.
+- *Sự cố nghiêm trọng cần phòng tránh:* Xảy ra trạng thái mất đồng bộ dữ liệu nghiêm trọng: **ví điện tử đã trừ tiền của khách hàng nhưng đơn hàng trên sàn không được tạo** (hoặc bị treo vĩnh viễn ở trạng thái "Chờ thanh toán") và hệ thống không có cơ chế đối soát/hoàn tiền tự động.
+
+**Tấn công điều hướng trình duyệt (Browser Back/Refresh during Payment):**
+
+- *Hành động kiểm thử:* Khi màn hình đang hiển thị vòng xoay "Đang xử lý thanh toán..." hoặc ngay sau khi hiện trang "Đặt hàng thành công", người dùng bấm nút **Quay lại (Back)** hoặc **Tải lại trang (Refresh/F5)**.
+- *Sự cố nghiêm trọng cần phòng tránh:* Trình duyệt gửi lại biểu mẫu thanh toán cũ (Form Resubmission) làm phát sinh giao dịch trừ tiền lần hai, hoặc làm hỏng trạng thái giỏ hàng/phiên làm việc.
+
+#### Xây dựng danh sách Tấn công lỗi (Fault Attack List) cho tính năng Tải lên tệp tin (File Upload)
+
+Một cổng thông tin tuyển dụng trực tuyến cho phép ứng viên tải lên tệp tin **Hồ sơ năng lực (CV)** ở màn hình ứng tuyển. Tài liệu đặc tả yêu cầu chỉ ghi ngắn gọn:
+
+> *"Hệ thống cho phép ứng viên tải lên tệp CV định dạng `.pdf` hoặc `.docx`, dung lượng tối đa là `5 MB`."*
+
+Áp dụng phương pháp **Fault Attacks (Tấn công lỗi)** trong Error Guessing, hãy xây dựng một danh sách gồm **6 trường hợp tấn công cụ thể** vào tính năng tải lên tệp tin này (bao quát cả khía cạnh dung lượng, định dạng giả mạo, tên tệp tin, cấu trúc tệp bị hỏng và gián đoạn quá trình tải lên), kèm theo *hành vi mong đợi an toàn* của hệ thống cho từng trường hợp.
+
+---
+
+Áp dụng phương pháp **Fault Attacks**, ta xây dựng danh sách **6 trường hợp tấn công cụ thể** vào tính năng tải lên CV (`.pdf` hoặc `.docx`, tối đa `5 MB`):
+
+**Tấn công tệp rỗng (`0 KB`) và tệp vượt nhẹ ngưỡng dung lượng (`5.01 MB`):**
+
+- *Mục tiêu tấn công:* Tải lên một tệp `.pdf` hoàn toàn trống không có nội dung (`0 byte`) và một tệp có dung lượng `5.01 MB` (hoặc đúng `5.00 MB`).
+- *Hành vi mong đợi an toàn:* Hệ thống từ chối tệp `0 KB` (báo lỗi tệp không có nội dung), chấp nhận tệp đúng `5.00 MB` và từ chối tệp `5.01 MB` kèm thông báo vượt quá giới hạn dung lượng cho phép.
+
+**Tấn công giả mạo phần mở rộng tệp (Extension Spoofing/Double Extension):**
+
+- *Mục tiêu tấn công:* Đổi tên một tệp thực thi nguy hiểm hoặc mã độc (ví dụ `virus.exe` hoặc `shell.php`) thành `cv_ung_vien.pdf`, hoặc đặt tên hai phần mở rộng như `cv.pdf.exe`/`cv.docx.js` rồi tải lên.
+- *Hành vi mong đợi an toàn:* Hệ thống không chỉ kiểm tra tên đuôi tệp ở giao diện mà phải kiểm tra chữ ký nhị phân thực tế của tệp (**Magic Bytes/MIME Type**) ở tầng máy chủ, từ chối tệp giả mạo và báo định dạng tệp không hợp lệ.
+
+**Tấn công bằng tệp bị hỏng cấu trúc hoặc có mật khẩu bảo vệ (Corrupted/Password-Protected File):**
+
+- *Mục tiêu tấn công:* Tải lên một tệp `.pdf` bị lỗi cấu trúc (không thể mở bằng trình đọc PDF) hoặc một tệp `.pdf`/`.docx` đã bị khóa bằng mật khẩu.
+- *Hành vi mong đợi an toàn:* Nếu hệ thống có tính năng xem trước (Preview) hoặc quét trích xuất nội dung CV, hệ thống phải bắt được ngoại lệ an toàn, không bị treo/sập dịch vụ (Crash) và thông báo rõ cho ứng viên tải lên tệp hợp lệ không khóa mật khẩu.
+
+**Tấn công tên tệp tin đặc biệt (Special Characters & Path Traversal):**
+
+- *Mục tiêu tấn công:* Tải lên tệp có tên quá dài (`> 255` ký tự), chứa tiếng Việt có dấu, nhiều khoảng trắng, ký tự đặc biệt (`CV_Nguyễn Văn A @#$%!.pdf`) hoặc chuỗi điều hướng thư mục (`../../etc/passwd.pdf`).
+- *Hành vi mong đợi an toàn:* Hệ thống tự động chuẩn hóa/đổi tên tệp thành mã định danh duy nhất (như UUID) khi lưu trên máy chủ để ngăn chặn lỗi hệ thống tệp tin và lỗ hổng **Path Traversal**.
+
+**Tấn công tải lên nhiều tệp cùng lúc hoặc kéo-thả thư mục:**
+
+- *Mục tiêu tấn công:* Kéo-thả cùng lúc `3` tệp `.pdf` hoặc kéo một thư mục (Folder) vào vùng tải lên CV (nếu hệ thống chỉ cho phép `1` tệp CV duy nhất).
+- *Hành vi mong đợi an toàn:* Hệ thống chặn thao tác tải thư mục, chỉ cho phép chọn tối đa `1` tệp tin (hoặc thay thế tệp cũ một cách rõ ràng) và hiển thị thông báo hướng dẫn phù hợp.
+
+**Tấn công gián đoạn giữa quá trình tải lên (Upload Interruption):**
+
+- *Mục tiêu tấn công:* Tải lên một tệp `.pdf` dung lượng gần `5 MB` qua kết nối mạng chậm; khi thanh tiến trình đạt `50%`, người dùng ngắt mạng hoặc bấm nút "Hủy"/chuyển sang trang khác.
+- *Hành vi mong đợi an toàn:* Hệ thống dừng quá trình tải lên an toàn, không lưu lại tệp tin dở dang bị lỗi trên máy chủ lưu trữ (dọn dẹp tệp tạm) và cho phép người dùng tải lại từ đầu khi có mạng.
+
+#### Phân tích vai trò bổ trợ và rủi ro khi lạm dụng Error Guessing
+
+Trong một nhóm dự án phát triển phần mềm quản lý bảo hiểm y tế, có hai kiểm thử viên thực hiện kiểm thử cho tính năng **"Tính mức chi trả bảo hiểm theo nhóm đối tượng và hạng bệnh viện"**:
+
+- **Kiểm thử viên A** (có 5 năm kinh nghiệm) cho rằng mình đã quá quen với hệ thống nên không phân tích phân vùng tương đương (EP) hay bảng quyết định (Decision Table), mà chỉ dùng **Error Guessing** để thử khoảng 15 tình huống khó và bất thường mà anh ấy hay gặp trước đây.
+- **Kiểm thử viên B** áp dụng trước các kỹ thuật hộp đen có hệ thống (EP, BVA, Decision Table) để bao phủ toàn bộ quy tắc tính toán trong tài liệu đặc tả, sau đó dành thêm thời gian cuối cùng để áp dụng **Error Guessing** kiểm tra các tình huống ngoại lệ đặc thù.
+
+Phân tích **2 rủi ro lớn** trong cách làm của **Kiểm thử viên A** khi chỉ dựa hoàn toàn vào **Error Guessing** mà bỏ qua các kỹ thuật kiểm thử có hệ thống. Giải thích tại sao cách làm kết hợp của **Kiểm thử viên B** lại là chuẩn mực thực hành tốt nhất theo giáo trình **ISTQB Foundation Level**.
+
+---
+
+Việc **Kiểm thử viên A** bỏ qua hoàn toàn các kỹ thuật kiểm thử hộp đen có hệ thống (như Phân vùng tương đương, Bảng quyết định) và chỉ dựa vào **Error Guessing** gây ra hai rủi ro nghiêm trọng:
+
+1. **Rủi ro bỏ sót các quy tắc nghiệp vụ cốt lõi và thiếu độ bao phủ có hệ thống (Coverage Gaps):** Tính năng *"Tính mức chi trả bảo hiểm theo nhóm đối tượng và hạng bệnh viện"* có rất nhiều tổ hợp điều kiện logic chặt chẽ (ví dụ: đối tượng hộ nghèo, người có công, tuyến trung ương, tuyến huyện, trái tuyến, đúng tuyến...). Trí nhớ và trực giác con người không thể bao quát hết toàn bộ ma trận tổ hợp này. Nếu không lập **Bảng quyết định (Decision Table)** hay **Phân vùng tương đương (EP)**, kiểm thử viên rất dễ tìm ra được vài lỗi khó nhưng lại bỏ sót một lỗi tính sai tỷ lệ chi trả ở một nhóm đối tượng cơ bản.
+
+2. **Không thể đo lường, kiểm chứng độ bao phủ và khó kế thừa (Lack of Measurability & Traceability):** **Error Guessing** không cung cấp một tiêu chuẩn đo lường độ bao phủ khách quan (không thể chứng minh với Quản lý dự án hay Khách hàng rằng *100% quy tắc trong đặc tả đã được kiểm thử*). Ngoài ra, chất lượng kiểm thử bị phụ thuộc hoàn toàn vào kinh nghiệm chủ quan của cá nhân Kiểm thử viên A; nếu anh ấy nghỉ phép hoặc chuyển dự án, người khác không thể kế thừa hay tái lập lại quy trình kiểm thử một cách nhất quán.
+
+Lý do cách làm kết hợp của Kiểm thử viên B là chuẩn mực theo ISTQB Foundation Level: các nhóm kỹ thuật kiểm thử (**Black-box**, **White-box** và **Experience-based**) không loại trừ nhau mà có vai trò **bổ trợ lẫn nhau**:
+
+- **Các kỹ thuật hộp đen có hệ thống (EP, BVA, Decision Table)** đóng vai trò là **khung xương nền tảng**, đảm bảo toàn bộ yêu cầu nghiệp vụ, các mốc biên và mọi tổ hợp điều kiện trong tài liệu đặc tả đều được bao phủ một cách khoa học, có thể đo lường và truy vết rõ ràng qua **RTM**.
+- **Kỹ thuật dựa trên kinh nghiệm (Error Guessing)** đóng vai trò là **lớp bảo vệ nâng cao**, giúp kiểm thử viên khai thác trực giác và kinh nghiệm thực chiến để phát hiện những lỗ hổng tinh vi, những tình huống sử dụng bất thường hoặc những sai lầm lập trình mà tài liệu đặc tả thường không ghi rõ.
+
+Sự kết hợp tuần tự của **Kiểm thử viên B** (có hệ thống trước, đoán lỗi bổ sung sau) giúp tối ưu hóa cả **độ rộng bao phủ yêu cầu** lẫn **độ sâu phát hiện khiếm khuyết**, đạt hiệu quả chất lượng cao nhất cho dự án.
+
+### Exploratory Testing
+
+#### Nền tảng Giao hàng Siêu tốc & Ví Tài xế FlashShip
+
+Bạn là Kiểm thử viên tham gia dự án phát triển *FlashShip* — một ứng dụng giao hàng siêu tốc và giao đồ ăn theo thời gian thực (gồm Ứng dụng Tài xế trên Android/iOS kết nối với Hệ thống Điều phối Trung tâm và Dịch vụ Ví Tài chính).
+
+Đội ngũ phát triển vừa hoàn thành tính năng mới: "Ghép đơn thông minh (Auto-Batching tối đa 2 đơn hàng cùng tuyến) kết hợp Kiểm soát hạn mức Ví Thu Hộ (COD Wallet Limit)" để kịp ra mắt cho chiến dịch khuyến mãi lớn vào cuối tuần.
+
+**Cơ chế Ví Ký Quỹ và Hạn mức Thu hộ (COD):**
+
+- Mỗi tài xế có một Ví Ký Quỹ (tiền tài xế nạp trước để bảo lãnh) và một Ví Thu Hộ COD (ghi nhận tổng số tiền mặt tài xế đang thu hộ từ khách hàng nhưng chưa nộp về công ty).
+- Quy tắc an toàn tài chính: Tổng giá trị COD của tất cả các đơn hàng đang nhận xử lý cộng với số dư Ví Thu Hộ hiện tại không được vượt quá số dư Ví Ký Quỹ của tài xế.
+
+**Cơ chế Ghép đơn tự động (Auto-Batching):**
+
+- Khi tài xế đang giao Đơn hàng 1 (ví dụ: đã nhận đơn, giá trị COD là `600.000 VNĐ`, Ví Ký Quỹ của tài xế có `1.000.000 VNĐ`), nếu phát sinh Đơn hàng 2 nằm trên cùng trục đường di chuyển, hệ thống điều phối có thể gửi lời mời ghép đơn (tự động nhận hoặc cho tài xế `15 giây` bấm chấp nhận tùy cấu hình khu vực).
+- Khi ghép đơn thành công, phí giao hàng của Đơn 2 được giảm `20%` cho khách hàng, và tài xế được cộng thêm khoản thưởng ghép đơn `10.000 VNĐ` vào Ví Thu Nhập nếu hoàn thành đúng thời gian cam kết cho cả hai đơn.
+
+**Các biến cố thực tế phát sinh ngoài đường:**
+
+- Tài xế di chuyển vào hầm chung cư hoặc khu vực sóng yếu (mất kết nối Internet tạm thời) đúng khoảnh khắc bấm xác nhận *"Đã thu tiền COD & Hoàn tất đơn hàng"*.
+- Khi tài xế đã lấy hàng của cả Đơn 1 và Đơn 2, khách hàng đặt Đơn 2 bất ngờ bấm hủy đơn trên ứng dụng khách, hoặc yêu cầu đổi phương thức thanh toán tại cửa từ Tiền mặt (COD) sang Quét mã QR chuyển khoản.
+- Tài xế gạt nút *"Tạm nghỉ nhận đơn mới"* ngay tại thời điểm hệ thống điều phối đang đẩy gói tin ghép Đơn 2 xuống thiết bị.
+
+**Tình trạng tài liệu & Áp lực dự án:**
+
+- Do triển khai gấp cho chiến dịch cuối tuần, tài liệu từ Product Owner chỉ là một bản mô tả ngắn gọn dài khoảng 1 trang, tập trung vào luồng ghép đơn thành công cơ bản. Các tương tác giữa ứng dụng di động (lưu trạng thái cục bộ khi mất mạng), dịch vụ điều phối đơn và dịch vụ ví tiền chưa có tài liệu đặc tả chi tiết đầy đủ. Thời gian kiểm thử còn lại trước khi phát hành chỉ là `1,5 ngày`.
+
+1. Dựa trên bối cảnh của dự án *FlashShip*, hãy phân tích 3 lý do cốt lõi giải thích tại sao việc áp dụng **Exploratory Testing** theo mô hình **Session-Based Test Management (SBTM)** lại phù hợp và hiệu quả hơn so với việc dành toàn bộ thời gian còn lại để viết tài liệu kịch bản chi tiết truyền thống (Scripted Test Cases).
+
+2. Hãy xây dựng 3 Test Charters hoàn chỉnh (theo cấu trúc *Explore [Khu vực/Mục tiêu] — With [Dữ liệu/Công cụ/Điều kiện] — To discover [Rủi ro/Vấn đề cần tìm]*) cho `3` phiên kiểm thử thăm dò (mỗi phiên kéo dài `90 phút`), bao phủ 3 nhóm rủi ro trọng yếu của hệ thống *FlashShip*:
+
+- Test Charter 1: Tập trung vào sự tương tác giữa Ghép đơn tự động và Hạn mức Ví Ký Quỹ / Ví Thu Hộ COD.
+- Test Charter 2: Tập trung vào Trạng thái mạng không ổn định (mất mạng/chập chờn) và gián đoạn ứng dụng di động trong quá trình giao đơn ghép.
+- Test Charter 3: Tập trung vào Biến động trạng thái đơn hàng giữa chừng (khách hủy 1 trong 2 đơn, đổi phương thức thanh toán COD sang QR, tài xế bật tắt trạng thái hoạt động).
+
+3. Chọn Test Charter 1 hoặc Test Charter 2 mà bạn vừa thiết kế ở Nhiệm vụ 2, sau đó mô phỏng quá trình tư duy khám phá thực tế của bạn bằng cách đề xuất 5 kịch bản thăm dò cụ thể. Với mỗi kịch bản, hãy trình bày rõ:
+
+- Thiết lập dữ liệu/Trạng thái ban đầu.
+- Hành động khám phá và biến cố tác động.
+- Dấu hiệu bất thường hoặc lỗi nghiêm trọng cần quan sát (trên giao diện App Tài xế, thông báo đẩy và dữ liệu Ví/Đơn hàng ở máy chủ).
+
+4. Giả sử bạn vừa hoàn thành phiên kiểm thử `90 phút` cho Test Charter 1. Hãy thiết kế một mẫu Session Sheet (Bản ghi phiên kiểm thử) hoàn chỉnh (điền đầy đủ dữ liệu giả định hợp lý cho phiên vừa chạy) gồm các phần tiêu chuẩn của SBTM:
+
+- Thông tin chung của phiên (Tên Charter, Người kiểm thử, Thời lượng phiên, Môi trường/Phiên bản ứng dụng).
+- Test Notes/Coverage: Những khu vực và luồng nghiệp vụ đã khám phá.
+- Bugs/Defects Found: Tóm tắt các lỗi nghi ngờ hoặc đã tái hiện được.
+- Issues/Questions: Các điểm mơ hồ về quy tắc nghiệp vụ phát hiện trong lúc thăm dò cần xác nhận lại với PO/Dev.
+- Phân bổ thời gian TBS (%) (tổng cộng `100%`).
 
 ---
 
 ::: info INFO
-**Ghi chú:** Trong kiểm thử hộp đen (Black Box Testing), người kiểm thử không cần biết cấu trúc mã nguồn bên trong mà tập trung vào đặc tả đầu vào và đầu ra của hệ thống.
+Exploratory Testing (Kiểm thử thăm dò) là một cách tiếp cận kiểm thử trong đó kiểm thử viên thiết kế và thực thi các bài kiểm thử một cách linh hoạt, đồng thời học hỏi về hệ thống trong suốt quá trình tương tác, sử dụng thông tin thu được từ các bước kiểm thử trước để định hướng ngay lập tức cho các bước kiểm thử tiếp theo.
+
+**Khi nào nên áp dụng Exploratory Testing:**
+
+- Tài liệu đặc tả yêu cầu thiếu sót, lỗi thời hoặc không mô tả hết các tình huống tương tác thực tế.
+- Áp lực thời gian cao, cần nhanh chóng đánh giá chất lượng và tìm ra các rủi ro nghiêm trọng nhất.
+- Dùng để bổ trợ cho các kỹ thuật kiểm thử có kịch bản sẵn (Scripted Testing), đặc biệt ở các luồng nghiệp vụ phức tạp, giao diện người dùng đa trạng thái hoặc tích hợp nhiều dịch vụ.
+
+**Quản lý kiểm thử dựa trên phiên — Session-Based Test Management (SBTM):** Để Exploratory Testing không biến thành việc bấm thử ngẫu hứng, thiếu kiểm soát và khó báo cáo, ISTQB khuyến nghị tổ chức hoạt động này theo SBTM với các thành phần cốt lõi:
+
+- Test Charter (Hiến chương kiểm thử): Bản định hướng mục tiêu ngắn gọn cho một phiên kiểm thử, thường viết theo cấu trúc:
+
+> Khám phá (Explore) `[Đối tượng/Khu vực chức năng]` với (With) `[Công cụ/Dữ liệu/Điều kiện môi trường]` để phát hiện (To discover) `[Rủi ro/Thông tin chất lượng/Khiếm khuyết tiềm ẩn]`.
+
+- Time-boxing (Giới hạn thời gian phiên): Mỗi phiên kiểm thử thăm dò diễn ra liên tục trong một khung thời gian cố định (thường từ `60` đến `120` phút), không bị ngắt quãng bởi họp hành hay công việc khác.
+- Session Notes & Debriefing (Ghi chép phiên và Thảo luận tổng kết): Kiểm thử viên ghi lại những gì đã khám phá, các lỗi phát hiện được, các câu hỏi nghi vấn chưa rõ quy tắc và tỷ lệ phân bổ thời gian (TBS: *Test Design & Execution*, *Bug Investigation & Reporting*, *Session Setup*), sau đó trao đổi tổng kết với Test Lead.
+
+**Các quy tắc gợi mở (Heuristics) thường dùng khi thăm dò hệ thống phức tạp:**
+
+- Biến đổi trạng thái (State & Lifecycle): Đang xử lý giữa chừng thì hủy, quay lại, tạm dừng, chuyển đổi vai trò hoặc nhận sự kiện bất đồng bộ từ bên ngoài.
+- Gián đoạn môi trường & Hạ tầng (Interruptions & Environment): Mất mạng đột ngột, mạng chập chờn, chuyển đổi Wi-Fi sang 4G, tắt/mở GPS, ứng dụng chạy ngầm quá lâu, pin yếu.
+- Tính nhất quán dữ liệu & Tiền tệ (Data & Financial Integrity): Giới hạn ngưỡng ví, làm tròn số, cộng/trừ đồng thời nhiều giao dịch, đối soát giữa ứng dụng di động và máy chủ trung tâm.
 :::
 
-::: tip TIP
-**Mẹo thực hành:** Khi thiết kế test case cho các hệ thống có nhiều điều kiện kết hợp, hãy ưu tiên sử dụng **Decision Table** để tránh bỏ sót tổ hợp logic quan trọng.
-:::
+1. Trong bối cảnh của dự án *FlashShip*, việc áp dụng **Exploratory Testing** theo mô hình **Session-Based Test Management (SBTM)** mang lại hiệu quả vượt trội so với việc dành toàn bộ thời gian viết kịch bản chi tiết truyền thống (**Scripted Testing**) dựa trên 3 lý do cốt lõi sau:
 
-::: warning WARNING
-**Lưu ý:** Không nên chỉ kiểm thử các giá trị hợp lệ (happy path). Các lỗi nghiêm trọng thường xuất hiện ở giá trị biên hoặc các trạng thái chuyển đổi không hợp lệ.
-:::
+**Tài liệu đặc tả thiếu đầy đủ và không bao quát được tương tác liên hệ thống (Incomplete Test Basis):**
 
-::: danger DANGER
-**Cảnh báo nghiêm trọng:** Bỏ qua kiểm thử đồng thời (concurrency) ở các luồng thanh toán và hoàn tiền có thể dẫn đến giao dịch trùng lặp hoặc sai lệch dữ liệu tài chính.
-:::
+- Scripted Testing đòi hỏi một cơ sở kiểm thử (Test Basis) tương đối đầy đủ và ổn định để thiết kế chi tiết từng bước và kết quả kỳ vọng trước khi thực thi.
+- Tại *FlashShip*, tài liệu từ Product Owner chỉ dài khoảng 1 trang và chủ yếu mô tả luồng ghép đơn thành công cơ bản, hoàn toàn thiếu đặc tả về cơ chế lưu trữ cục bộ (Local Cache) trên điện thoại khi mất mạng hay cách đồng bộ trạng thái giữa Ứng dụng Tài xế, Hệ thống Điều phối và Dịch vụ Ví Tài chính. Exploratory Testing cho phép kiểm thử viên vừa tương tác trực tiếp với hệ thống để học cách vận hành thực tế, vừa thiết kế và thực thi ngay các tình huống kiểm thử tiếp theo dựa trên phản hồi quan sát được.
 
-```java
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+**Áp lực thời gian phát hành gấp rút (`1,5 ngày`) đòi hỏi tối ưu tốc độ phát hiện rủi ro cao:**
 
-public class RoomBookingValidatorTest {
+- Nếu dành phần lớn trong `1,5 ngày` để viết hàng trăm Test Case chi tiết theo cách truyền thống, đội ngũ sẽ không còn đủ thời gian thực thi, điều tra lỗi và kiểm thử lại trước chiến dịch cuối tuần.
+- Khi tổ chức theo SBTM với các phiên có khung thời gian cố định (Time-boxed Sessions, mỗi phiên `90 phút`), kiểm thử viên có thể đi thẳng vào các khu vực rủi ro nghiêm trọng nhất (thất thoát tiền thu hộ COD, lỗi đồng bộ khi mất mạng, xung đột hủy đơn) để phát hiện sớm những lỗi chặn phát hành (Blocker/Critical).
 
-  // Normal Boundary Value Analysis (BVA) test cases
-  @Test
-  void shouldAcceptValidBoundaryValues() {
-    RoomBookingValidator validator = new RoomBookingValidator();
+**Bản chất hệ thống thời gian thực, đa trạng thái và nhiều biến cố ngoại cảnh khó dự đoán hết từ trước:**
 
-    assertTrue(validator.isValid(30, 25));   // Duration min
-    assertTrue(validator.isValid(180, 25));  // Duration max
-    assertTrue(validator.isValid(90, 1));    // Students min
-    assertTrue(validator.isValid(90, 50));   // Students max
-  }
+- Các sự cố giao hàng thực tế (tài xế vào hầm chung cư mất mạng ngay giây bấm hoàn tất, khách đổi từ COD sang mã QR tại cửa, hoặc tài xế gạt nút tạm nghỉ đúng lúc máy chủ đẩy đơn ghép) tạo ra những tổ hợp trạng thái bất đồng bộ và lỗi tranh chấp (**Race Conditions**) rất khó hình dung trọn vẹn trên giấy.
+- **Exploratory Testing** phát huy tối đa tư duy phản xạ và các quy tắc gợi mở (Heuristics) để liên tục bẻ lái kịch bản khi phát hiện dấu hiệu bất thường. Đồng thời, khuôn khổ SBTM (có Test Charter, Session Notes và Debriefing) đảm bảo hoạt động kiểm thử vẫn có mục tiêu rõ ràng, kiểm soát được phạm vi và báo cáo minh bạch cho Quản lý dự án thay vì bấm thử ngẫu hứng (Ad-hoc Testing).
 
-  @Test
-  void shouldRejectOutOfRangeValues() {
-    RoomBookingValidator validator = new RoomBookingValidator();
+2. Mỗi phiên kiểm thử thăm dò được thiết lập thời lượng cố định là `90 phút`, bám sát cấu trúc chuẩn **Explore — With — To discover**:
 
-    assertFalse(validator.isValid(29, 25));  // Duration < 30
-    assertFalse(validator.isValid(181, 25)); // Duration > 180
-    assertFalse(validator.isValid(90, 0));   // Students < 1
-    assertFalse(validator.isValid(90, 51));  // Students > 50
+**Test Charter 1: Tương tác giữa Ghép đơn tự động và Hạn mức Ví Ký Quỹ/Ví Thu Hộ COD**
 
-    // Dòng code dài để kiểm tra tự động xuống dòng (word wrap)
-    String errorMessage = validator.validateWithDetailedMessage(181, 51, "Room booking request rejected because both duration (minutes) and number of students exceed the maximum allowed university policy limits.");
-    assertNotNull(errorMessage, "Expected a descriptive validation error message when multiple boundary constraints are violated simultaneously.");
-  }
-}
-```
+- Thời lượng phiên: `90 phút` (Time-boxed).
+- Khám phá (Explore): Cơ chế Ghép đơn tự động (Auto-Batching tối đa 2 đơn) kết hợp logic kiểm soát Hạn mức Ví Ký Quỹ, Ví Thu Hộ COD và Ví Thu Nhập của tài xế.
+- Với (With): Các tài khoản tài xế được thiết lập số dư Ví Ký Quỹ và Ví Thu Hộ COD ở nhiều mức khác nhau (đặc biệt là các mốc sát ngưỡng hạn mức), các đơn hàng có giá trị COD đa dạng, chế độ tự động nhận đơn so với chế độ đếm ngược `15 giây`, cùng quyền quan sát dữ liệu Ví/Đơn hàng trên công cụ quản trị hoặc log API.
+- Để phát hiện (To discover): Các lỗi vượt hạn mức bảo lãnh tài chính khi ghép đơn, lỗi bỏ sót số dư Ví Thu Hộ hiện hữu trong phép tính kiểm tra hạn mức, lỗi cộng sai tiền thưởng ghép đơn `10.000 VNĐ`, áp sai mức giảm `20%` phí giao hàng của Đơn 2, hoặc lỗi khóa oan hạn mức ví khi tài xế từ chối/bỏ lỡ lời mời ghép đơn.
+
+**Test Charter 2: Mạng không ổn định và Gián đoạn ứng dụng di động khi giao đơn ghép**
+
+- Thời lượng phiên: `90 phút` (Time-boxed).
+- Khám phá (Explore): Độ ổn định dữ liệu và luồng thao tác nhận đơn ghép, lấy hàng, thu tiền COD và hoàn tất giao hàng trên Ứng dụng Tài xế (Android và iOS).
+- Với (With): Các điều kiện hạ tầng gián đoạn thực tế bao gồm bật/tắt chế độ máy bay (ngắt mạng đột ngột), giả lập mạng chập chờn tốc độ chậm (Network Throttling 2G/3G yếu), chuyển đổi đột ngột từ Wi-Fi sang 4G/5G, tắt/mở GPS, đưa ứng dụng xuống chạy nền (Background) quá lâu hoặc đóng cưỡng bức ứng dụng (Force Close) giữa thao tác xác nhận.
+- Để phát hiện (To discover): Các lỗi mất đồng bộ trạng thái đơn hàng giữa thiết bị di động và Hệ thống Điều phối, lỗi ghi nhận trùng lặp giao dịch COD vào Ví Thu Hộ (tạo bản ghi kép khi bấm lại lúc mạng yếu), lỗi mất trạng thái thao tác đang lưu cục bộ (Local Cache), hoặc lỗi treo giao diện không thể hoàn tất đơn khi kết nối mạng khôi phục.
+
+**Test Charter 3: Biến động trạng thái đơn hàng giữa chừng và Xung đột điều phối**
+
+- Thời lượng phiên: `90 phút` (Time-boxed).
+- Khám phá (Explore): Quá trình xử lý thay đổi vòng đời đơn hàng và đồng bộ trạng thái giữa Ứng dụng Tài xế, Ứng dụng Khách hàng và Hệ thống Điều phối Trung tâm khi đang vận hành cụm 2 đơn ghép.
+- Với (With): Các tình huống tác động bất ngờ từ nhiều phía như khách hàng hủy Đơn 1 hoặc Đơn 2 sau khi tài xế đã nhận/lấy hàng, khách yêu cầu đổi phương thức thanh toán từ Tiền mặt (COD) sang Quét mã QR chuyển khoản ngay tại cửa giao hàng, và tài xế gạt nút *"Tạm nghỉ nhận đơn mới"* đúng khoảnh khắc máy chủ gửi gói tin mời ghép Đơn 2.
+- Để phát hiện (To discover): Các lỗi không giải phóng hoặc giải phóng sai hạn mức Ví Thu Hộ khi đơn bị hủy hoặc chuyển sang QR, lỗi tính sai điều kiện nhận thưởng ghép đơn `10.000 VNĐ` khi cụm ghép bị tách còn 1 đơn, lỗi xung đột trạng thái khiến hệ thống vẫn ép ghép đơn dù tài xế đã tạm nghỉ, hoặc lỗi hiển thị sai số tiền mặt cần thu trên màn hình tài xế.
+
+3. Chọn Test Charter 1 (*Tương tác giữa Ghép đơn tự động và Hạn mức Ví Ký Quỹ/Ví Thu Hộ COD*) để mô phỏng quá trình thăm dò chuyên sâu với 5 kịch bản cụ thể dưới đây:
+
+**Kịch bản 1: Kiểm tra phép tính cộng dồn Ví Thu Hộ hiện hữu tại ngưỡng biên Ví Ký Quỹ**
+
+- Thiết lập dữ liệu/Trạng thái ban đầu: Tài khoản tài xế có Ví Ký Quỹ = `1.000.000 VNĐ`, Ví Thu Hộ COD hiện tại = `200.000 VNĐ` (tiền mặt đã thu từ các đơn trước nhưng chưa nộp về công ty). Tài xế đang giao Đơn 1 có giá trị COD = `600.000 VNĐ`. Như vậy tổng giá trị đang chiếm dụng hạn mức là `200.000 + 600.000 = 800.000 VNĐ`, dư địa hạn mức còn lại đúng `200.000 VNĐ`.
+- Hành động khám phá và biến cố tác động: Tạo hai tình huống đẩy đơn cùng tuyến liên tiếp:
+  - *Tình huống A:* Đẩy Đơn 2 có giá trị COD = `200.000 VNĐ` (tổng vừa khít `1.000.000 VNĐ`).
+  - *Tình huống B:* Đẩy Đơn 2 có giá trị COD = `250.000 VNĐ` (tổng là `1.050.000 VNĐ`, vượt Ví Ký Quỹ `50.000 VNĐ`).
+- Dấu hiệu bất thường hoặc lỗi nghiêm trọng cần quan sát: Kiểm tra xem lập trình viên có mắc lỗi kinh điển là chỉ tính `COD Đơn 1 + COD Đơn 2` (`600.000 + 250.000 = 850.000 VNĐ`, nhỏ hơn `1.000.000 VNĐ`) mà quên cộng số dư Ví Thu Hộ `200.000 VNĐ` hay không. Nếu Tình huống B vẫn gửi lời mời hoặc tự động ghép Đơn 2, đó là lỗi nghiêm trọng gây vượt trần bảo lãnh tài chính. Ngược lại, ở Tình huống A, kiểm tra xem phép so sánh biên (`nhỏ hơn hoặc bằng`) có bị viết nhầm thành `nhỏ hơn` khiến hệ thống từ chối sai đơn vừa khít hạn mức hay không.
+
+**Kịch bản 2: Biến động giảm số dư Ví Ký Quỹ trong khoảng thời gian đếm ngược `15 giây`**
+
+- Thiết lập dữ liệu/Trạng thái ban đầu: Tài xế có Ví Ký Quỹ = `1.000.000 VNĐ`, Ví Thu Hộ = `0 VNĐ`, đang giao Đơn 1 có COD = `600.000 VNĐ` (dư địa còn `400.000 VNĐ`). Khu vực áp dụng chế độ tài xế có `15 giây` bấm chấp nhận Đơn 2.
+- Hành động khám phá và biến cố tác động: Hệ thống điều phối gửi lời mời ghép Đơn 2 có COD = `350.000 VNĐ`. Ngay khi đồng hồ đếm ngược `15 giây` đang chạy (chưa bấm nhận), thực hiện tác động làm giảm số dư Ví Ký Quỹ xuống còn `800.000 VNĐ` (ví dụ: hệ thống trừ tự động một khoản phí/điều chỉnh hoặc tài xế rút bớt ký quỹ trên một thiết bị khác), sau đó ở giây thứ `13`, tài xế bấm "Chấp nhận" Đơn 2.
+- Dấu hiệu bất thường hoặc lỗi nghiêm trọng cần quan sát: Quan sát xem máy chủ có thực hiện kiểm tra lại hạn mức ví (Re-validation) tại thời điểm tài xế bấm "Chấp nhận" hay không, hay chỉ kiểm tra một lần duy nhất lúc đẩy lời mời. Nếu hệ thống vẫn cho nhận Đơn 2 (tổng COD `950.000 VNĐ` lớn hơn Ví Ký Quỹ mới `800.000 VNĐ`), hệ thống đang tồn tại lỗ hổng tranh chấp trạng thái tài chính (TOCTOU — Time-of-Check to Time-of-Use).
+
+**Kịch bản 3: Ghép tiếp Đơn 3 sau khi hoàn tất giao Đơn 1 trong cụm ghép (Nghĩa vụ COD chưa giải phóng)**
+
+- Thiết lập dữ liệu/Trạng thái ban đầu: Tài xế có Ví Ký Quỹ = `1.000.000 VNĐ`, Ví Thu Hộ = `0 VNĐ`. Tài xế đang giao cụm ghép gồm Đơn 1 (COD = `400.000 VNĐ`) và Đơn 2 (COD = `300.000 VNĐ`). Tổng chiếm dụng = `700.000 VNĐ`, dư địa còn `300.000 VNĐ`.
+- Hành động khám phá và biến cố tác động:
+  - Bước 1: Khi đang giữ đủ 2 đơn, thử tạo thêm một đơn mới cùng tuyến có COD = `200.000 VNĐ` để kiểm tra giới hạn tối đa `2` đơn đồng thời.
+  - Bước 2: Cho tài xế bấm hoàn tất giao Đơn 1 và xác nhận đã thu `400.000 VNĐ` tiền mặt (lúc này tài xế chỉ còn đang giao 1 đơn là Đơn 2, nhưng `400.000 VNĐ` đã chuyển vào Ví Thu Hộ COD chứ tài xế chưa nộp về công ty). Ngay sau đó, hệ thống phát sinh Đơn 3 cùng tuyến với Đơn 2 có COD = `500.000 VNĐ` (lớn hơn dư địa thực tế `300.000 VNĐ`, nhưng nếu chỉ cộng Đơn 2 + Đơn 3 thì mới là `800.000 VNĐ`).
+- Dấu hiệu bất thường hoặc lỗi nghiêm trọng cần quan sát:
+  - Ở Bước 1: Đảm bảo hệ thống không bao giờ ghép vượt quá `2` đơn đang hoạt động cùng lúc.
+  - Ở Bước 2: Kiểm tra xem khi hoàn tất Đơn 1, hệ thống có chuyển chính xác `400.000 VNĐ` từ trạng thái "COD đơn đang giao" sang "Số dư Ví Thu Hộ COD" ngay lập tức hay không. Nếu tồn tại độ trễ cập nhật hoặc hệ thống hiểu nhầm rằng hoàn tất Đơn 1 sẽ giải phóng ngay `400.000 VNĐ` hạn mức, tài xế sẽ bị ghép nhầm Đơn 3 (`500.000 VNĐ`) làm tổng rủi ro tiền mặt vọt lên `1.200.000 VNĐ`.
+
+**Kịch bản 4: Kiểm tra điều kiện cộng thưởng ghép đơn `10.000 VNĐ` và giảm `20%` phí giao hàng khi trễ cam kết một phần**
+
+- Thiết lập dữ liệu/Trạng thái ban đầu: Tài xế nhận thành công cụm ghép gồm Đơn 1 (phí giao hàng gốc `30.000 VNĐ`, cam kết giao lúc `12:30`) và Đơn 2 (phí giao hàng gốc `25.000 VNĐ`, sau giảm `20%` còn `20.000 VNĐ`, cam kết giao lúc `12:45`). Số dư Ví Thu Nhập ban đầu của tài xế là `100.000 VNĐ`.
+- Hành động khám phá và biến cố tác động: Cho tài xế hoàn tất giao Đơn 1 đúng giờ (`12:25`), nhưng cố tình hoàn tất giao Đơn 2 trễ `1 phút` so với thời gian cam kết (`12:46`). Sau đó tiếp tục thử kịch bản đảo ngược: Đơn 1 trễ `1 phút`, Đơn 2 đúng giờ.
+- Dấu hiệu bất thường hoặc lỗi nghiêm trọng cần quan sát:
+  - Kiểm tra lịch sử biến động Ví Thu Nhập của tài xế trên cả App và máy chủ: vì quy tắc yêu cầu hoàn thành đúng thời gian cam kết cho cả hai đơn, tài xế không được nhận thưởng `10.000 VNĐ` trong cả hai trường hợp trên.
+  - Kiểm tra xem ứng dụng có hiển thị thông báo giải thích rõ lý do không được thưởng hay không, đồng thời xác minh số tiền phí giao hàng thu của khách hàng Đơn 2 vẫn giữ nguyên mức đã giảm `20%` (`20.000 VNĐ`) chứ không bị tính ngược lại giá gốc.
+
+**Kịch bản 5: Tranh chấp ranh giới ở giây thứ `0` của đồng hồ đếm ngược `15 giây` và thao tác bấm đúp**
+
+- Thiết lập dữ liệu/Trạng thái ban đầu: Tài xế đang giao Đơn 1, nhận được cửa sổ bật lên (Pop-up) mời ghép Đơn 2 với đồng hồ đếm ngược `15 giây`. Số dư khả dụng trong Ví Ký Quỹ đủ để nhận Đơn 2.
+- Hành động khám phá và biến cố tác động: Chờ đến đúng khoảnh khắc đồng hồ đếm ngược chuyển từ `01` sang `00` (hoặc lệch giờ nhẹ giữa đồng hồ điện thoại và máy chủ), tài xế bấm liên tiếp `2 - 3` lần vào nút "Chấp nhận".
+- Dấu hiệu bất thường hoặc lỗi nghiêm trọng cần quan sát:
+  - Quan sát thông báo đẩy, danh sách đơn đang giao trên App và bản ghi trạng thái đơn trên Hệ thống Điều phối: liệu Đơn 2 có rơi vào tình trạng máy chủ đã chuyển cho tài xế khác do hết giờ nhưng App tài xế này vẫn hiện thông báo thành công (hoặc ngược lại) hay không.
+  - Đặc biệt kiểm tra Dịch vụ Ví: nếu hệ thống có cơ chế tạm khóa (Hold/Lock) hạn mức COD của Đơn 2 khi đẩy lời mời, hãy kiểm tra xem khoản tạm khóa đó có được giải phóng ngay lập tức khi hết `15 giây` hay bị treo vĩnh viễn làm giảm oan hạn mức nhận đơn của tài xế.
+
+4. Mẫu Ghi chép phiên kiểm thử (Session Sheet) chuẩn SBTM. Dưới đây là bản ghi phiên kiểm thử hoàn chỉnh sau khi kết thúc phiên `90 phút` cho Test Charter 1:
+
+**Thông tin chung của phiên (Session Header)**
+
+| Trường thông tin | Nội dung ghi nhận |
+| --- | --- |
+| Mã phiên/Charter ID | `SBTM-FS-001` (Thuộc Test Charter 1: Ghép đơn tự động & Hạn mức Ví Ký Quỹ/COD) |
+| Người kiểm thử (Tester) | Nguyễn Văn A (QA Engineer) |
+| Thời gian thực hiện | `14:00 - 15:30` (Thời lượng chuẩn: `90 phút`, thực hiện liên tục không gián đoạn) |
+| Môi trường & Phiên bản | Môi trường Staging; App Tài xế Android 14 (`v3.4.0-rc2`), App Khách hàng (`v3.4.0-rc2`), Dispatch Service (`v2.18.1`), Wallet Service (`v2.14.0`) |
+| Công cụ hỗ trợ | Công cụ quản trị nội bộ (Admin Portal xem số dư Ví/Đơn hàng), Charles Proxy (quan sát API request/response) |
+
+**Nhật ký khám phá và Phạm vi đã kiểm thử (Test Notes/Coverage):**
+
+Đã thiết lập và kiểm thử:
+
+- Tạo 3 tài khoản tài xế thử nghiệm với các mức Ví Ký Quỹ `1.000.000 VNĐ`, `500.000 VNĐ` và trạng thái Ví Thu Hộ có sẵn (`0 VNĐ`, `200.000 VNĐ`).
+- Kiểm thử ghép đơn tự động và chế độ đếm ngược `15 giây` trên cùng tuyến đường giả lập GPS.
+- Đã chạy hết các tình huống: ghép đơn tại biên hạn mức, giảm số dư ký quỹ trong khi đếm ngược `15 giây`, hoàn tất Đơn 1 COD rồi ghép tiếp Đơn 3, giao đúng/trễ cam kết một trong hai đơn, và bấm chấp nhận đúng ranh giới giây thứ `0`.
+
+Khu vực đạt kết quả tốt:
+
+- Cơ chế giảm `20%` phí giao hàng cho Đơn 2 hiển thị và tính toán nhất quán giữa App Khách hàng và App Tài xế.
+- Hệ thống chặn chính xác không ghép Đơn 3 khi tài xế đang đồng thời giữ 2 đơn chưa giao.
+- Khi tài xế giao đúng giờ cả 2 đơn ghép, Ví Thu Nhập được cộng đúng `10.000 VNĐ` và ghi nhận rõ lịch sử giao dịch.
+
+**Danh sách lỗi phát hiện được (Bugs/Defects Found)**
+
+`BUG-FS-101` (Mức độ nghiêm trọng: Critical — Nghiêm trọng nhất):
+
+- *Mô tả:* Khi tính toán điều kiện ghép Đơn 2, Dịch vụ Điều phối chỉ cộng `COD Đơn 1 + COD Đơn 2` mà bỏ qua số dư Ví Thu Hộ COD hiện tại của tài xế.
+- *Tái hiện:* Tài xế có Ví Ký Quỹ `1.000.000 VNĐ`, Ví Thu Hộ `200.000 VNĐ`, đang giao Đơn 1 (`600.000 VNĐ`). Hệ thống vẫn đẩy và cho phép ghép Đơn 2 (`250.000 VNĐ`), nâng tổng nghĩa vụ COD lên `1.050.000 VNĐ` (vượt Ví Ký Quỹ `50.000 VNĐ`).
+- *Trạng thái:* Đã chụp log API từ Charles Proxy và ghi nhận lên hệ thống quản lý lỗi (Jira) cho đội Backend Wallet/Dispatch.
+
+`BUG-FS-102` (Mức độ nghiêm trọng: High — Cao):
+
+- *Mô tả:* Hệ thống vẫn cộng khoản thưởng ghép đơn `10.000 VNĐ` vào Ví Thu Nhập khi tài xế giao Đơn 1 đúng giờ nhưng giao Đơn 2 trễ `2 phút` so với thời gian cam kết (kiểm tra sơ bộ qua log cho thấy hệ thống chỉ kiểm tra thời gian hoàn tất của Đơn 1 để kích hoạt thưởng).
+
+`BUG-FS-103` (Mức độ nghiêm trọng: Medium — Trung bình):
+
+- *Mô tả:* Khi tài xế bấm "Chấp nhận" Đơn 2 đúng lúc đồng hồ đếm ngược chuyển về `00` (gửi yêu cầu trễ khoảng `0,5 giây` so với máy chủ), máy chủ trả mã lỗi hết hạn `409 Conflict` và điều phối đơn cho tài xế khác, nhưng trên App Tài xế lại hiển thị thông báo chung chung *"Lỗi kết nối mạng"* thay vì báo lời mời đã hết hạn, đồng thời phải khởi động lại App mới mất màn hình chờ.
+
+4. Các vấn đề nghi vấn và Câu hỏi cần làm rõ với PO/Dev (Issues/Questions)
+
+- Về quy tắc thưởng ghép đơn khi có đơn bị hủy ngoài ý muốn: Nếu tài xế đã lấy hàng cả 2 đơn và giao Đơn 1 đúng thời gian cam kết, nhưng Đơn 2 bị khách hàng chủ động hủy giữa chừng, tài xế có được hưởng thưởng ghép đơn `10.000 VNĐ` (hoặc hỗ trợ một phần) hay không?
+- Về cơ chế tính hạn mức khi phí giao hàng cũng thu bằng tiền mặt: Quy tắc *"Tổng giá trị COD không vượt quá Ví Ký Quỹ"* chỉ tính trên tiền hàng thu hộ hay tính trên tổng tiền mặt tài xế thu của khách (Tiền hàng + Phí giao hàng)?
+- Về quy tắc nối đơn sau khi giao xong 1 đơn: Khi tài xế đang giao 2 đơn ghép và hoàn tất Đơn 1 (chỉ còn Đơn 2 đang giao), nghiệp vụ có cho phép ghép liên hoàn thêm Đơn 3 (miễn còn đủ hạn mức Ví Ký Quỹ) hay giới hạn mỗi chu kỳ ghép chỉ gồm tối đa 2 đơn cố định?
+
+5. Phân bổ thời gian phiên theo chuẩn SBTM (TBS Metrics)
+
+| Hạng mục thời gian (TBS) | Tỷ lệ (%) | Thời lượng quy đổi | Ghi chú đánh giá cho buổi Debriefing |
+| --- | --- | --- | --- |
+| Session Setup *(Thiết lập tài khoản ví, đơn hàng mẫu, cấu hình Proxy)* | `10%` | `9 phút` | Môi trường Staging ổn định, chuẩn bị dữ liệu nhanh gọn. |
+| Test Design & Execution *(Thiết kế tình huống trực tiếp và thực thi thăm dò)* | `60%` | `54 phút` | Thời gian khám phá cốt lõi đạt mức tốt, bao phủ đủ các biến thể hạn mức và đếm ngược. |
+| Bug Investigation & Reporting *(Điều tra log API, tái hiện lỗi và ghi nhận báo cáo)* | `30%` | `27 phút` | Tỷ lệ điều tra lỗi khá cao do phát hiện 1 lỗi tài chính `Critical` (`BUG-FS-101`) và 1 lỗi tính thưởng `High` (`BUG-FS-102`) cần thu thập đầy đủ bằng chứng API. |
+| Tổng cộng | `100%` | `90 phút` | Khuyến nghị: Cần tạm dừng phát hành tính năng cho đến khi sửa và kiểm thử lại lỗi `BUG-FS-101` và `BUG-FS-102`; tổ chức phiên tiếp theo cho Test Charter 2. |
