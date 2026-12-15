@@ -2352,6 +2352,180 @@ Yêu cầu:
 
 ### Kỹ năng đặt câu hỏi làm rõ yêu cầu (Q&A) với Business Analyst (BA) và Product Owner (PO)
 
+#### Chuyển hóa câu hỏi mơ hồ, thiếu căn cứ thành câu hỏi Q&A chuyên nghiệp
+
+Khi rà soát đặc tả tính năng **"Đặt lịch hẹn khám bệnh tại phòng khám"** và User Story **"Thanh toán hóa đơn khám bằng thẻ bảo hiểm/chuyển khoản"**, một kiểm thử viên mới viết các câu hỏi sau để gửi trao đổi:
+
+- *Câu hỏi thô 1:* "Lịch hẹn này xử lý thế nào?"
+- *Câu hỏi thô 2:* "Nếu người dùng nhập sai thì hệ thống có báo lỗi không?"
+- *Câu hỏi thô 3:* "Khi thanh toán bằng chuyển khoản ngân hàng mà khách chuyển dư hoặc thiếu tiền thì tính sao?"
+- *Câu hỏi thô 4:* "Tại sao tài liệu chỗ này viết một kiểu, chỗ kia viết một kiểu?"
+
+Yêu cầu:
+
+1. Chỉ ra nhược điểm của từng câu hỏi thô trên khi gửi cho **BA** hoặc **PO** (tính chung chung, thiếu đối tượng/ngữ cảnh cụ thể, thiếu phương án hoặc mang tính chất phán đoán/chất vấn).
+2. Viết lại cả **4 câu hỏi** theo phong cách chuyên nghiệp của một Kiểm thử viên: rõ ngữ cảnh/mã mục tham chiếu, nêu cụ thể tình huống hoặc điều kiện biên/ngoại lệ, và có kèm gợi ý phương án xử lý để BA/PO dễ chốt đáp án.
+
+---
+
+::: info INFO
+Trong giai đoạn phân tích yêu cầu và tinh chỉnh backlog (**Backlog Refinement**), kiểm thử viên đóng vai trò như một **"gương soi logic và rủi ro"** cho tài liệu đặc tả hoặc User Story trước khi bước vào thiết kế kịch bản kiểm thử và lập trình.
+
+1. **Nguyên tắc đặt câu hỏi hiệu quả với BA/PO:**
+
+- **Cụ thể và có dẫn chiếu:** Chỉ rõ tên yêu cầu, mã User Story, mục tài liệu hoặc đoạn mô tả đang có điểm mơ hồ/mâu thuẫn/thiếu sót — không hỏi chung chung kiểu *"Tính năng này hoạt động sao?"* khi chưa đọc tài liệu.
+- **Tập trung vào điều kiện biên, ngoại lệ và xử lý lỗi:** Tài liệu thường mô tả tốt luồng thành công cơ bản nhưng dễ bỏ sót giá trị biên (Boundary Values), thao tác hủy/quay lại giữa chừng, trùng lặp dữ liệu, đồng bộ trạng thái và thông báo lỗi.
+- **Đề xuất phương án (Option-oriented) khi có thể:** Thay vì chỉ nêu câu hỏi trống, nên đưa ra các phương án logic có thể xảy ra (ví dụ: Phương án A vs. Phương án B) để BA/PO chốt quyết định nhanh, chính xác và giảm số vòng trao đổi qua lại.
+- **Tách bạch giữa làm rõ nghiệp vụ và thay đổi phạm vi:** Phân biệt rõ câu hỏi nhằm làm rõ yêu cầu vốn mơ hồ với đề xuất bổ sung tính năng mới nằm ngoài phạm vi hiện tại.
+
+
+2. **Phân biệt đối tượng trao đổi (BA vs. PO):**
+
+- **Product Owner (PO):** Nắm giữ **giá trị kinh doanh, mức độ ưu tiên sản phẩm, mục tiêu người dùng và tiêu chí chấp nhận nghiệp vụ** (đặc biệt trong Agile/Scrum).
+- **Business Analyst (BA):** Nắm giữ **chi tiết quy trình nghiệp vụ, luồng xử lý, quy tắc tính toán, phân quyền, trạng thái dữ liệu và tài liệu đặc tả yêu cầu**. *(Tùy cấu trúc dự án, hai vai trò này có thể tách biệt hoặc giao thoa).*
+:::
+
+1. Phân tích nhược điểm của từng câu hỏi thô
+
+- **Câu hỏi thô 1 ("Lịch hẹn này xử lý thế nào?"):** Quá chung chung, thiếu ngữ cảnh, thiếu mã mục tham chiếu và thiếu hành động/trạng thái cụ thể. Người nhận không biết bạn đang hỏi về luồng tạo lịch, đổi lịch, hủy lịch, nhắc lịch hay xử lý trùng giờ của bác sĩ/phòng khám, dẫn đến câu trả lời lan man hoặc thiếu trọng tâm.
+- **Câu hỏi thô 2 ("Nếu người dùng nhập sai thì hệ thống có báo lỗi không?"):** Thiếu cụ thể hóa trường dữ liệu nhập sai, loại lỗi nhập sai (để trống, sai định dạng, vượt quá giới hạn ký tự/ngày giờ...) và kỳ vọng về hành vi xử lý (chặn lưu, giữ nguyên dữ liệu đã nhập, hiển thị thông báo ở vị trí nào và nội dung ra sao).
+- **Câu hỏi thô 3 ("Khi thanh toán bằng chuyển khoản ngân hàng mà khách chuyển dư hoặc thiếu tiền thì tính sao?"):** Dù đã chạm đúng tình huống ngoại lệ nghiệp vụ thú vị, câu hỏi vẫn hơi mở và chưa gợi ý các phương án xử lý cụ thể (như giữ trạng thái chờ đối soát/chờ thanh toán đủ, hoàn phần chênh lệch, ghi nhận công nợ hay tự động hủy đơn), khiến BA/PO mất thêm thời gian phác thảo hướng giải quyết.
+- **Câu hỏi thô 4 ("Tại sao tài liệu chỗ này viết một kiểu, chỗ kia viết một kiểu?"):** Mang sắc thái chất vấn/phán đoán cảm tính hơn là trao đổi mang tính xây dựng, đồng thời không chỉ rõ mục/trang/điều khoản nào đang mâu thuẫn nhau để đối chiếu nhanh.
+
+2. Viết lại 4 câu hỏi theo phong cách Q&A chuyên nghiệp của Kiểm thử viên
+
+- **Chuyển hóa từ Câu hỏi thô 1 (Về luồng xử lý lịch hẹn):**
+
+> *"Trong đặc tả Đặt lịch hẹn khám bệnh (mục xử lý khung giờ khám), khi 2 bệnh nhân cùng chọn xác nhận một khung giờ còn đúng `1` chỗ trống gần như cùng lúc, hệ thống sẽ xử lý thế nào: (A) Khóa giữ chỗ tạm thời trong vài phút cho người thao tác trước và báo hết chỗ cho người sau, hay (B) Cho phép cả hai cùng đặt và xử lý phân bổ/điều chỉnh sau?"*
+
+- **Chuyển hóa từ Câu hỏi thô 2 (Về xử lý lỗi nhập liệu):**
+
+> *"Ở màn hình Tạo lịch hẹn và Thanh toán (các trường bắt buộc như Ngày khám, Số điện thoại, Số tiền chuyển khoản), khi người dùng nhập sai định dạng hoặc để trống, hệ thống cần đáp ứng các quy tắc nào: (A) Chặn gửi biểu mẫu ngay tại trường lỗi, hiển thị thông báo lỗi rõ nguyên nhân và giữ nguyên các trường hợp lệ đã nhập, hay (B) Có yêu cầu riêng về hiển thị thông báo tổng hợp ở đầu trang / mã lỗi cụ thể cho từng trường không?"*
+
+- **Chuyển hóa từ Câu hỏi thô 3 (Về chuyển khoản thừa/thiếu tiền):**
+
+> *"Trong User Story Thanh toán hóa đơn bằng chuyển khoản, nếu số tiền thực nhận từ giao dịch chuyển khoản khác với số tiền trên hóa đơn, quy tắc xử lý dự kiến là gì: (A) Chuyển dư thì ghi nhận vào số dư/ví hoàn trả của khách và chuyển thiếu thì giữ trạng thái 'Thanh toán chưa đủ/Chờ bổ sung', hay (B) Tự động từ chối/hoàn giao dịch lệch số tiền và yêu cầu chuyển lại đúng số tiền?"*
+
+- **Chuyển hóa từ Câu hỏi thô 4 (Về điểm mâu thuẫn trong tài liệu):**
+
+> *"Khi rà soát tài liệu, mình thấy [Mục/Mã yêu cầu X] quy định [Nội dung A], trong khi [Mục/Mã yêu cầu Y] lại quy định [Nội dung B]. Để đảm bảo viết Test Case chính xác, nhờ BA xác nhận quy tắc nào đang là chuẩn áp dụng cuối cùng (hoặc có điều kiện phân tách theo từng loại giao dịch nào không) để cập nhật thống nhất tài liệu?"*
+
+#### Khai thác các tình huống biên và ngoại lệ từ một đặc tả tính năng thực tế
+
+Bạn đang phân tích đặc tả của tính năng **"Đăng ký gói hội viên tập gym/bơi lội và tạm dừng gói tập"** với nội dung tóm tắt như sau:
+
+- Hội viên có thể mua gói `1` tháng, `3` tháng hoặc `6` tháng; gói có hiệu lực ngay khi thanh toán thành công (hoặc từ ngày kích hoạt do hội viên chọn trong vòng `14` ngày kể từ ngày mua).
+- Trong thời gian còn hiệu lực, hội viên được phép yêu cầu **tạm dừng gói tập tối đa `2` lần**, mỗi lần tối thiểu `7` ngày và tối đa `30` ngày.
+- Khi hết thời gian tạm dừng, gói tập tự động hoạt động trở lại và ngày hết hạn gói được cộng dồn thêm đúng số ngày đã tạm dừng.
+
+Yêu cầu:
+
+1. Hãy lập danh sách **5 câu hỏi Q&A** gửi **BA/PO** nhằm làm rõ các tình huống biên, quy tắc tính toán ngày tháng và luồng xử lý ngoại lệ chưa được nêu rõ trong đoạn đặc tả trên.
+2. Với mỗi câu hỏi, ghi rõ **loại tình huống đang khai thác** (ví dụ: giá trị biên ngày/số lần, tính toán thời gian/cộng dồn, xử lý xung đột/hủy giữa chừng, thông báo/phân quyền...).
+
+---
+
+**Câu hỏi 1 — Giá trị biên ngày chọn kích hoạt và số ngày tạm dừng:**
+
+> *"Với quy định chọn ngày kích hoạt trong vòng `14` ngày kể từ ngày mua và mỗi lần tạm dừng từ `7` đến `30` ngày: ngày mua được tính là ngày thứ `0` hay ngày thứ `1` khi đếm mốc `14` ngày, và các giá trị biên như chọn kích hoạt đúng ngày thứ `14`, tạm dừng đúng `7` ngày hoặc đúng `30` ngày có được tính trọn vẹn theo lịch dương không?"*
+
+- **Loại tình huống đang khai thác:** Giá trị biên (Boundary Values) về số ngày chọn kích hoạt và khoảng thời gian tạm dừng.
+
+
+**Câu hỏi 2 — Giới hạn số lần tạm dừng (`2` lần) và giá trị biên số lần:**
+
+> *"Quy định cho phép tạm dừng tối đa `2` lần trong thời gian hiệu lực: nếu hội viên hủy yêu cầu tạm dừng khi yêu cầu đó chưa bắt đầu (hoặc yêu cầu tạm dừng bị từ chối/lỗi), lần đó có bị tính vào hạn mức `2` lần không? Ngoài ra, với lần tạm dừng thứ `2`, hội viên vẫn được chọn tối đa `30` ngày hay bị giới hạn bởi phần thời gian còn lại của gói tập?"*
+
+- **Loại tình huống đang khai thác:** Giá trị biên số lần tạm dừng, vòng đời trạng thái yêu cầu và ràng buộc nghiệp vụ với thời hạn gói.
+
+**Câu hỏi 3 — Tính toán cộng dồn ngày hết hạn khi có nhiều lần tạm dừng hoặc gia hạn:**
+
+> *"Khi gói tập được tạm dừng và tự động hoạt động trở lại, ngày hết hạn mới được tính bằng cách cộng dồn số ngày tạm dừng thực tế vào ngày hết hạn hiện tại hay cộng vào ngày kết thúc trước đó? Nếu trong thời gian gói đang tạm dừng, hội viên mua thêm gói mới hoặc gia hạn thì ngày bắt đầu/hết hạn của các gói được tính thứ tự ra sao?"*
+
+- **Loại tình huống đang khai thác:** Tính toán thời gian, cộng dồn ngày hết hạn và tương tác giữa các trạng thái gói tập.
+
+**Câu hỏi 4 — Xử lý xung đột lịch/sử dụng dịch vụ trong giai đoạn tạm dừng hoặc yêu cầu trễ:**
+
+> *"Nếu hội viên gửi yêu cầu tạm dừng áp dụng từ hôm nay nhưng hôm nay hội viên đã check-in vào tập (hoặc đã đặt lịch lớp học trong khoảng thời gian dự kiến tạm dừng), hệ thống sẽ xử lý thế nào: chặn yêu cầu tạm dừng, tự động hủy lịch tập đã đặt, hay chỉ cho phép tạm dừng tính từ ngày mai?"*
+
+- **Loại tình huống đang khai thác:** Xử lý xung đột nghiệp vụ, đồng bộ trạng thái và điều kiện tiên quyết theo thời điểm.
+
+**Câu hỏi 5 — Thông báo, phân quyền và thay đổi/hủy yêu cầu tạm dừng:**
+
+> *"Khi gói tập tự động kích hoạt lại sau thời gian tạm dừng (hoặc sắp hết hạn tạm dừng trước `1 - 2` ngày), hệ thống có gửi thông báo nhắc nhở cho hội viên không? Đồng thời, hội viên có được tự hủy hoặc rút ngắn thời gian của một đợt tạm dừng đã được duyệt hay cần nhân viên quầy/quản trị viên can thiệp?"*
+
+- **Loại tình huống đang khai thác:** Thông báo người dùng, phân quyền thao tác và thay đổi trạng thái sau khi đã phê duyệt/thiết lập.
+
+#### Xác định đúng người cần hỏi (BA hay PO) và thứ tự ưu tiên câu hỏi
+
+Trong một dự án phát triển nền tảng **Bán khóa học trực tuyến**, bạn phát hiện **4 vấn đề cần làm rõ** trước khi bắt đầu thiết kế bộ kịch bản kiểm thử chi tiết:
+
+- **Vấn đề 1:** Tài liệu đặc tả chi tiết luồng cấp chứng chỉ hoàn thành khóa học chưa quy định rõ thứ tự kiểm tra điều kiện (tỉ lệ hoàn thành bài giảng, điểm bài kiểm tra cuối khóa, trạng thái thanh toán học phí) và cách xử lý khi học viên hoàn thành điều kiện nhưng họ tên trên hồ sơ chưa được xác thực.
+- **Vấn đề 2:** Trong buổi họp rà soát backlog, hai hạng mục "Tải video bài giảng xem ngoại tuyến trên app" và "Xuất hóa đơn VAT tự động cho doanh nghiệp" đều có độ ưu tiên cao, nhưng chưa rõ hạng mục nào mang lại giá trị kinh doanh cấp thiết hơn cho đợt ra mắt sắp tới và tiêu chí chấp nhận cụ thể cho từng hạng mục là gì.
+- **Vấn đề 3:** Đặc tả quy tắc tính doanh thu chia sẻ cho giảng viên nêu công thức chung nhưng chưa chỉ rõ cách xử lý khi học viên được hoàn tiền trong vòng `7` ngày đầu sau khi mua khóa học (có trừ lại phần doanh thu đã ghi nhận tạm tính cho giảng viên hay không, và mốc thời gian `7` ngày tính theo giờ hệ thống nào).
+- **Vấn đề 4:** Đối với luồng áp dụng mã ưu đãi cho sinh viên, bạn thấy một kịch bản nhỏ về việc đổi giao diện trang chủ theo mùa lễ hội chưa rõ có thuộc phạm vi của đợt phát triển này hay nên hoãn sang đợt sau.
+
+Yêu cầu:
+
+1. Với từng vấn đề (`1` đến `4`), hãy xác định nên ưu tiên trao đổi với **BA**, **PO** (hoặc phối hợp cả hai) và giải thích lý do dựa trên vai trò của từng bên.
+2. Sắp xếp thứ tự ưu tiên xử lý các vấn đề trên (từ ưu tiên cao nhất đến thấp hơn) trước khi bắt tay vào viết Test Case và nêu lý do sắp xếp.
+
+1. Phân định đối tượng trao đổi (BA / PO) cho từng vấn đề
+
+**Vấn đề 1 (Thứ tự kiểm tra điều kiện cấp chứng chỉ và xử lý khi tên hồ sơ chưa xác thực):**
+
+- **Đối tượng ưu tiên:** **BA** *(kết hợp xác nhận thêm với PO nếu liên quan đến chính sách cấp chứng chỉ kinh doanh)*.
+- **Lý do:** Đây là chi tiết quy tắc nghiệp vụ, thứ tự kiểm tra điều kiện và xử lý trạng thái hồ sơ trong luồng cấp chứng chỉ — thuộc phạm vi phân tích chi tiết của BA.
+
+
+**Vấn đề 2 (Độ ưu tiên giữa tải video ngoại tuyến và xuất hóa đơn VAT tự động; tiêu chí chấp nhận của từng hạng mục):**
+
+- **Đối tượng ưu tiên:** **PO** *(phối hợp cùng BA để chi tiết hóa tiêu chí sau khi PO chốt ưu tiên)*.
+- **Lý do:** PO là người chịu trách nhiệm tối đa hóa giá trị sản phẩm, sắp xếp độ ưu tiên trên Product Backlog và xác định tiêu chí chấp nhận (Acceptance Criteria) theo mục tiêu kinh doanh.
+
+**Vấn đề 3 (Xử lý hoàn tiền trong `7` ngày có trừ doanh thu chia sẻ của giảng viên hay không, và mốc giờ hệ thống tính `7` ngày):**
+
+- **Đối tượng ưu tiên:** **BA và PO** *(trong đó PO chốt chính sách tài chính/chia sẻ doanh thu và hoàn tiền, còn BA làm rõ quy tắc tính toán, múi giờ hệ thống và luồng đối soát chi tiết)*.
+- **Lý do:** Liên quan đồng thời đến chính sách chia sẻ doanh thu/hoàn tiền của sản phẩm (PO) và quy tắc tính toán, mốc thời gian/múi giờ hệ thống (BA).
+
+**Vấn đề 4 (Đổi giao diện trang chủ theo mùa lễ hội có thuộc phạm vi đợt này hay hoãn sang đợt sau):**
+
+- **Đối tượng ưu tiên:** **PO** *(có thể tham khảo thêm PM/Tech Lead nếu liên quan đến kế hoạch phát hành/tiến độ)*.
+- **Lý do:** Quyết định phạm vi (Scope) và mức độ ưu tiên đưa vào đợt phát hành nào thuộc thẩm quyền định hướng sản phẩm của PO.
+
+2. Thứ tự ưu tiên xử lý câu hỏi (từ cao nhất đến thấp hơn) và lý do
+
+- **Ưu tiên 1 — Vấn đề 2 (Chốt độ ưu tiên hạng mục và Acceptance Criteria):** Cần làm rõ ngay từ đầu để biết chính xác hạng mục nào được ưu tiên thực hiện/kiểm thử trước và có tiêu chí chấp nhận làm chuẩn đối chiếu.
+- **Ưu tiên 2 — Vấn đề 4 (Xác định phạm vi đợt phát hành — Scope):** Giúp khoanh vùng rõ ràng những gì thuộc phạm vi đợt này và những gì nằm ngoài phạm vi, tránh viết Test Case lãng phí cho hạng mục bị hoãn.
+- **Ưu tiên 3 — Vấn đề 3 (Quy tắc tính doanh thu hoàn tiền và mốc thời gian `7` ngày):** Là quy tắc tài chính/tính toán cốt lõi có nhiều giá trị biên và tác động lớn đến tính đúng đắn dữ liệu, cần chốt sớm trước khi thiết kế kịch bản kiểm thử chi tiết.
+- **Ưu tiên 4 — Vấn đề 1 (Thứ tự điều kiện và tên chưa xác thực khi cấp chứng chỉ):** Là luồng điều kiện/ngoại lệ của một chức năng cụ thể; nên làm rõ trước khi thực thi các kịch bản kiểm thử cấp chứng chỉ để tránh viết sai điều kiện kiểm tra.
+
+#### Xử lý khi nhận được câu trả lời mâu thuẫn hoặc chưa dứt khoát từ BA/PO
+
+Bạn gửi câu hỏi làm rõ về một quy tắc nghiệp vụ quan trọng của tính năng **"Rút tiền từ ví người bán trên sàn thương mại điện tử"** (cụ thể là quy tắc xử lý khi tài khoản ngân hàng nhận tiền của người bán bị ngân hàng báo lỗi trả về sau khi hệ thống đã trừ tiền trên ví).
+
+- Trong tin nhắn trao đổi nhanh, người trả lời chỉ viết: *"Cứ để như bình thường, chắc bên ngân hàng tự xử lý thôi."*
+- Một lúc sau, trong một cuộc trao đổi khác, lại có ý kiến cho rằng nên cộng trả lại tiền ngay vào ví, trong khi một ý kiến khác lại lo ngại việc cộng trả tự động có thể gây cộng trùng nếu giao dịch thực chất đã hoàn tất.
+
+Yêu cầu:
+
+1. Tại sao câu trả lời kiểu *"cứ để như bình thường"* hoặc các ý kiến trái chiều chưa chốt lại không thể dùng làm căn cứ viết **Test Case** và đánh giá **Pass/Fail** đáng tin cậy?
+2. Hãy trình bày **4 bước hành động tiếp theo** của một Kiểm thử viên chuyên nghiệp để chốt được quy tắc rõ ràng, có căn cứ lưu vết và tránh hiểu lầm về sau.
+
+---
+
+1. Lý do không thể dùng câu trả lời mơ hồ hoặc ý kiến trái chiều làm căn cứ Test Case và đánh giá Pass/Fail
+
+- **Thiếu tính khách quan và không thể kiểm chứng (Unverifiable):** Câu trả lời *"cứ để như bình thường, chắc bên ngân hàng tự xử lý thôi"* không mô tả rõ hành vi hệ thống mong đợi (số dư ví hiển thị thế nào, trạng thái giao dịch ra sao, có thông báo hay không, có cơ chế đối soát không). Nếu không có kết quả kỳ vọng rõ ràng, kiểm thử viên không thể xác định chính xác một kết quả thực tế là **Pass** hay **Fail**.
+- **Dễ dẫn đến lỗi tài chính nghiêm trọng và tranh cãi nghiệm thu:** Trong tính năng rút tiền từ ví người bán, việc xử lý sai khi ngân hàng báo lỗi trả về (ví dụ: cộng tiền trùng hoặc không hoàn tiền khi giao dịch thất bại) gây ảnh hưởng trực tiếp tới tiền bạc và uy tín sàn thương mại điện tử. Các ý kiến trái chiều chưa được thống nhất nếu đem ra viết Test Case sẽ khiến kịch bản kiểm thử mâu thuẫn với quyết định nghiệm thu cuối cùng.
+
+2. Bốn bước hành động tiếp theo của Kiểm thử viên chuyên nghiệp
+
+- **Tạm dừng chốt kịch bản/đánh dấu trạng thái phù hợp cho các trường hợp phụ thuộc:** Không đoán mò quy tắc khi viết Test Case hoặc đánh giá kết quả cho tình huống lỗi trả về từ ngân hàng; ghi chú rõ điểm đang chờ chốt quy tắc.
+- **Tổng hợp ngắn gọn các phương án và rủi ro từ các ý kiến trái chiều:** Tóm tắt rõ ràng những phương án đang được nhắc tới (ví dụ: cộng trả ngay vào ví kèm khóa chống cộng trùng vs. giữ trạng thái chờ đối soát thủ công/tự động) và chỉ ra rủi ro của từng phương án (như nguy cơ cộng trùng nếu giao dịch đã hoàn tất hoặc kẹt tiền nếu chậm hoàn trả).
+- **Đề nghị một phiên trao đổi/chốt quyết định trực tiếp giữa BA, PO và các bên liên quan (như Tech Lead/bộ phận tài chính - đối soát):** Tránh kéo dài qua nhiều tin nhắn rời rạc gây loãng thông tin; đưa các bên có thẩm quyền vào cùng một điểm trao đổi để thống nhất một phương án duy nhất.
+- **Ghi nhận biên bản chốt quyết định và cập nhật vào tài liệu đặc tả/Acceptance Criteria:** Sau khi BA/PO chốt phương án cuối cùng, ghi lại rõ ràng trong kênh làm việc chính thức hoặc tài liệu đặc tả/AC, thông báo cho nhóm và chỉ khi có quy tắc thống nhất mới tiến hành hoàn thiện Test Case và thực thi kiểm thử.
+
 ## Black-box Testing Techniques
 
 ### Boundary Value Analysis
