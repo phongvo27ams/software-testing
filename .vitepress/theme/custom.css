@@ -517,13 +517,13 @@ html {
 /* ================= BỘ ADMONITIONS (NOTE, TIP, WARNING, DANGER) ================= */
 .vp-doc .custom-block {
   margin: 1.5rem 0;
-  padding: 1rem 1.25rem 1rem 1.25rem;
+  padding: 1.15rem 1.4rem;
   border-radius: 6px;
   border: 1px solid transparent;
   border-left-width: 4px;
   color: #000000;
-  font-size: 0.96rem;
-  line-height: 1.65;
+  font-size: 1rem !important;
+  line-height: 1.75 !important;
 }
 
 .vp-doc .custom-block .custom-block-title {
@@ -531,10 +531,11 @@ html {
   align-items: center;
   gap: 0.5rem;
   font-family: var(--vp-font-family-base);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  margin-bottom: 0.45rem;
+  margin: 0 0 0.6rem !important;
+  line-height: 1.5;
 }
 
 .vp-doc .custom-block .custom-block-title::before {
@@ -552,21 +553,42 @@ html {
   mask-position: center;
 }
 
+/* Đồng bộ spacing đoạn văn và danh sách trong callouts giống văn bản thường */
+.vp-doc .custom-block p {
+  font-size: 1rem !important;
+  line-height: 1.75 !important;
+  margin: 0.9rem 0 !important;
+}
+
 .vp-doc .custom-block p:last-child {
-  margin-bottom: 0;
+  margin-bottom: 0 !important;
 }
 
 /* Giữ nguyên khoảng cách số/bullet với text cho list bên trong callouts */
 .vp-doc .custom-block ol {
-  margin: 0.5rem 0 0.75rem;
+  margin: 0.6rem 0 1rem !important;
   padding-left: 1.4rem !important;
   list-style-position: outside !important;
 }
 
 .vp-doc .custom-block ul {
-  margin: 0.5rem 0 0.75rem;
+  margin: 0.6rem 0 1rem !important;
   padding-left: 1.1rem !important;
   list-style-position: outside !important;
+}
+
+.vp-doc .custom-block li {
+  font-size: 1rem !important;
+  line-height: 1.75 !important;
+}
+
+.vp-doc .custom-block li > p {
+  line-height: 1.75 !important;
+  margin: 0.4rem 0 !important;
+}
+
+.vp-doc .custom-block li + li {
+  margin-top: 0.35rem !important;
 }
 
 .vp-doc .custom-block ol > li {
@@ -578,10 +600,14 @@ html {
 }
 
 .vp-doc .custom-block li > ol {
+  margin-top: 0.25rem !important;
+  margin-bottom: 0.35rem !important;
   padding-left: 1.4rem !important;
 }
 
 .vp-doc .custom-block li > ul {
+  margin-top: 0.25rem !important;
+  margin-bottom: 0.35rem !important;
   padding-left: 1.1rem !important;
 }
 
