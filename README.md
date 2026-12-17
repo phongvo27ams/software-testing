@@ -345,22 +345,22 @@ Trong quá trình nâng cấp hệ thống lên phiên bản `v2.5` để chuẩ
 
 Dựa trên 7 tình huống thực tế (A, B, C, D, E, F, G) trong dự án MedCore HIS, hãy lập một bảng ánh xạ xác định:
 
-1. Mỗi tình huống đang minh họa trực tiếp hoặc vi phạm nguyên lý nào trong Seven Testing Principles của ISTQB.
-2. Phân tích ngắn gọn dấu hiệu cốt lõi trong từng tình huống cho thấy sự liên hệ với nguyên lý tương ứng.
+- Mỗi tình huống đang minh họa trực tiếp hoặc vi phạm nguyên lý nào trong Seven Testing Principles của ISTQB.
+- Phân tích ngắn gọn dấu hiệu cốt lõi trong từng tình huống cho thấy sự liên hệ với nguyên lý tương ứng.
 
 **Nhiệm vụ 2: Lập luận phản biện chuyên môn cho các quyết định quản lý (Tình huống A, C và G)**
 
 Với vai trò là Senior QA Engineer, hãy xây dựng lập luận chuyên môn rõ ràng, khách quan để trao đổi với các bên liên quan trong 3 tình huống sau:
 
-- Với PM ở Tình huống A: Giải thích tại sao kết quả Pass 100% trên 600 kịch bản không đồng nghĩa với việc hệ thống sạch lỗi tuyệt đối, và đề xuất biện pháp giảm thiểu rủi ro trước khi triển khai toàn mạng lưới 5 bệnh viện.
-- Với Tech Lead ở Tình huống C: Phân tích cơ chế khuếch đại chi phí khi bỏ qua kiểm thử sớm và đề xuất 3 hoạt động kiểm thử cụ thể mà QA nên tham gia ngay từ giai đoạn yêu cầu và thiết kế cho các đợt cập nhật thông tư BHYT về sau.
-- Với Product Owner và nhóm dự án ở Tình huống G: Phân tích sự khác biệt giữa việc phần mềm không có lỗi kỹ thuật (Verification) với việc phần mềm đáp ứng nhu cầu vận hành thực tế (Validation), đồng thời đề xuất hướng cải thiện thiết kế cảnh báo tương tác thuốc để giải quyết bài toán của Khoa Cấp cứu.
+1. Với PM ở Tình huống A: Giải thích tại sao kết quả Pass 100% trên 600 kịch bản không đồng nghĩa với việc hệ thống sạch lỗi tuyệt đối, và đề xuất biện pháp giảm thiểu rủi ro trước khi triển khai toàn mạng lưới 5 bệnh viện.
+2. Với Tech Lead ở Tình huống C: Phân tích cơ chế khuếch đại chi phí khi bỏ qua kiểm thử sớm và đề xuất 3 hoạt động kiểm thử cụ thể mà QA nên tham gia ngay từ giai đoạn yêu cầu và thiết kế cho các đợt cập nhật thông tư BHYT về sau.
+3. Với Product Owner và nhóm dự án ở Tình huống G: Phân tích sự khác biệt giữa việc phần mềm không có lỗi kỹ thuật (Verification) với việc phần mềm đáp ứng nhu cầu vận hành thực tế (Validation), đồng thời đề xuất hướng cải thiện thiết kế cảnh báo tương tác thuốc để giải quyết bài toán của Khoa Cấp cứu.
 
 **Nhiệm vụ 3: Đề xuất giải pháp kỹ thuật và phân bổ nguồn lực (Tình huống B, D và E)**
 
-- Giải quyết yêu cầu của Giám đốc Chuyên môn ở Tình huống B: Chứng minh ngắn gọn sự bùng nổ tổ hợp khiến kiểm thử vét cạn bất khả thi, sau đó đề xuất một chiến lược thiết kế kiểm thử thực tế (sử dụng phân tích rủi ro và các kỹ thuật kiểm thử hộp đen đã học như Phân vùng tương đương, Phân tích giá trị biên, Bảng quyết định hoặc kiểm thử theo cặp) để đạt độ tin cậy cao trong nguồn lực cho phép.
-- Điều chỉnh phân bổ nguồn lực ở Tình huống D: Đề xuất phương án tái phân bổ 4 kiểm thử viên và quỹ thời gian dựa trên dữ liệu lịch sử mật độ lỗi, đồng thời nêu rõ lưu ý cần tránh để không bỏ quên hoàn toàn 8 module còn lại.
-- Khắc phục tình trạng bộ kiểm thử ở Tình huống E: Đề xuất 3 hành động cụ thể để làm mới bộ kiểm thử hồi quy và kết hợp thêm phương pháp kiểm thử phù hợp nhằm bắt được các lỗi từ phác đồ thuốc mới và thao tác trên máy tính bảng.
+1. Giải quyết yêu cầu của Giám đốc Chuyên môn ở Tình huống B: Chứng minh ngắn gọn sự bùng nổ tổ hợp khiến kiểm thử vét cạn bất khả thi, sau đó đề xuất một chiến lược thiết kế kiểm thử thực tế (sử dụng phân tích rủi ro và các kỹ thuật kiểm thử hộp đen đã học như Phân vùng tương đương, Phân tích giá trị biên, Bảng quyết định hoặc kiểm thử theo cặp) để đạt độ tin cậy cao trong nguồn lực cho phép.
+2. Điều chỉnh phân bổ nguồn lực ở Tình huống D: Đề xuất phương án tái phân bổ 4 kiểm thử viên và quỹ thời gian dựa trên dữ liệu lịch sử mật độ lỗi, đồng thời nêu rõ lưu ý cần tránh để không bỏ quên hoàn toàn 8 module còn lại.
+3. Khắc phục tình trạng bộ kiểm thử ở Tình huống E: Đề xuất 3 hành động cụ thể để làm mới bộ kiểm thử hồi quy và kết hợp thêm phương pháp kiểm thử phù hợp nhằm bắt được các lỗi từ phác đồ thuốc mới và thao tác trên máy tính bảng.
 
 **Nhiệm vụ 4: Thiết kế chiến lược kiểm thử phân tầng theo ngữ cảnh (Tình huống F)**
 
@@ -376,19 +376,19 @@ Hãy lập bảng so sánh chiến lược kiểm thử phù hợp cho hai phân
 ::: info INFO
 Có bảy nguyên lý kiểm thử cơ bản đóng vai trò kim chỉ nam chung cho mọi hoạt động đảm bảo chất lượng phần mềm, bất kể mô hình phát triển hay loại hình dự án:
 
-**1. Testing shows the presence, not the absence of defects** (Kiểm thử chỉ ra sự hiện diện của khiếm khuyết, không chứng minh được sự vắng mặt của chúng): Kiểm thử có thể phát hiện lỗi đang tồn tại trong phần mềm, từ đó làm giảm xác suất còn sót lại các lỗi chưa được tìm thấy. Tuy nhiên, ngay cả khi không tìm thấy bất kỳ lỗi nào sau khi thực thi kiểm thử, điều đó vẫn không phải là bằng chứng chứng minh phần mềm hoàn toàn sạch lỗi (100% không có khiếm khuyết).
+1. **Testing shows the presence, not the absence of defects** (Kiểm thử chỉ ra sự hiện diện của khiếm khuyết, không chứng minh được sự vắng mặt của chúng): Kiểm thử có thể phát hiện lỗi đang tồn tại trong phần mềm, từ đó làm giảm xác suất còn sót lại các lỗi chưa được tìm thấy. Tuy nhiên, ngay cả khi không tìm thấy bất kỳ lỗi nào sau khi thực thi kiểm thử, điều đó vẫn không phải là bằng chứng chứng minh phần mềm hoàn toàn sạch lỗi (100% không có khiếm khuyết).
 
-**2. Exhaustive testing is impossible** (Kiểm thử vét cạn là bất khả thi): Việc kiểm thử tất cả các tổ hợp đầu vào và điều kiện tiên quyết là không thể thực hiện trong thực tế (ngoại trừ những trường hợp cực kỳ đơn giản). Thay vì cố gắng kiểm thử mọi thứ, kiểm thử viên phải sử dụng các kỹ thuật thiết kế kiểm thử, phân tích rủi ro (Risk Analysis) và sắp xếp ưu tiên để tập trung nỗ lực vào những khu vực trọng yếu nhất.
+2. **Exhaustive testing is impossible** (Kiểm thử vét cạn là bất khả thi): Việc kiểm thử tất cả các tổ hợp đầu vào và điều kiện tiên quyết là không thể thực hiện trong thực tế (ngoại trừ những trường hợp cực kỳ đơn giản). Thay vì cố gắng kiểm thử mọi thứ, kiểm thử viên phải sử dụng các kỹ thuật thiết kế kiểm thử, phân tích rủi ro (Risk Analysis) và sắp xếp ưu tiên để tập trung nỗ lực vào những khu vực trọng yếu nhất.
 
-**3. Early testing saves time and money** (Kiểm thử sớm giúp tiết kiệm thời gian và chi phí): Những khiếm khuyết được phát hiện và khắc phục sớm ngay từ giai đoạn phân tích yêu cầu hoặc thiết kế (thông qua Static Testing như rà soát tài liệu) sẽ có chi phí xử lý thấp hơn rất nhiều so với khi để lỗi lây lan sang giai đoạn lập trình, kiểm thử hệ thống hoặc vận hành thực tế. Do đó, các hoạt động kiểm thử (cả tĩnh và động) cần bắt đầu sớm nhất có thể trong vòng đời phát triển phần mềm (tư duy Shift-left).
+3. **Early testing saves time and money** (Kiểm thử sớm giúp tiết kiệm thời gian và chi phí): Những khiếm khuyết được phát hiện và khắc phục sớm ngay từ giai đoạn phân tích yêu cầu hoặc thiết kế (thông qua Static Testing như rà soát tài liệu) sẽ có chi phí xử lý thấp hơn rất nhiều so với khi để lỗi lây lan sang giai đoạn lập trình, kiểm thử hệ thống hoặc vận hành thực tế. Do đó, các hoạt động kiểm thử (cả tĩnh và động) cần bắt đầu sớm nhất có thể trong vòng đời phát triển phần mềm (tư duy Shift-left).
 
-**4. Defects cluster together** (Các khiếm khuyết có xu hướng tập trung thành cụm): Trong thực tế dự án, một số lượng nhỏ các module hoặc thành phần phần mềm thường chứa phần lớn các khiếm khuyết được phát hiện trước và sau phát hành (tương ứng với nguyên lý Pareto 80/20). Các cụm lỗi dự đoán được và cụm lỗi thực tế quan sát từ lịch sử là đầu vào quan trọng cho phân tích rủi ro nhằm tập trung nguồn lực kiểm thử đúng trọng tâm.
+4. **Defects cluster together** (Các khiếm khuyết có xu hướng tập trung thành cụm): Trong thực tế dự án, một số lượng nhỏ các module hoặc thành phần phần mềm thường chứa phần lớn các khiếm khuyết được phát hiện trước và sau phát hành (tương ứng với nguyên lý Pareto 80/20). Các cụm lỗi dự đoán được và cụm lỗi thực tế quan sát từ lịch sử là đầu vào quan trọng cho phân tích rủi ro nhằm tập trung nguồn lực kiểm thử đúng trọng tâm.
 
-**5. Tests wear out** (Các bài kiểm thử bị hao mòn — Beware of the pesticide paradox/Nghịch lý thuốc trừ sâu): Nếu các bài kiểm thử giống hệt nhau được lặp đi lặp lại nhiều lần, theo thời gian chúng sẽ dần mất đi hiệu quả trong việc phát hiện các khiếm khuyết mới. Để khắc phục hiện tượng này, bộ kịch bản kiểm thử và dữ liệu kiểm thử cần được rà soát, chỉnh sửa thường xuyên, đồng thời viết mới kịch bản để bao phủ các phần mềm vừa thay đổi hoặc các hướng tiếp cận chưa từng khai thác.
+5. **Tests wear out** (Các bài kiểm thử bị hao mòn — Beware of the pesticide paradox/Nghịch lý thuốc trừ sâu): Nếu các bài kiểm thử giống hệt nhau được lặp đi lặp lại nhiều lần, theo thời gian chúng sẽ dần mất đi hiệu quả trong việc phát hiện các khiếm khuyết mới. Để khắc phục hiện tượng này, bộ kịch bản kiểm thử và dữ liệu kiểm thử cần được rà soát, chỉnh sửa thường xuyên, đồng thời viết mới kịch bản để bao phủ các phần mềm vừa thay đổi hoặc các hướng tiếp cận chưa từng khai thác.
 
-**6. Testing is context dependent** (Kiểm thử phụ thuộc vào ngữ cảnh): Không tồn tại một phương pháp hay mức độ kiểm thử duy nhất áp dụng đồng loạt cho mọi phần mềm. Cách thức tổ chức kiểm thử phải được điều chỉnh tùy theo ngữ cảnh cụ thể: mức độ an toàn của lĩnh vực (y tế, hàng không khác với trang tin tức), rủi ro kinh doanh, yêu cầu pháp lý, công nghệ và mô hình phát triển (Agile khác với Waterfall).
+6. **Testing is context dependent** (Kiểm thử phụ thuộc vào ngữ cảnh): Không tồn tại một phương pháp hay mức độ kiểm thử duy nhất áp dụng đồng loạt cho mọi phần mềm. Cách thức tổ chức kiểm thử phải được điều chỉnh tùy theo ngữ cảnh cụ thể: mức độ an toàn của lĩnh vực (y tế, hàng không khác với trang tin tức), rủi ro kinh doanh, yêu cầu pháp lý, công nghệ và mô hình phát triển (Agile khác với Waterfall).
 
-**7. Absence-of-defects fallacy** (Ngụy biện về việc không có khiếm khuyết — còn gọi là Absence-of-errors is a fallacy): Quan niệm cho rằng chỉ cần tìm và sửa hết lỗi kỹ thuật là hệ thống chắc chắn thành công là một ngụy biện. Việc xác minh (Verification) hệ thống vận hành không lỗi theo đặc tả sẽ trở nên vô nghĩa nếu hệ thống không đáp ứng nhu cầu thực tế của người dùng, khó sử dụng trong bối cảnh vận hành hoặc không mang lại giá trị kinh doanh (Validation).
+7. **Absence-of-defects fallacy** (Ngụy biện về việc không có khiếm khuyết — còn gọi là Absence-of-errors is a fallacy): Quan niệm cho rằng chỉ cần tìm và sửa hết lỗi kỹ thuật là hệ thống chắc chắn thành công là một ngụy biện. Việc xác minh (Verification) hệ thống vận hành không lỗi theo đặc tả sẽ trở nên vô nghĩa nếu hệ thống không đáp ứng nhu cầu thực tế của người dùng, khó sử dụng trong bối cảnh vận hành hoặc không mang lại giá trị kinh doanh (Validation).
 :::
 
 **Nhiệm vụ 1: Nhận diện và ánh xạ Bảy nguyên lý kiểm thử (Mapping & Diagnosis)**
@@ -407,7 +407,7 @@ Dựa trên cơ sở lý thuyết của giáo trình ISTQB Foundation Level, 7 t
 
 **Nhiệm vụ 2: Lập luận phản biện chuyên môn cho các quyết định quản lý (Tình huống A, C và G)**
 
-Lập luận trao đổi với Quản lý dự án (Tình huống A)
+1. Lập luận trao đổi với Quản lý dự án (Tình huống A)
 
 - Cơ sở chuyên môn: Kết quả đạt 100% trên 600 kịch bản chỉ chứng minh rằng hệ thống không phát sinh lỗi trong đúng 600 điều kiện đầu vào, dữ liệu mẫu và môi trường kiểm thử đã được chuẩn bị. Kết quả này giúp giảm xác suất rủi ro nhưng hoàn toàn không phải bằng chứng khẳng định phần mềm có 0 khiếm khuyết. Khi đưa vào vận hành thực tế tại 5 bệnh viện đa khoa lớn, hệ thống sẽ đối mặt với hàng nghìn tình huống chưa nằm trong 600 kịch bản như dữ liệu bệnh án lịch sử bị dị dạng, tải truy cập đồng thời giờ cao điểm buổi sáng, hoặc thói quen nhập liệu đặc thù của từng khoa phòng.
 - Biện pháp giảm thiểu rủi ro đề xuất:
@@ -415,7 +415,7 @@ Lập luận trao đổi với Quản lý dự án (Tình huống A)
   - Tổ chức nghiệm thu người dùng thực tế (UAT) với sự tham gia trực tiếp của bác sĩ, dược sĩ và điều dưỡng trước khi chốt triển khai đồng loạt.
   - Thiết lập cơ chế giám sát lỗi theo thời gian thực (logging, cảnh báo sự cố máy chủ) và chuẩn bị sẵn kế hoạch dự phòng hoặc quay lui phiên bản (Rollback Plan) trong trường hợp phát sinh sự cố nghiêm trọng ảnh hưởng đến công tác khám chữa bệnh.
 
-Lập luận trao đổi với Trưởng nhóm kỹ thuật (Tình huống C)
+2. Lập luận trao đổi với Trưởng nhóm kỹ thuật (Tình huống C)
 
 - Phân tích cơ chế khuếch đại chi phí: Theo quy luật lan truyền khiếm khuyết (Defect Propagation) trong vòng đời phát triển phần mềm, một hiểu nhầm hoặc thiếu sót ở tầng tài liệu yêu cầu và thiết kế cơ sở dữ liệu nếu không bị chặn lại sớm sẽ lan sang mã nguồn tầng xử lý nghiệp vụ, các giao diện lập trình API, giao diện người dùng và kịch bản kiểm thử. Nếu lỗi tách tỷ lệ chi trả thuốc ngoài danh mục được phát hiện ngay tuần đầu tiên qua hoạt động rà soát tài liệu, chi phí xử lý chỉ là vài giờ chỉnh sửa văn bản và sơ đồ bảng dữ liệu. Khi để sang tuần thứ 7 mới phát hiện bằng kiểm thử động, đội ngũ phải gánh chịu chi phí gấp nhiều lần để viết lại mã nguồn, chuyển đổi dữ liệu (data migration), kiểm thử lại toàn bộ luồng và chịu thiệt hại do chậm tiến độ 3 tuần.
 - Ba hoạt động kiểm thử sớm (Shift-left) QA cần tham gia cho các đợt cập nhật thông tư BHYT về sau:
@@ -423,7 +423,7 @@ Lập luận trao đổi với Trưởng nhóm kỹ thuật (Tình huống C)
   - Tham gia Technical Review đối với tài liệu thiết kế cơ sở dữ liệu (Database Schema) và thiết kế API cùng Tech Lead để xác minh cấu trúc lưu trữ có hỗ trợ đầy đủ quy tắc tính toán, tách tỷ lệ chi trả và truy vết xuất hồ sơ giám định hay không.
   - Thực hiện phân tích và thiết kế điều kiện kiểm thử sớm (xây dựng bảng quyết định tính toán BHYT và tiêu chí chấp nhận) ngay trong giai đoạn phân tích yêu cầu, sau đó gửi lại cho BA và lập trình viên cùng đối chiếu để đồng bộ hóa cách hiểu trước khi viết dòng mã đầu tiên.
 
-Lập luận trao đổi với Product Owner và nhóm dự án (Tình huống G)
+3. Lập luận trao đổi với Product Owner và nhóm dự án (Tình huống G)
 
 - Phân biệt Verification và Validation:
   - Verification (Xác minh — "Xây dựng sản phẩm đúng cách") trả lời câu hỏi phần mềm có tuân thủ chính xác tài liệu đặc tả yêu cầu hay không. Trong Tình huống G, đội phát triển và QA đã hoàn thành tốt bước Verification vì toàn bộ logic cảnh báo hoạt động đúng 100% đặc tả và không có lỗi kỹ thuật.
@@ -436,7 +436,7 @@ Lập luận trao đổi với Product Owner và nhóm dự án (Tình huống G
 
 **Nhiệm vụ 3: Đề xuất giải pháp kỹ thuật và phân bổ nguồn lực**
 
-Giải quyết yêu cầu của Giám đốc Chuyên môn (Tình huống B)
+1. Giải quyết yêu cầu của Giám đốc Chuyên môn (Tình huống B)
 
 Chỉ tính riêng việc chọn ngẫu nhiên 2 hoạt chất từ danh mục 2.000 hoạt chất thuốc, số lượng cặp thuốc đã là:
 
@@ -448,14 +448,14 @@ $$\sum_{k=2}^{8} \binom{2000}{k} \approx 6,3 \times 10^{21} \text{ tổ hợp th
 
 Nếu nhân tiếp với 5 nhóm độ tuổi, 4 mức chức năng gan/thận, 3 trạng thái thai kỳ/cho con bú ($5 \times 4 \times 3 = 60$ tổ hợp bệnh nhân) cùng các trạng thái lịch sử dị ứng, tổng số trường hợp kiểm thử sẽ vượt xa khả năng thực thi của bất kỳ đội ngũ hay hệ thống máy tính nào trong toàn bộ lịch sử dự án. Do đó, kiểm thử vét cạn là hoàn toàn bất khả thi về mặt toán học lẫn chi phí.
 
-* Chiến lược thiết kế kiểm thử thực tế có độ tin cậy cao:
+Chiến lược thiết kế kiểm thử thực tế có độ tin cậy cao:
 
 - Kiểm thử dựa trên rủi ro (Risk-based Testing): Phối hợp cùng Hội đồng Dược lâm sàng phân loại và ưu tiên kiểm thử tuyệt đối nhóm thuốc có nguy cơ cao (High-Alert Medications như thuốc chống đông, insulin, thuốc tim mạch, kháng sinh đặc trị), các cặp tương tác chống chỉ định nghiêm trọng và các phác đồ kê đơn có tần suất sử dụng cao nhất tại bệnh viện.
 - Áp dụng kỹ thuật Equivalence Partitioning (Phân vùng tương đương) kết hợp Boundary Value Analysis (Phân tích giá trị biên): Thay vì thử từng hoạt chất rời rạc, gom các thuốc có cùng nhóm dược lý và cơ chế tương tác thành các lớp tương đương để chọn đại diện; kiểm tra kỹ các mốc giá trị biên của độ tuổi (sơ sinh, trẻ em, người cao tuổi), ngưỡng chỉ số chức năng thận (eGFR) và ngưỡng men gan.
 - Áp dụng Decision Table Testing (Bảng quyết định) và Pairwise Testing (Kiểm thử theo cặp): Dùng bảng quyết định để mô hình hóa rõ ràng các quy tắc chống chỉ định kết hợp giữa nhóm thuốc và trạng thái bệnh nhân (thai kỳ, suy gan/thận, dị ứng); dùng kỹ thuật tổ hợp theo cặp để giảm số ca kiểm thử đa biến mà vẫn bắt được phần lớn lỗi tương tác cặp.
 - Kết hợp kiểm thử tự động theo hướng dữ liệu (Data-driven Automated Testing): Xây dựng kịch bản gọi API tự động đối chiếu hàng chục nghìn bộ dữ liệu đơn thuốc chuẩn hóa với cơ sở dữ liệu tương tác thuốc y khoa đã được thẩm định (như bộ chuẩn Dược thư Quốc gia hoặc cơ sở dữ liệu dược lâm sàng) nhằm mở rộng phạm vi kiểm tra nhanh chóng và chính xác.
 
-Điều chỉnh phân bổ nguồn lực theo mật độ lỗi (Tình huống D)
+2. Điều chỉnh phân bổ nguồn lực theo mật độ lỗi (Tình huống D)
 
 - Phương án tái phân bổ 4 kiểm thử viên và quỹ thời gian dựa trên dữ liệu lịch sử (82% lỗi nghiêm trọng nằm ở 2 module):
   - Phân bổ khoảng 55% đến 60% tổng nguồn lực (tương đương 2 đến 3 kiểm thử viên chính) tập trung chuyên sâu vào 2 module trọng điểm chứa cụm lỗi là Thanh toán & Giám định BHYT và Kết nối Thiết bị Xét nghiệm để thiết kế kịch bản sâu, kiểm tra tích hợp dữ liệu, các ca ngoại lệ và kiểm thử hồi quy kỹ lưỡng.
@@ -465,7 +465,7 @@ Nếu nhân tiếp với 5 nhóm độ tuổi, 4 mức chức năng gan/thận, 
 - Lưu ý quan trọng để không bỏ quên 8 module còn lại:
   - Mật độ cụm lỗi mang tính động và có thể dịch chuyển giữa các phiên bản khi mã nguồn thay đổi hoặc khi một tính năng mới được bổ sung vào module trước đây vốn ổn định. Do đó, tuyệt đối không dồn 100% nguồn lực vào 2 module cũ mà bỏ trống hoàn toàn 8 module còn lại. Đội ngũ vẫn cần duy trì tối thiểu bộ Smoke Testing và Targeted Regression Testing (ưu tiên chạy tự động hóa nếu có) trên cả 10 module, đồng thời kết hợp dữ liệu lịch sử lỗi với phân tích rủi ro của các thay đổi mới trong bản `v2.5`.
 
-Ba hành động khắc phục hiện tượng bộ kiểm thử bị hao mòn (Tình huống E)
+3. Ba hành động khắc phục hiện tượng bộ kiểm thử bị hao mòn (Tình huống E)
 
 - Rà soát, thanh lọc và tái thiết kế bộ 350 kịch bản hồi quy định kỳ: Đánh giá lại toàn bộ bộ kịch bản hiện có sau mỗi chu kỳ phát hành; loại bỏ hoặc gộp gọn các kịch bản lỗi thời không còn phản ánh nghiệp vụ mới; thay đổi định kỳ bộ dữ liệu kiểm thử (từ các đơn thuốc đơn giản cũ sang dữ liệu phác đồ đa thuốc thế hệ mới, liều lượng phức tạp và hồ sơ bệnh nhân đa bệnh lý).
 - Bổ sung kịch bản kiểm thử mới bám sát thay đổi công nghệ và môi trường sử dụng thực tế: Viết mới các kịch bản chức năng, tương thích và kiểm thử hồi quy chuyên biệt cho môi trường máy tính bảng tại buồng bệnh (xoay màn hình ngang/dọc, thao tác cảm ứng, mất kết nối Wi-Fi khi di chuyển giữa các phòng bệnh, phiên đăng nhập kéo dài) cũng như toàn bộ quy tắc của các phác đồ phối hợp thuốc mới cập nhật.
@@ -484,134 +484,212 @@ Việc áp dụng cùng một quy trình nặng nề cho cả hai phân hệ s�
 
 ## Software Development Life Cycle (SDLC)
 
-### Các giai đoạn trong SDLC
+### Stages in the SDLC
 
-#### Nhận diện giai đoạn SDLC và Sản phẩm đầu ra
+#### Nền tảng Quản lý Mạng lưới Trạm Sạc Xe Điện Thông minh VoltGrid
 
-Trong một dự án xây dựng Hệ thống quản lý thư viện điện tử cho trường đại học, đội ngũ dự án đang thực hiện các công việc rời rạc sau đây:
+Bạn đảm nhiệm vai trò Kỹ sư Đảm bảo Chất lượng (QA Engineer) đồng hành xuyên suốt vòng đời phát triển dự án *VoltGrid* — một hệ sinh thái quản lý mạng lưới 500 trạm sạc xe điện công cộng và thanh toán năng lượng theo thời gian thực.
 
-- Công việc A: Chuyên viên phân tích nghiệp vụ (BA) phỏng vấn thủ thư và sinh viên để xác định xem hệ thống cần cho phép mượn tối đa bao nhiêu cuốn sách cùng lúc, thời hạn trả sách là bao lâu và mức phạt trễ hạn được tính như thế nào, sau đó tổng hợp thành văn bản chính thức.
-- Công việc B: Kiến trúc sư giải pháp (Solution Architect) vẽ sơ đồ quan hệ thực thể (ERD) cho cơ sở dữ liệu lưu trữ thông tin sách và độc giả, đồng thời chọn công nghệ máy chủ đám mây phù hợp.
-- Công việc C: Sau khi hệ thống đi vào hoạt động được 2 tháng, nhà trường yêu cầu bổ sung thêm tính năng gửi thông báo nhắc hạn trả sách tự động qua ứng dụng Zalo của sinh viên, đồng thời khắc phục lỗi hiển thị chậm khi có hơn 2.000 sinh viên tra cứu cùng lúc vào mùa thi.
-- Công việc D: Lập trình viên sử dụng ngôn ngữ Java và ReactJS để viết các mô-đun chức năng tra cứu sách, mượn/trả sách theo đúng bản vẽ giao diện và tài liệu thiết kế kỹ thuật.
-- Công việc E: Kỹ sư vận hành (DevOps) đóng gói toàn bộ mã nguồn đã kiểm thử đạt chuẩn, cấu hình tên miền chính thức và mở quyền truy cập hệ thống cho toàn bộ giảng viên, sinh viên nhà trường sử dụng.
-- Công việc F: Đội ngũ Kiểm thử viên (Testers) đối chiếu chức năng tính tiền phạt trễ hạn trên môi trường kiểm thử với quy định ban đầu của thủ thư, phát hiện công thức tính sai khi sách bị quá hạn qua ngày lễ và ghi nhận báo cáo lỗi lên hệ thống quản lý.
+Kiến trúc nghiệp vụ tổng thể của VoltGrid kết nối bốn thành phần chính:
 
-Yêu cầu:
+1. Ứng dụng di động dành cho tài xế xe điện (tìm trạm gần nhất, xem trạng thái trụ trống/đang sạc, quét mã QR khởi động sạc, theo dõi công suất nạp theo thời gian thực và thanh toán tự động).
+2. Hệ thống trụ sạc vật lý ngoài thực địa giao tiếp hai chiều với máy chủ trung tâm thông qua giao thức chuẩn ngành OCPP (Open Charge Point Protocol).
+3. Hệ thống lõi quản lý phiên sạc và tính cước năng lượng (hỗ trợ giá điện biến động theo khung giờ cao điểm/thấp điểm, tính phí phạt chiếm chỗ sau khi sạc đầy và xuất hóa đơn điện tử).
+4. Cổng quản trị vận hành trạm (giám sát lỗi phần cứng từ xa, khởi động lại trụ sạc, đối soát doanh thu với các cổng thanh toán và quản lý gói thành viên).
 
-1. Hãy sắp xếp 6 công việc trên (từ A đến F) theo đúng trình tự thời gian chuẩn của một chu kỳ SDLC.
-2. Nêu rõ tên gọi chính xác của Giai đoạn SDLC và Sản phẩm đầu ra (Deliverable) tương ứng với từng công việc.
+Dự án được triển khai trong thời hạn 9 tháng và trải qua bảy mốc thực tế tương ứng với toàn bộ vòng đời phát triển phần mềm:
+
+- Mốc sự kiện 1: Ban lãnh đạo đặt mục tiêu phủ sóng 500 trạm sạc sử dụng phần cứng từ ba nhà sản xuất trụ sạc khác nhau (một hãng dùng giao thức OCPP 1.6 cũ, hai hãng dùng OCPP 2.0.1 mới). Nhóm cốt lõi (PM, Kiến trúc sư, BA, Test Lead) ngồi lại đánh giá năng lực hạ tầng điện lưới, tính khả thi kỹ thuật khi tích hợp hai phiên bản OCPP, quy định pháp lý về kiểm định đồng hồ đo điện năng thương mại, dự toán ngân sách mua thiết bị giả lập trụ sạc cho đội kiểm thử và chốt kế hoạch mốc tiến độ 9 tháng.
+- Mốc sự kiện 2: BA làm việc với bộ phận Kinh doanh, Đội kỹ thuật trạm và Đối tác thanh toán để xây dựng tài liệu đặc tả yêu cầu (SRS) cho phiên bản 1.0. Trong lúc rà soát tài liệu, đội QA phát hiện hai vấn đề lớn: thứ nhất, mục chính sách giá ghi "tính phí chiếm chỗ 2.000 VNĐ mỗi phút ngay khi xe đạt 100% pin" nhưng mục trải nghiệm khách hàng lại ghi "miễn phí 10 phút đầu để tài xế di chuyển ra xe"; thứ hai, tài liệu hoàn toàn bỏ trống quy tắc xử lý phiên sạc và chốt tiền nếu trụ sạc đột ngột mất sóng 4G giữa chừng trong 15 phút rồi kết nối lại.
+- Mốc sự kiện 3: Sau khi chốt yêu cầu, đội ngũ kỹ thuật lập hai bộ tài liệu thiết kế. Bộ tài liệu thứ nhất mô tả kiến trúc phân tán gồm các dịch vụ độc lập (Quản lý Trụ sạc, Tính cước Thời gian thực, Thanh toán, Thông báo), sử dụng hàng đợi tin nhắn (Message Broker) để xử lý dữ liệu đo điện liên tục và cơ sở dữ liệu chuỗi thời gian (Time-series Database). Bộ tài liệu thứ hai đặc tả chi tiết cấu trúc các bảng dữ liệu phiên sạc, sơ đồ chuyển đổi 6 trạng thái của đầu sạc (Available, Preparing, Charging, SuspendedEV, Finishing, Faulted), định dạng gói tin API và công thức làm tròn điện năng tiêu thụ đến hai chữ số thập phân (kWh).
+- Mốc sự kiện 4: Trong 14 tuần tiếp theo, các lập trình viên hiện thực hóa ứng dụng Android/iOS, các dịch vụ máy chủ và mô-đun kết nối OCPP. Mã nguồn được kiểm tra tự động bằng công cụ phân tích tĩnh (SonarQube), rà soát chéo giữa các lập trình viên trước khi hợp nhất nhánh, và bổ sung bộ Unit Test kiểm tra các hàm tính cước giao giữa khung giờ thấp điểm và giờ cao điểm. Song song đó, đội QA cấu hình môi trường Staging kết nối với phần mềm giả lập trụ sạc OCPP và 2 trụ sạc vật lý đặt tại bãi thử nghiệm của công ty.
+- Mốc sự kiện 5: Khi các mô-đun được ghép nối hoàn chỉnh trên môi trường Staging, đội QA thực hiện kiểm thử tích hợp API và giao thức OCPP, kiểm thử toàn luồng nghiệp vụ đầu-cuối (quét QR bắt đầu sạc, rút súng sạc giữa chừng, trừ tiền thẻ/ví, phát hành hóa đơn), kiểm thử hiệu năng bằng cách mô phỏng 5.000 xe sạc đồng thời vào khung giờ 18:00 - 20:00, kiểm thử bảo mật (ngăn chặn giả mạo gói tin báo sai số kWh), và phối hợp cùng nhân viên vận hành trạm thực hiện UAT trên xe điện thật. Trong giai đoạn này phát hiện lỗi làm tròn tiền cước lệch 500 VNĐ ở mốc giao giờ; sau khi sửa, QA thực hiện kiểm thử lại và kiểm thử hồi quy toàn bộ luồng tính tiền.
+- Mốc sự kiện 6: Toàn bộ tiêu chí kết thúc kiểm thử đã đạt chuẩn, phiên bản `v1.0` sẵn sàng đưa ra thực tế. Tuy nhiên, Giám đốc Kỹ thuật lo ngại rằng nếu kích hoạt phần mềm mới đồng loạt cho toàn bộ 500 trạm sạc trên toàn quốc trong một đêm, chỉ một lỗi ẩn nhỏ liên quan đến đường truyền viễn thông thực địa cũng có thể khiến hàng nghìn tài xế bị kẹt xe không rút được súng sạc. Do đó, nhóm triển khai phải xây dựng kế hoạch phát hành theo từng đợt (thí điểm trước tại 20 trạm nội thành có kỹ thuật viên túc trực), thiết lập kịch bản kiểm tra ngay sau khi lên Production và phương án quay lui khẩn cấp.
+- Mốc sự kiện 7: Sau 2 tháng hệ thống VoltGrid đi vào hoạt động ổn định trên cả 500 trạm, trung tâm điều hành ghi nhận bốn đầu việc phát sinh cần xử lý trong các chu kỳ bảo trì tiếp theo:
+  - Đầu việc 7A: Trên thực tế, khi một trạm sạc bị sụt nguồn điện lưới trong 3 giây rồi có điện lại, phần mềm bị kẹt vĩnh viễn ở trạng thái `Charging`, khiến tài xế không thể kết thúc phiên sạc trên ứng dụng và bị tính tiền kéo dài sai thực tế. Đội ngũ phải gấp rút vá lỗi này.
+  - Đầu việc 7B: Cơ quan quản lý ban hành quy chuẩn định dạng tệp hóa đơn điện tử mới bắt buộc áp dụng từ quý sau, đồng thời một hãng xe điện mới gia nhập thị trường yêu cầu điều chỉnh tham số bắt tay giao tiếp OCPP để sạc nhanh tương thích.
+  - Đầu việc 7C: Dựa trên khảo sát 10.000 tài xế, bộ phận sản phẩm đề xuất bổ sung thêm tính năng "Đặt lịch giữ trụ sạc trước 15 phút" và hiển thị sơ đồ tiện ích xung quanh trạm sạc (quán cà phê, nhà vệ sinh) trên bản đồ ứng dụng.
+  - Đầu việc 7D: Hệ thống hiện tại vẫn chạy tốt với 500 trạm, nhưng dự kiến năm tới mạng lưới sẽ tăng lên 2.000 trạm. Đội kỹ thuật phát hiện cấu trúc chỉ mục cơ sở dữ liệu lưu lịch sử phiên sạc và đoạn mã xử lý đồng bộ cước cũ khá rối, có nguy cơ gây nghẽn cổ chai khi dữ liệu tăng gấp bốn lần, nên lập kế hoạch tái cấu trúc mã nguồn và tối ưu truy vấn cơ sở dữ liệu ngay từ bây giờ.
+
+**Nhiệm vụ 1: Ánh xạ toàn diện bảy giai đoạn SDLC, sản phẩm đầu ra và chuỗi phụ thuộc**
+
+1. Hãy lập một bảng ánh xạ chi tiết từ Mốc sự kiện 1 đến Mốc sự kiện 7 của dự án VoltGrid vào đúng bảy giai đoạn chuẩn của SDLC. Với mỗi giai đoạn, nêu rõ: tên giai đoạn, các vai trò chính tham gia và các sản phẩm đầu ra (Deliverables/Artifacts) cốt lõi tạo ra trong bối cảnh VoltGrid.
+2. Phân tích ngắn gọn sự phụ thuộc dây chuyền đầu vào - đầu ra giữa giai đoạn Mốc sự kiện 2, Mốc sự kiện 3 và Mốc sự kiện 5: nếu sai sót về quy tắc mất sóng 4G ở Mốc 2 không được phát hiện sớm, nó sẽ gây tác động cụ thể ra sao đến sản phẩm đầu ra của Mốc 3 và quá trình thực thi tại Mốc 5?
+
+**Nhiệm vụ 2: Phân tích vai trò của Kiểm thử viên xuyên suốt SDLC (Tư duy kiểm thử sớm)**
+
+Hãy phân tích chi tiết những công việc giá trị cụ thể mà QA/Tester phải thực hiện tại bốn giai đoạn trước đó (Mốc 1, Mốc 2, Mốc 3 và Mốc 4), đồng thời chỉ rõ mỗi hoạt động đó giúp ngăn chặn loại rủi ro nào cho hệ thống trạm sạc xe điện.
+
+**Nhiệm vụ 3: Xử lý bài toán Thiết kế (HLD/LLD), Kiểm thử đa tầng và Chiến lược Triển khai**
+
+1. Từ Mốc sự kiện 3, hãy phân biệt rõ bộ tài liệu thứ nhất và bộ tài liệu thứ hai tương ứng với HLD hay LLD, và giải thích cách một Kiểm thử viên khai thác từng bộ tài liệu này để thiết kế các loại bài kiểm thử khác nhau ở Mốc 5.
+2. Tại Mốc sự kiện 5, hãy phân loại các hoạt động kiểm thử đã nêu trong đề bài vào đúng nhóm Cấp độ kiểm thử (Test Levels) và Loại hình kiểm thử chức năng/phi chức năng (Functional/Non-functional Testing).
+3. Tại Mốc sự kiện 6, hãy thiết kế một quy trình triển khai an toàn cho mạng lưới 500 trạm sạc VoltGrid bao gồm: lý do lựa chọn chiến lược triển khai theo đợt (Phased/Canary Rollout) thay vì triển khai đồng loạt (Big Bang), 4 hạng mục cần có trong bộ kiểm tra nhanh sau triển khai (Production Smoke Test) trên 20 trạm thí điểm, và điều kiện kích hoạt kế hoạch quay lui (Rollback Plan).
+
+**Nhiệm vụ 4: Phân loại bốn hoạt động Bảo trì và thiết kế chiến lược kiểm thử bảo trì (Maintenance Testing)**
+
+1. Hãy phân loại bốn đầu việc phát sinh ở Mốc sự kiện 7 (`7A`, `7B`, `7C`, `7D`) vào đúng bốn loại hình bảo trì chuẩn trong kỹ thuật phần mềm (Corrective, Adaptive, Perfective và Preventive Maintenance), kèm giải thích ngắn gọn căn cứ phân loại.
+2. Theo chuẩn ISTQB Foundation Level về Maintenance Testing, hãy đề xuất chiến lược kiểm thử tương ứng (phạm vi phân tích tác động Impact Analysis, mức độ Regression Testing và các loại hình kiểm thử trọng tâm) cho hai trường hợp có tính chất khác biệt nhất là Đầu việc 7A và Đầu việc 7D.
 
 ---
 
 ::: info INFO
-SDLC (Software Development Life Cycle) là một quy trình có tính hệ thống và tuần tự về mặt logic (ngay cả trong các mô hình lặp như Agile, mỗi vòng lặp ngắn cũng bao hàm đầy đủ các bước này). Mỗi giai đoạn tiếp nhận đầu ra của giai đoạn trước làm đầu vào, thực hiện các hoạt động chuyển hóa chuyên biệt và tạo ra các sản phẩm công việc (Work Products/Deliverables) làm căn cứ cho giai đoạn kế tiếp và cho hoạt động kiểm thử. Một vòng đời SDLC tiêu chuẩn thường gồm 6 giai đoạn chính:
+**Software Development Life Cycle (SDLC)** là một quy trình có cấu trúc nhằm định nghĩa chuỗi các giai đoạn để xây dựng, triển khai và duy trì một hệ thống phần mềm đạt chất lượng, đúng tiến độ và tối ưu chi phí. Dù các mô hình phát triển (Waterfall, V-Model, Iterative hay Agile/Scrum) có cách sắp xếp thứ tự và độ dài chu kỳ khác nhau, bản chất của một hệ thống phần mềm vẫn đi qua bảy giai đoạn cốt lõi sau:
 
-1. Phân tích yêu cầu (Requirement Analysis): Thu thập nhu cầu từ khách hàng/người dùng cuối, phân tích tính khả thi và lập Tài liệu đặc tả yêu cầu phần mềm (SRS - Software Requirement Specification).
-2. Thiết kế hệ thống (System Design): Chuyển hóa các yêu cầu từ SRS thành kiến trúc kỹ thuật, thiết kế cơ sở dữ liệu, thiết kế giao diện (UI/UX) và lập Tài liệu thiết kế hệ thống (SDD/HLD/LLD).
-3. Phát triển/Lập trình (Implementation/Coding): Lập trình viên viết mã nguồn (Source Code) dựa trên tài liệu thiết kế và thực hiện kiểm thử đơn vị (Unit Testing).
-4. Kiểm thử (Testing): Kiểm thử viên thực thi các kịch bản kiểm thử toàn diện trên môi trường kiểm thử (Staging/QA) để phát hiện lỗi (Defects), xác minh tính đúng đắn và đảm bảo sản phẩm đáp ứng yêu cầu trước khi bàn giao.
-5. Triển khai (Deployment): Đưa sản phẩm phần mềm đã đạt chuẩn lên môi trường vận hành thực tế (Production) để người dùng cuối sử dụng.
-6. Bảo trì (Maintenance): Theo dõi hệ thống sau phát hành, xử lý các sự cố phát sinh trên môi trường thực tế (Hotfix), tối ưu hiệu năng và cập nhật tính năng mới theo nhu cầu thay đổi.
+1. **Lập kế hoạch và Nghiên cứu khả thi (Planning & Feasibility Study)**
+- Mục tiêu: Xác định bài toán kinh doanh, phạm vi tổng thể, ngân sách, nhân sự, lịch trình dự kiến và nhận diện các rủi ro lớn ở tầm chiến lược.
+- Hoạt động trọng tâm: Đánh giá Tính khả thi (Feasibility) trên các phương diện kỹ thuật, kinh tế, pháp lý, vận hành và tiến độ; lập Kế hoạch Quản lý Dự án tổng thể (Project Management Plan).
+- Vai trò của QA: Tham gia ước lượng sơ bộ nỗ lực kiểm thử, nhận diện rủi ro chất lượng sớm và xác định nhu cầu về môi trường, công cụ kiểm thử.
+
+2. **Thu thập và Phân tích yêu cầu (Requirement Gathering & Analysis)**
+- Mục tiêu: Khai thác, phân tích và thống nhất chi tiết mọi yêu cầu chức năng và phi chức năng từ các bên liên quan.
+- Sản phẩm đầu ra chính: Tài liệu đặc tả yêu cầu phần mềm (SRS), tài liệu yêu cầu nghiệp vụ (BRD), hoặc danh sách User Stories kèm Acceptance Criteria.
+- Vai trò của QA: Thực hiện kiểm thử tĩnh (rà soát tài liệu yêu cầu) để phát hiện điểm mơ hồ, mâu thuẫn, thiếu sót; đánh giá tính kiểm thử được (Testability); đặt câu hỏi làm rõ (Q&A) với BA/PO và bắt đầu lập Test Plan.
+
+3. **Thiết kế hệ thống (System Design)**
+- Mục tiêu: Chuyển hóa các yêu cầu nghiệp vụ thành bản thiết kế kỹ thuật làm kim chỉ nam cho giai đoạn lập trình. Giai đoạn này thường chia thành hai tầng:
+- Thiết kế kiến trúc mức cao (HLD - High-Level Design): Xác định kiến trúc tổng thể hệ thống, các phân hệ/dịch vụ (microservices), luồng dữ liệu giữa các thành phần, công nghệ nền tảng và hạ tầng triển khai.
+- Thiết kế chi tiết mức thấp (LLD - Low-Level Design): Mô tả chi tiết cấu trúc bảng cơ sở dữ liệu (Database Schema), đặc tả giao diện lập trình (API Specification), máy trạng thái, thuật toán xử lý chi tiết và thiết kế giao diện người dùng (UI/UX).
+- Vai trò của QA: Tham gia Technical Review cho tài liệu thiết kế để phát hiện lỗ hổng kiến trúc, rủi ro hiệu năng hoặc bảo mật; bắt đầu thiết kế điều kiện kiểm thử, kịch bản kiểm thử cấp hệ thống/tích hợp và chuẩn bị cấu trúc môi trường kiểm thử.
+
+4. **Phát triển và Lập trình (Implementation/Coding)**
+- Mục tiêu: Hiện thực hóa bản thiết kế thành mã nguồn phần mềm hoạt động được theo đúng chuẩn mã hóa (Coding Standards).
+- Hoạt động trọng tâm: Lập trình viên viết mã, quản lý phiên bản mã nguồn (Git), thực hiện phân tích tĩnh (Static Analysis), rà soát mã nguồn chéo (Code Review) và viết kiểm thử đơn vị (Unit Testing).
+- Vai trò của QA: Hoàn thiện bộ kịch bản kiểm thử chi tiết, chuẩn bị dữ liệu kiểm thử (Test Data), thiết lập môi trường kiểm thử (Staging/QA Environment) và phối hợp kiểm thử sớm từng thành phần hoàn thiện.
+
+5. **Kiểm thử phần mềm (Testing)**
+- Mục tiêu: Xác minh (Verification) và xác nhận (Validation) phần mềm nhằm phát hiện khiếm khuyết, đánh giá mức độ đáp ứng yêu cầu chức năng và phi chức năng trước khi phát hành.
+- Hoạt động trọng tâm: Thực thi đầy đủ các cấp độ kiểm thử (Integration Testing, System Testing, Acceptance Testing - UAT), quản lý vòng đời lỗi (Defect Lifecycle), kiểm thử lại (Confirmation Testing), kiểm thử hồi quy (Regression Testing) và đánh giá tiêu chí kết thúc (Exit Criteria).
+
+6. **Triển khai (Deployment/Release)**
+- Mục tiêu: Đưa phần mềm đã đạt chuẩn chất lượng lên môi trường vận hành thực tế (Production) để người dùng cuối sử dụng an toàn.
+- Hoạt động trọng tâm: Đóng gói bản phát hành, chuyển đổi dữ liệu (Data Migration), lựa chọn chiến lược triển khai giảm thiểu rủi ro (như triển khai theo giai đoạn - Phased Rollout, triển khai thăm dò - Canary Release, hoặc Blue-Green Deployment), chuẩn bị kế hoạch quay lui (Rollback Plan) và thực hiện kiểm tra xác minh nhanh sau triển khai (Production Smoke Test).
+
+7. **Vận hành và Bảo trì (Operations & Maintenance)**
+- Mục tiêu: Giám sát hệ thống hoạt động ổn định lâu dài ngoài thực tế, hỗ trợ người dùng và liên tục điều chỉnh phần mềm theo biến động thực tiễn.
+- Theo chuẩn kỹ thuật phần mềm, bảo trì được phân thành bốn loại hình kinh điển:
+  - Bảo trì khắc phục (Corrective Maintenance): Sửa chữa các lỗi và sự cố thực tế phát sinh sau khi hệ thống đã đi vào vận hành.
+  - Bảo trì thích nghi (Adaptive Maintenance): Điều chỉnh phần mềm để tương thích với sự thay đổi của môi trường bên ngoài như hệ điều hành mới, phần cứng mới, chuẩn giao tiếp mới hoặc quy định pháp luật mới.
+  - Bảo trì hoàn thiện (Perfective Maintenance): Bổ sung tính năng mới, cải tiến giao diện hoặc nâng cao trải nghiệm theo phản hồi và nhu cầu mở rộng của người dùng.
+  - Bảo trì phòng ngừa (Preventive Maintenance): Tái cấu trúc mã nguồn (Refactoring), tối ưu hóa cơ sở dữ liệu hoặc nâng cấp kiến trúc nội tại nhằm ngăn ngừa sự cố tiềm ẩn và tăng khả năng bảo trì trong tương lai.
 :::
 
-1. Trình tự sắp xếp đúng theo dòng thời gian chuẩn của SDLC: A $\rightarrow$ B $\rightarrow$ D $\rightarrow$ F $\rightarrow$ E $\rightarrow$ C.
+**Nhiệm vụ 1: Ánh xạ toàn diện bảy giai đoạn SDLC, sản phẩm đầu ra và chuỗi phụ thuộc**
 
-2. Bảng phân tích chi tiết Giai đoạn SDLC và Sản phẩm đầu ra (Deliverables):
+1. Bảng ánh xạ bảy mốc sự kiện của dự án VoltGrid vào bảy giai đoạn SDLC
 
-| Thứ tự | Công việc | Giai đoạn SDLC | Sản phẩm đầu ra (Deliverables) chính thức |
+| Mốc sự kiện | Giai đoạn SDLC tương ứng | Vai trò chính tham gia | Sản phẩm đầu ra (Deliverables / Artifacts) cốt lõi tại VoltGrid |
 | --- | --- | --- | --- |
-| **1** | **Công việc A** (Phỏng vấn thủ thư/sinh viên, xác định quy định mượn trả và mức phạt) | **Giai đoạn 1: Phân tích yêu cầu** *(Requirement Analysis)* | - Tài liệu đặc tả yêu cầu phần mềm (**SRS** - Software Requirement Specification)<br>- Tài liệu yêu cầu nghiệp vụ (**BRD**)<br>- Ma trận truy vết yêu cầu (**RTM** - phiên bản khởi tạo) |
-| **2** | **Công việc B** (Vẽ sơ đồ quan hệ thực thể ERD, chọn công nghệ máy chủ đám mây) | **Giai đoạn 2: Thiết kế hệ thống** *(System Design)* | - Tài liệu thiết kế kiến trúc tổng thể (**HLD** - High-Level Design)<br>- Tài liệu thiết kế chi tiết (**LLD** - Low-Level Design)<br>- Sơ đồ cơ sở dữ liệu (**ERD**) và bản vẽ giao diện (**UI/UX Wireframes**) |
-| **3** | **Công việc D** (Sử dụng Java và ReactJS để lập trình các mô-đun chức năng) | **Giai đoạn 3: Phát triển / Lập trình** *(Implementation / Coding)* | - Mã nguồn phần mềm (**Source Code**)<br>- Bản dựng phần mềm (**Build / Executable Package**)<br>- Báo cáo kết quả kiểm thử đơn vị (**Unit Test Reports**) |
-| **4** | **Công việc F** (Đối chiếu chức năng tính tiền phạt trên môi trường kiểm thử và báo cáo lỗi) | **Giai đoạn 4: Kiểm thử** *(Testing)* | - Kế hoạch kiểm thử (**Test Plan**)<br>- Bộ kịch bản kiểm thử (**Test Cases / Test Scripts**)<br>- Báo cáo lỗi (**Defect / Bug Reports**) và Báo cáo tổng kết kiểm thử (**Test Summary Report**) |
-| **5** | **Công việc E** (Đóng gói mã nguồn đạt chuẩn, cấu hình tên miền và mở quyền sử dụng) | **Giai đoạn 5: Triển khai** *(Deployment)* | - Hệ thống phần mềm vận hành chính thức trên môi trường **Production**<br>- Tài liệu hướng dẫn sử dụng (**User Manual**) và Ghi chú phát hành (**Release Notes**) |
-| **6** | **Công việc C** (Bổ sung tính năng thông báo qua Zalo và tối ưu tốc độ tra cứu sau 2 tháng vận hành) | **Giai đoạn 6: Bảo trì** *(Maintenance)* | - Các bản vá lỗi nóng (**Hotfixes / Patches**)<br>- Các phiên bản nâng cấp tính năng (**Updated Releases**) và nhật ký giám sát hệ thống |
+| Mốc 1 | 1. Lập kế hoạch và Nghiên cứu khả thi (Planning & Feasibility Study) | Quản lý dự án (PM), Kiến trúc sư hệ thống, BA, Test Lead, Ban lãnh đạo | Báo cáo đánh giá tính khả thi (tích hợp OCPP 1.6 và 2.0.1, hạ tầng điện, pháp lý kiểm định đồng hồ điện); Kế hoạch Quản lý Dự án 9 tháng; Bảng dự toán ngân sách (gồm kinh phí mua bộ giả lập trụ sạc); Danh mục rủi ro cấp dự án. |
+| Mốc 2 | 2. Thu thập và Phân tích yêu cầu (Requirement Gathering & Analysis) | BA, Product Owner, Bộ phận Kinh doanh, Kỹ thuật trạm, Đối tác thanh toán, QA | Tài liệu đặc tả yêu cầu phần mềm (SRS) bản 1.0 đã được phê duyệt (chốt chính sách giá điện, phí chiếm chỗ, xử lý mất sóng); Tài liệu yêu cầu nghiệp vụ (BRD); Danh sách câu hỏi làm rõ và biên bản rà soát yêu cầu; Kế hoạch kiểm thử tổng thể (Test Plan). |
+| Mốc 3 | 3. Thiết kế hệ thống (System Design) | Kiến trúc sư hệ thống, Tech Lead, Kỹ sư cơ sở dữ liệu, Thiết kế UI/UX, QA | Tài liệu Thiết kế kiến trúc mức cao (HLD — kiến trúc microservices, Message Broker, Time-series Database); Tài liệu Thiết kế chi tiết mức thấp (LLD — cấu trúc bảng phiên sạc, sơ đồ 6 trạng thái đầu sạc, đặc tả API, công thức làm tròn kWh); Bộ điều kiện và kịch bản kiểm thử sơ bộ. |
+| Mốc 4 | 4. Phát triển và Lập trình (Implementation / Coding) | Lập trình viên (Mobile, Backend, IoT/OCPP), Tech Lead, QA, DevOps | Mã nguồn ứng dụng Android/iOS, các dịch vụ máy chủ và mô-đun giao tiếp OCPP; Báo cáo phân tích tĩnh (SonarQube) và biên bản Code Review; Bộ mã nguồn Unit Test cho hàm tính cước; Môi trường Staging đã ghép nối phần mềm giả lập OCPP và 2 trụ sạc vật lý. |
+| Mốc 5 | 5. Kiểm thử phần mềm (Testing) | QA Engineer, Test Lead, Kỹ sư hiệu năng/bảo mật, Nhân viên vận hành trạm (UAT), Lập trình viên | Kết quả thực thi kiểm thử (Integration, System, Performance, Security, UAT); Hệ thống báo cáo lỗi (Defect Reports — như lỗi lệch 500 VNĐ); Kết quả kiểm thử lại và kiểm thử hồi quy; Báo cáo tổng kết kiểm thử (Test Summary Report) và biên bản xác nhận đạt tiêu chí kết thúc (Exit Criteria). |
+| Mốc 6 | 6. Triển khai (Deployment / Release) | DevOps, Giám đốc Kỹ thuật, Đội vận hành trạm thực địa, QA, PM | Gói cài đặt bản phát hành `v1.0`; Kế hoạch triển khai theo từng đợt (thí điểm 20 trạm nội thành); Kế hoạch quay lui khẩn cấp (Rollback Plan); Kết quả kiểm tra xác minh nhanh trên môi trường thực tế (Production Smoke Test); Tài liệu hướng dẫn vận hành. |
+| Mốc 7 | 7. Vận hành và Bảo trì (Operations & Maintenance) | Đội vận hành trung tâm, Bộ phận hỗ trợ khách hàng, Lập trình viên, QA, Product Owner | Hệ thống giám sát và nhật ký vận hành 500 trạm; Các bản vá lỗi khẩn cấp (Hotfix); Các phiên bản cập nhật tương thích pháp lý/hãng xe mới; Các bản nâng cấp tính năng mới; Tài liệu và mã nguồn sau tái cấu trúc (Refactoring) kèm kết quả kiểm thử bảo trì (Maintenance Testing). |
 
-#### Phân tích hậu quả khi đốt cháy giai đoạn trong SDLC
+2. Phân tích chuỗi phụ thuộc đầu vào - đầu ra giữa Mốc 2, Mốc 3 và Mốc 5
 
-Một công ty nhận hợp đồng xây dựng phần mềm Quản lý chấm công và tính lương cho một doanh nghiệp sản xuất có 500 công nhân. Vì khách hàng yêu cầu phải hoàn thành gấp trong vòng 1 tháng, Quản lý dự án (PM) quyết định rút ngắn quy trình SDLC bằng cách bỏ qua giai đoạn Thiết kế hệ thống (System Design):
+Trong vòng đời phần mềm, đầu ra của giai đoạn trước đóng vai trò là đầu vào trực tiếp và là chuẩn mực thiết kế cho giai đoạn kế tiếp. Nếu thiếu sót về quy tắc xử lý mất sóng 4G kéo dài 15 phút ở Mốc 2 không được phát hiện và bổ sung ngay từ đầu, khiếm khuyết này sẽ lan truyền theo hiệu ứng dây chuyền (Defect Propagation):
 
-- Ngay sau khi trao đổi sơ bộ yêu cầu trong 2 ngày (chưa có tài liệu SRS hoàn chỉnh), PM yêu cầu 4 lập trình viên bắt tay ngay vào việc viết code.
-- Mỗi lập trình viên tự thiết kế bảng cơ sở dữ liệu cho phần chức năng mình phụ trách (người lưu mã nhân viên dạng số nguyên, người lưu dạng chuỗi ký tự; người đặt tên bảng tiếng Anh, người đặt tên tiếng Việt).
-- Đến tuần thứ 3, khi ghép các chức năng lại với nhau, hệ thống không thể kết nối dữ liệu giữa bộ phận "Chấm công ca đêm" và bộ phận "Tính lương tăng ca", khiến toàn bộ dữ liệu lương bị sai lệch nghiêm trọng. Đội ngũ buộc phải đập đi viết lại cấu trúc cơ sở dữ liệu từ đầu, dẫn đến trễ hạn bàn giao tới 3 tuần.
+- Tác động đến sản phẩm đầu ra của Mốc 3 (Thiết kế hệ thống): Do tài liệu SRS không đề cập kịch bản mất kết nối mạng giữa phiên sạc, kiến trúc sư và lập trình viên khi xây dựng HLD và LLD sẽ mặc định thiết kế theo luồng kết nối thông suốt liên tục. Hệ quả là bản thiết kế cơ sở dữ liệu thiếu cột đánh dấu trạng thái đồng bộ lại (reconciliation), sơ đồ 6 trạng thái đầu sạc thiếu nhánh chuyển tiếp khi mất tín hiệu (offline buffering), và đặc tả API thiếu cơ chế gửi bù dữ liệu đồng hồ điện năng (Meter Values) sau khi trụ sạc kết nối lại.
+- Tác động đến quá trình thực thi tại Mốc 5 (Kiểm thử phần mềm):
+  - Thứ nhất, đội QA bị thiếu cơ sở kiểm thử (Test Basis) để xác định kết quả kỳ vọng đúng đắn cho tình huống rớt mạng: không thể kết luận hệ thống nên ngắt điện ngay, cho sạc tiếp rồi thu bù tiền sau, hay miễn phí khoảng mất sóng.
+  - Thứ hai, nếu trong quá trình kiểm thử động (chẳng hạn qua kiểm thử thăm dò trên 2 trụ sạc thật) QA mới phát hiện ra trụ sạc bị treo hoặc tính sai tiền khi mất 4G, việc sửa chữa lúc này không chỉ là chỉnh vài dòng mã mà buộc phải quay ngược lại Mốc 2 để họp chốt nghiệp vụ, sửa lại sơ đồ trạng thái và cơ sở dữ liệu ở Mốc 3, lập trình lại ở Mốc 4 rồi kiểm thử hồi quy lại từ đầu. Chi phí nhân lực và độ trễ tiến độ sẽ tăng lên gấp nhiều lần so với việc xử lý ngay trên bản thảo SRS.
 
-Yêu cầu:
+**Nhiệm vụ 2: Phân tích vai trò của Kiểm thử viên xuyên suốt SDLC (Tư duy kiểm thử sớm)**
 
-1. Phân tích vai trò cốt lõi của giai đoạn Thiết kế hệ thống (System Design) trong SDLC mà dự án trên đã bỏ qua.
-2. Tại sao việc "bắt tay vào viết code ngay lập tức" tưởng chừng giúp tiết kiệm thời gian nhưng thực tế lại làm dự án trễ tiến độ và đội chi phí? Liên hệ trực tiếp với nguyên lý kinh tế học trong kỹ thuật phần mềm mà bạn đã học ở Chương 1.
+Theo tư duy Shift-left Testing (dịch chuyển hoạt động kiểm thử về sớm trong vòng đời dự án), QA không chờ đến khi có phần mềm hoàn chỉnh ở Mốc 5 mới bắt đầu làm việc, mà đóng góp trực tiếp vào việc phòng ngừa lỗi ngay từ bốn giai đoạn đầu tiên:
 
----
+Tại Mốc 1 (Lập kế hoạch và Nghiên cứu khả thi):
+- Hoạt động cụ thể của QA: Tham gia ước lượng khối lượng công việc kiểm thử, đánh giá rủi ro chất lượng cấp chiến lược (đặc biệt là tính phức tạp khi hỗ trợ đồng thời 3 hãng phần cứng dùng hai chuẩn OCPP 1.6 và OCPP 2.0.1), đề xuất ngân sách trang bị phần mềm giả lập trụ sạc OCPP, thiết bị đo kiểm và bố trí 2 trụ sạc vật lý làm phòng thí nghiệm kiểm thử.
+- Rủi ro được ngăn chặn: Ngăn chặn tình trạng thiếu hụt ngân sách thiết bị, thiếu môi trường thử nghiệm sát thực tế hoặc lịch trình kiểm thử bị ép quá ngắn khi dự án bước vào giai đoạn thực thi.
 
-1. Trong SDLC, giai đoạn Thiết kế hệ thống đóng vai trò là bản thiết kế kiến trúc kỹ thuật (Blueprint) làm cầu nối giữa "những gì khách hàng cần" (tài liệu SRS) và "cách thức hệ thống vận hành" (mã nguồn). Việc bỏ qua giai đoạn này khiến dự án đánh mất 3 yếu tố nền tảng:
+Tại Mốc 2 (Thu thập và Phân tích yêu cầu):
+- Hoạt động cụ thể của QA: Thực hiện Static Testing (rà soát tài liệu SRS) để đánh giá tính đầy đủ, tính nhất quán và khả năng kiểm thử được (Testability); chủ động phát hiện và đặt câu hỏi Q&A với BA để chốt dứt điểm mâu thuẫn về phí chiếm chỗ (tính ngay lập tức so với miễn phí 10 phút đầu) và lấp khoảng trống quy tắc mất sóng 4G 15 phút; xây dựng Kế hoạch kiểm thử (Test Plan) và thiết lập Ma trận truy vết yêu cầu (RTM) ban đầu.
+- Rủi ro được ngăn chặn: Ngăn chặn lập trình viên xây dựng sai quy tắc tài chính/nghiệp vụ, tránh tranh cãi khiếu nại với tài xế về phí chiếm chỗ và loại bỏ các yêu cầu mơ hồ không thể kiểm chứng.
 
-- Sự thống nhất về chuẩn dữ liệu và giao tiếp (Data & Interface Standardization): Giai đoạn thiết kế quy định cấu trúc bảng cơ sở dữ liệu dùng chung, kiểu dữ liệu (số nguyên hay chuỗi), quy tắc đặt tên và chuẩn giao tiếp API giữa các mô-đun. Khi mỗi lập trình viên tự thiết kế riêng lẻ, các thành phần không thể khớp nối với nhau khi tích hợp.
-- Tính toàn vẹn về mặt kiến trúc (Architectural Integrity): Thiết kế hệ thống giúp định hình cách các luồng nghiệp vụ (như chấm công ca đêm và tính lương tăng ca) chia sẻ và xử lý dữ liệu xuyên suốt, tránh tình trạng dữ liệu bị phân mảnh hoặc mâu thuẫn.
-- Khả năng mở rộng và bảo trì: Một bản thiết kế chuẩn mực giúp mã nguồn có cấu trúc rõ ràng, dễ dàng nâng cấp về sau thay vì chắp vá tạm bợ.
+Tại Mốc 3 (Thiết kế hệ thống):
+- Hoạt động cụ thể của QA: Tham gia Technical Review đối với bộ tài liệu HLD và LLD; rà soát sơ đồ chuyển đổi 6 trạng thái của đầu sạc để tìm các nhánh chuyển đổi bị bỏ quên (ví dụ từ `Charging` sang `Faulted` đột ngột); kiểm tra tính chặt chẽ của công thức làm tròn điện năng tiêu thụ đến hai chữ số thập phân và cấu trúc hàng đợi tin nhắn (Message Broker); đồng thời bắt đầu thiết kế bộ điều kiện kiểm thử và kịch bản kiểm thử tích hợp/hệ thống dựa trên đặc tả API và lược đồ cơ sở dữ liệu.
+- Rủi ro được ngăn chặn: Ngăn chặn sớm các lỗi sai lệch tiền cước do làm tròn số, lỗi tắc nghẽn kiến trúc khi tải cao và lỗi sót trạng thái phần cứng ngay trước khi viết dòng mã đầu tiên.
 
-2. Giải thích hiện tượng trễ tiến độ và đội chi phí theo nguyên lý kinh tế học kỹ thuật phần mềm: Hiệu ứng "Nhanh trước, chậm sau" (False Economy): Việc bắt tay vào viết code ngay lập tức tạo ra cảm giác ảo về tiến độ nhanh trong 2 tuần đầu tiên. Tuy nhiên, vì không có bản thiết kế chung và không có tài liệu SRS hoàn chỉnh, lập trình viên thực chất đang viết ra những đoạn mã rời rạc, sai lệch so với cấu trúc tổng thể. Khi bước vào giai đoạn tích hợp, toàn bộ công sức lập trình trước đó trở nên vô giá trị vì phải đập đi xây lại cấu trúc cơ sở dữ liệu từ đầu.
+Tại Mốc 4 (Phát triển và Lập trình):
+- Hoạt động cụ thể của QA: Hoàn thiện chi tiết bộ Test Cases và chuẩn bị bộ dữ liệu kiểm thử phong phú (biểu giá giờ cao điểm/thấp điểm, thẻ ngân hàng thử nghiệm hợp lệ và bị từ chối, tài khoản thành viên); phối hợp với đội kỹ thuật cấu hình hoàn chỉnh môi trường Staging kết nối bộ giả lập OCPP và 2 trụ sạc vật lý; trao đổi với lập trình viên về các điểm biên cần bổ sung vào Unit Test và chạy kiểm thử khói (Smoke Testing) sớm ngay khi từng mô-đun hoàn thiện.
+- Rủi ro được ngăn chặn: Tránh tình trạng bước sang Mốc 5 nhưng môi trường Staging chưa sẵn sàng gây tắc nghẽn (Blocked), đồng thời phát hiện sớm các lỗi giao tiếp phần cứng OCPP ngay trong giai đoạn phát triển.
 
-Theo Nguyên lý 3 - Early Testing & Đường cong chi phí sửa lỗi, trong kỹ thuật phần mềm, chi phí sửa chữa một khiếm khuyết (Defect) tăng theo cấp số nhân qua từng giai đoạn của SDLC:
+**Nhiệm vụ 3: Xử lý bài toán Thiết kế (HLD/LLD), Kiểm thử đa tầng và Chiến lược Triển khai**
 
-- Nếu phát hiện sự không đồng nhất về kiểu dữ liệu mã nhân viên ngay ở giai đoạn Thiết kế hệ thống (trên bản vẽ ERD), việc sửa chữa chỉ tốn khoảng 5 phút chỉnh sửa trên giấy hoặc công cụ vẽ sơ đồ với chi phí gần như bằng không.
-- Khi để sai sót này lọt sang giai đoạn Lập trình và Tích hợp, việc sửa đổi một kiểu dữ liệu cốt lõi kéo theo việc phải sửa lại cấu trúc hàng chục bảng dữ liệu, viết lại toàn bộ câu lệnh truy vấn, sửa giao diện nhập liệu và kiểm thử lại từ đầu — làm chi phí thời gian và nhân lực tăng lên gấp hàng chục lần.
+1. Phân biệt HLD và LLD ở Mốc 3 và cách QA khai thác làm cơ sở kiểm thử ở Mốc 5
 
-#### Vai trò song hành của Kiểm thử (Testing) trong từng giai đoạn SDLC
+Bộ tài liệu thứ nhất — Thiết kế kiến trúc mức cao (HLD - High-Level Design):
 
-Nhiều người mới tìm hiểu về nghề kiểm thử thường lầm tưởng rằng: "Trong 6 giai đoạn của SDLC, Kiểm thử viên (Tester) chỉ làm việc duy nhất ở Giai đoạn 4 (Testing), còn 5 giai đoạn còn lại là việc của BA, Developer và DevOps."
+- Đặc điểm nhận diện: Mô tả bức tranh kiến trúc tổng thể ở tầm hệ thống, bao gồm sự phân tách thành các dịch vụ độc lập (Quản lý Trụ sạc, Tính cước Thời gian thực, Thanh toán, Thông báo), cơ chế kết nối qua hàng đợi tin nhắn (Message Broker) và nền tảng cơ sở dữ liệu chuỗi thời gian (Time-series Database).
+- Cách QA khai thác ở Mốc 5: Dùng làm cơ sở để thiết kế Kiểm thử tích hợp cấp hệ thống (kiểm tra luồng truyền tải dữ liệu xuyên suốt giữa các dịch vụ, cơ chế xử lý thử lại khi Message Broker tạm gián đoạn) và Kiểm thử phi chức năng (lập kịch bản kiểm thử tải 5.000 xe sạc đồng thời để đo sức chịu tải của Message Broker và Time-series Database; kiểm thử bảo mật trên các đường truyền giao tiếp giữa các dịch vụ).
 
-Yêu cầu: Dựa trên tư duy Kiểm thử sớm (Early Testing) và quy trình phát triển phần mềm hiện đại, bạn hãy chứng minh quan điểm trên là sai bằng cách điền đầy đủ các hoạt động cụ thể mà Kiểm thử viên (Tester) cần thực hiện tương ứng với từng giai đoạn trong 6 giai đoạn của SDLC (từ Giai đoạn 1: Phân tích yêu cầu đến Giai đoạn 6: Bảo trì).
+Bộ tài liệu thứ hai — Thiết kế chi tiết mức thấp (LLD - Low-Level Design):
 
----
+- Đặc điểm nhận diện: Đi sâu vào cấu trúc kỹ thuật chi tiết bên trong từng thành phần, bao gồm cấu trúc các bảng cơ sở dữ liệu phiên sạc, sơ đồ chuyển đổi 6 trạng thái của đầu sạc (`Available`, `Preparing`, `Charging`, `SuspendedEV`, `Finishing`, `Faulted`), định dạng chi tiết từng trường trong gói tin API và công thức làm tròn điện năng đến hai chữ số thập phân.
+- Cách QA khai thác ở Mốc 5: Dùng làm cơ sở để thiết kế Kiểm thử chuyển đổi trạng thái (State Transition Testing) bao phủ cả các bước chuyển trạng thái hợp lệ và không hợp lệ giữa 6 trạng thái đầu sạc; thiết kế Kiểm thử API kiểm tra định dạng trường dữ liệu và mã lỗi trả về; áp dụng Phân tích giá trị biên cho công thức làm tròn kWh; và thực hiện Grey-box Testing bằng cách truy vấn trực tiếp bảng dữ liệu phiên sạc để đối chiếu tính nhất quán sau mỗi giao dịch.
 
-::: info INFO
-Theo nguyên lý Kiểm thử sớm (Early Testing) và quy trình kiểm thử hiện đại (thường được minh họa qua mô hình chữ V — V-Model hoặc mô hình Agile), hoạt động kiểm thử không phải là một chốt chặn đơn độc ở cuối dự án mà diễn ra song hành với mọi giai đoạn phát triển. Sự tham gia sớm của kiểm thử viên giúp phát hiện lỗi ngay từ khi chúng mới hình thành ở dạng ý tưởng hoặc tài liệu (thông qua Static Testing) và rút ngắn thời gian chuẩn bị trước khi nhận bản dựng phần mềm.
-:::
+2. Phân loại các hoạt động kiểm thử ở Mốc 5 theo Cấp độ và Loại hình kiểm thử
 
-Bảng tổng hợp nhiệm vụ của Kiểm thử viên (Tester) xuyên suốt 6 giai đoạn SDLC:
-
-| Giai đoạn SDLC | Hoạt động cụ thể của Kiểm thử viên (Tester) | Mục tiêu chất lượng đạt được |
+| Hoạt động kiểm thử tại Mốc 5 | Cấp độ kiểm thử (Test Level) | Loại hình kiểm thử (Test Type) |
 | --- | --- | --- |
-| **1. Phân tích yêu cầu** *(Requirement Analysis)* | - Tham gia **Kiểm thử tĩnh (Static Testing)**: Đọc và phản biện tài liệu đặc tả yêu cầu (**SRS**) để tìm các điểm mơ hồ, thiếu sót, mâu thuẫn logic hoặc không thể kiểm thử được.<br>- Xác định các điều kiện kiểm thử mức cao (**High-level Test Conditions**) và bắt đầu lập **Kế hoạch kiểm thử (Test Plan)**. | Ngăn chặn lỗi nghiệp vụ ngay từ giai đoạn định hình ý tưởng trước khi tốn chi phí thiết kế và lập trình. |
-| **2. Thiết kế hệ thống** *(System Design)* | - Rà soát tài liệu thiết kế kiến trúc (**HLD/LLD**), sơ đồ cơ sở dữ liệu và bản vẽ giao diện (**UI/UX**) để đảm bảo thiết kế bám sát yêu cầu nghiệp vụ trong SRS.<br>- Phân tích và viết chi tiết các kịch bản kiểm thử (**Test Cases**), chuẩn bị dữ liệu kiểm thử (**Test Data**) và thiết kế kịch bản kiểm thử tích hợp. | Đảm bảo bản thiết kế kỹ thuật không bỏ sót luồng xử lý ngoại lệ và sẵn sàng bộ kịch bản kiểm thử trước khi có code. |
-| **3. Phát triển / Lập trình** *(Implementation)* | - Hoàn thiện bộ kịch bản kiểm thử chi tiết và xây dựng kịch bản kiểm thử tự động (**Automation Scripts**) nếu dự án áp dụng tự động hóa.<br>- Thiết lập và kiểm tra tính sẵn sàng của môi trường kiểm thử (**Test Environment Setup**).<br>- Hỗ trợ lập trình viên rà soát các ca kiểm thử đơn vị (Unit Test) dưới góc độ nghiệp vụ. | Rút ngắn thời gian chờ đợi; ngay khi lập trình viên bàn giao bản dựng (Build), Tester có thể thực thi kiểm thử ngay lập tức. |
-| **4. Kiểm thử** *(Testing)* | - Thực thi kiểm thử động (**Dynamic Testing**) trên các cấp độ: Kiểm thử tích hợp (Integration), Kiểm thử hệ thống (System) và hỗ trợ Kiểm thử chấp nhận (UAT).<br>- Ghi nhận báo cáo lỗi (**Bug Reports**), thực hiện kiểm thử xác nhận (**Confirmation Testing**) sau khi lập trình viên sửa lỗi và kiểm thử hồi quy (**Regression Testing**).<br>- Lập báo cáo đánh giá chất lượng sản phẩm (**Test Summary Report**). | Phát hiện tối đa các khiếm khuyết tồn đọng và cung cấp thông tin khách quan giúp Quản lý dự án quyết định thời điểm phát hành. |
-| **5. Triển khai** *(Deployment)* | - Thực hiện kiểm thử khói (**Smoke Testing**) và kiểm thử xác nhận nhanh (**Sanity Testing**) ngay trên môi trường vận hành thực tế (**Production**) sau khi hệ thống vừa được đưa lên.<br>- Đối chiếu lại tài liệu hướng dẫn sử dụng (**User Manual**) với phiên bản thực tế. | Đảm bảo quá trình chuyển đổi dữ liệu và cài đặt lên máy chủ thực tế diễn ra an toàn, các tính năng cốt lõi hoạt động ổn định. |
-| **6. Bảo trì** *(Maintenance)* | - Tái hiện và xác minh các sự cố do người dùng thực tế phản ánh trên môi trường Production.<br>- Kiểm thử các bản vá lỗi nóng (**Hotfixes**) và thực hiện **Kiểm thử hồi quy (Regression Testing)** mỗi khi hệ thống được nâng cấp, bổ sung tính năng mới hoặc thay đổi hạ tầng. | Đảm bảo các bản vá lỗi hoặc tính năng nâng cấp mới không làm hỏng các chức năng đang hoạt động ổn định của người dùng. |
+| Kiểm thử tích hợp API và giao thức giao tiếp hai chiều OCPP giữa trụ sạc với máy chủ | Integration Testing (Kiểm thử tích hợp) | Functional Testing (Chức năng — kiểm tra giao diện và trao đổi dữ liệu giữa các thành phần) |
+| Kiểm thử toàn luồng nghiệp vụ đầu-cuối (quét QR, sạc, rút súng giữa chừng, trừ tiền, xuất hóa đơn) | System Testing (Kiểm thử hệ thống) | Functional Testing (Chức năng — kiểm tra hành vi nghiệp vụ toàn hệ thống) |
+| Mô phỏng 5.000 xe sạc đồng thời vào khung giờ cao điểm 18:00 - 20:00 | System Testing (Kiểm thử hệ thống) | Non-functional Testing — Cụ thể là Performance / Load Testing (Kiểm thử hiệu năng / chịu tải) |
+| Kiểm tra cơ chế ngăn chặn giả mạo gói tin báo sai số kWh tiêu thụ | System Testing / Integration Testing | Non-functional Testing — Cụ thể là Security Testing (Kiểm thử bảo mật) |
+| Nhân viên vận hành trạm chạy thử nghiệm trực tiếp trên xe điện thật | Acceptance Testing — Cụ thể là UAT (Kiểm thử chấp nhận người dùng) | Functional Testing (kết hợp xác nhận tính sẵn sàng vận hành thực tế — Validation) |
+| Kiểm tra lại lỗi làm tròn lệch 500 VNĐ ở mốc giao giờ sau khi lập trình viên sửa | System Testing (hoặc cấp độ nơi lỗi phát sinh) | Confirmation Testing / Re-testing (Kiểm thử liên quan đến thay đổi) |
+| Chạy kiểm tra toàn bộ luồng tính tiền sau khi vá lỗi làm tròn 500 VNĐ | System Testing | Regression Testing (Kiểm thử hồi quy — Kiểm thử liên quan đến thay đổi) |
 
-#### Xác định giai đoạn phát sinh lỗi gốc rễ (Root Cause Phase)
+3. Quy trình triển khai an toàn cho mạng lưới 500 trạm sạc ở Mốc 6
 
-Trong giai đoạn Bảo trì (Maintenance) của một ứng dụng đặt vé xem phim trực tuyến, bộ phận Chăm sóc khách hàng tiếp nhận 3 phản ánh lỗi từ người dùng thực tế như sau:
+Lý do lựa chọn chiến lược triển khai theo từng đợt (Phased/Canary Rollout) thay vì triển khai đồng loạt (Big Bang):
+- Hệ thống VoltGrid kết nối phần mềm với hạ tầng vật lý phức tạp ngoài thực địa (ba nhà sản xuất trụ sạc khác nhau, điều kiện sóng viễn thông 4G và độ ổn định điện lưới khác nhau ở từng khu vực). Môi trường Staging với bộ giả lập và 2 trụ sạc mẫu không thể tái hiện 100% mọi biến động thực địa.
+- Nếu triển khai đồng loạt cho toàn bộ 500 trạm trong một đêm, chỉ một lỗi cấu hình đường truyền hoặc lỗi khóa chốt súng sạc sẽ ngay lập tức gây tê liệt toàn mạng lưới, làm hàng nghìn tài xế bị kẹt xe và khủng hoảng uy tín doanh nghiệp. Ngược lại, triển khai thí điểm trước tại 20 trạm nội thành có kỹ thuật viên túc trực giúp khoanh vùng phạm vi rủi ro (giảm thiểu tác động diện rộng), dễ dàng thu thập dữ liệu vận hành thực tế để tinh chỉnh trước khi mở rộng dần sang các cụm 100 trạm và toàn bộ 500 trạm.
 
-- Sự cố 1: Khách hàng đặt vé xem phim suất chiếu lúc 23:30 ngày 31/12, nhưng hệ thống lại in lên vé điện tử ngày chiếu là 01/01 của năm trước do lập trình viên xử lý sai hàm chuyển đổi năm dương lịch.
-- Sự cố 2: Khách hàng phàn nàn rằng quy trình chọn ghế ngồi hiện tại quá rắc rối: muốn đổi từ ghế thường sang ghế đôi thì phải hủy toàn bộ đơn hàng và đặt lại từ đầu, vì trong tài liệu đặc tả yêu cầu (SRS) ban đầu, BA đã quên không mô tả luồng chuyển đổi loại ghế trực tiếp trên sơ đồ rạp.
-- Sự cố 3: Khi rạp chiếu phim mở bán vé bom tấn vào tối thứ Sáu, trang web bị treo cứng không thể tải được sơ đồ rạp vì cơ sở dữ liệu ban đầu được thiết kế thiếu chỉ mục (Index) truy vấn và kiến trúc máy chủ không có cơ chế cân bằng tải (Load Balancing) cho lượng truy cập lớn.
+Bốn hạng mục trọng yếu trong bộ Production Smoke Test trên 20 trạm thí điểm:
+- Kiểm tra đồng bộ trạng thái trụ sạc và kết nối OCPP trực tiếp: Xác nhận cả trụ sạc chuẩn OCPP 1.6 và OCPP 2.0.1 tại 20 trạm đều duy trì kết nối ổn định với máy chủ Production và hiển thị đúng trạng thái `Available` trên bản đồ ứng dụng tài xế.
+- Thực hiện một phiên sạc thật ngắn trên xe điện: Quét mã QR trên trụ để khởi động sạc, quan sát chỉ số công suất và kWh cập nhật theo thời gian thực trên ứng dụng, bấm dừng sạc và xác nhận súng sạc mở khóa vật lý an toàn.
+- Xác minh luồng thanh toán thật và hóa đơn điện tử: Kiểm tra trừ tiền chính xác qua cổng thanh toán thực tế với đúng đơn giá khung giờ hiện hành, ghi nhận lịch sử phiên sạc và phát hành hóa đơn điện tử hợp lệ.
+- Kiểm tra khả năng giám sát và điều khiển khẩn cấp từ Cổng quản trị: Xác nhận nhân viên trung tâm điều hành theo dõi được thông số phiên sạc và thực hiện thành công lệnh dừng sạc khẩn cấp hoặc khởi động lại trụ từ xa.
 
-Yêu cầu:
+Điều kiện kích hoạt kế hoạch quay lui (Rollback Plan):
+- Phát sinh sự cố an toàn phần cứng hoặc vận hành nghiêm trọng: tỷ lệ phiên sạc bị kẹt chốt súng không mở khóa được hoặc lỗi mất điều khiển trụ sạc vượt ngưỡng an toàn (hoặc có bất kỳ ca kẹt xe hàng loạt nào không thể khắc phục từ xa).
+- Lỗi giao tiếp diện rộng: quá 5% số trụ thí điểm (hoặc toàn bộ nhóm trụ thuộc một hãng sản xuất cụ thể) mất kết nối OCPP không tự phục hồi được với máy chủ trung tâm.
+- Lỗi nghiêm trọng về tài chính và thanh toán: hệ thống tính sai cước điện năng hàng loạt, trừ tiền trùng lặp hoặc tỷ lệ giao dịch thanh toán thất bại tăng đột biến so với mức bình thường.
 
-1. Với mỗi sự cố trên (được phát hiện ở giai đoạn Bảo trì), bạn hãy truy vết ngược lại xem lỗi gốc rễ (Defect) đã được tạo ra ở giai đoạn nào trong SDLC?
-2. Qua bài tập này, bạn rút ra bài học gì về mối liên kết chất lượng giữa các giai đoạn trong vòng đời phát triển phần mềm?
+**Nhiệm vụ 4: Phân loại bốn hoạt động Bảo trì và thiết kế chiến lược kiểm thử bảo trì (Maintenance Testing)**
 
----
+1. Phân loại bốn đầu việc ở Mốc 7 theo chuẩn kỹ thuật phần mềm
 
-1. Mặc dù cả 3 sự cố đều chỉ được phát hiện muộn ở **Giai đoạn 6 (Bảo trì)** khi người dùng thực tế sử dụng, nhưng **khiếm khuyết gốc rễ (Defect)** của chúng lại được tạo ra ở các giai đoạn rất khác nhau trong vòng đời SDLC:
+| Đầu việc | Loại hình bảo trì tương ứng | Căn cứ phân loại |
+| --- | --- | --- |
+| Đầu việc 7A (Sửa gấp lỗi sụt điện 3 giây làm phần mềm kẹt trạng thái `Charging` và tính tiền sai) | Corrective Maintenance (Bảo trì khắc phục) | Nhằm khắc phục một khiếm khuyết vận hành thực tế (lỗi sản phẩm) được phát hiện sau khi hệ thống đã đi vào hoạt động trên môi trường Production. |
+| Đầu việc 7B (Cập nhật định dạng hóa đơn điện tử theo quy chuẩn pháp lý mới và tham số OCPP cho hãng xe điện mới) | Adaptive Maintenance (Bảo trì thích nghi) | Phần mềm cũ không bị lỗi chức năng nội tại, nhưng cần điều chỉnh để thích ứng với những thay đổi từ môi trường bên ngoài (quy định pháp luật mới và đối tác phần cứng/hệ sinh thái mới). |
+| Đầu việc 7C (Bổ sung tính năng đặt lịch giữ trụ trước 15 phút và bản đồ tiện ích xung quanh theo khảo sát tài xế) | Perfective Maintenance (Bảo trì hoàn thiện) | Nhằm mở rộng chức năng mới, cải tiến trải nghiệm người dùng và gia tăng giá trị kinh doanh dựa trên phản hồi từ thực tế sử dụng. |
+| Đầu việc 7D (Tái cấu trúc mã đồng bộ cước cũ và tối ưu chỉ mục cơ sở dữ liệu trước khi tăng lên 2.000 trạm) | Preventive Maintenance (Bảo trì phòng ngừa) | Chủ động cải thiện cấu trúc kỹ thuật bên trong (tối ưu hiệu năng và khả năng bảo trì) khi chưa xảy ra sự cố, nhằm ngăn ngừa nguy cơ nghẽn cổ chai trong tương lai khi quy mô tăng gấp bốn lần. |
 
-- **Sự cố 1 (In sai năm dương lịch 01/01 của năm trước vào đêm giao thừa):**
-  - **Giai đoạn phát sinh lỗi gốc rễ:** **Giai đoạn 3 — Phát triển/Lập trình (Implementation/Coding)**.
-  - **Giải thích:** Nghiệp vụ ngày tháng năm dương lịch là quy chuẩn hiển nhiên, không sai ở khâu phân tích yêu cầu hay thiết kế kiến trúc. Lỗi phát sinh do lập trình viên sử dụng sai thư viện hoặc viết sai thuật toán xử lý chuyển đổi năm khi lập trình hàm định dạng ngày tháng (ví dụ: dùng sai ký tự định dạng tuần theo năm `YYYY` thay vì năm dương lịch `yyyy`).
+2. Chiến lược Maintenance Testing cho Đầu việc 7A và Đầu việc 7D
 
-- **Sự cố 2 (Bắt buộc hủy cả đơn hàng khi muốn đổi từ ghế thường sang ghế đôi):**
-  - **Giai đoạn phát sinh lỗi gốc rễ:** **Giai đoạn 1 — Phân tích yêu cầu (Requirement Analysis)**.
-  - **Giải thích:** Chuyên viên phân tích nghiệp vụ (BA) đã thiếu sót trong việc khảo sát hành vi thực tế của khán giả xem phim, dẫn đến việc bỏ quên luồng nghiệp vụ chuyển đổi hạng ghế trong tài liệu đặc tả yêu cầu (**SRS**). Lập trình viên và kiểm thử viên sau đó chỉ làm theo đúng những gì được mô tả trong SRS nên không nhận ra sự bất tiện này (đây là một ví dụ điển hình của việc đạt Verification nhưng thiếu sót Validation).
+Theo giáo trình ISTQB Foundation Level, hai trụ cột của Maintenance Testing là: (1) kiểm thử phần thay đổi mới/vừa sửa và (2) thực hiện Phân tích tác động (Impact Analysis) để quyết định phạm vi Regression Testing lên phần còn lại của hệ thống. Do Đầu việc 7A và Đầu việc 7D có bản chất khác hẳn nhau, chiến lược kiểm thử cũng phải thiết kế tương ứng:
 
-- **Sự cố 3 (Trang web bị treo cứng khi mở bán vé bom tấn tối thứ Sáu):**
-  - **Giai đoạn phát sinh lỗi gốc rễ:** **Giai đoạn 2 — Thiết kế hệ thống (System Design)**.
-  - **Giải thích:** Việc thiếu chỉ mục truy vấn (Database Indexing) trong cấu trúc cơ sở dữ liệu và thiếu kiến trúc cân bằng tải (Load Balancing) trên hệ thống máy chủ là những sai sót thuộc về **kiến trúc kỹ thuật và thiết kế hạ tầng**. Những quyết định kỹ thuật này được định hình ngay tại giai đoạn Thiết kế hệ thống (HLD/LLD) trước khi lập trình viên bắt tay vào viết mã nguồn.
+Chiến lược kiểm thử cho Đầu việc 7A (Corrective Maintenance — Bản vá khẩn cấp)
 
-2. Qua quá trình truy vết ngược trên, có thể rút ra hai bài học cốt lõi trong quản lý chất lượng phần mềm:
+- Phân tích tác động (Impact Analysis): Tập trung phạm vi hẹp và sâu vào mô-đun quản lý trạng thái đầu sạc (`Charging`, `Faulted`, `SuspendedEV`, `Finishing`), cơ chế kiểm tra nhịp kết nối (Heartbeat/Timeout) của giao thức OCPP 1.6 và 2.0.1, và bộ đếm thời gian kết thúc phiên sạc của dịch vụ Tính cước.
+- Kiểm thử trọng tâm:
+- Thực hiện Confirmation Testing (Re-testing): tái hiện chính xác tình huống sụt nguồn điện lưới 3 giây rồi có điện lại trên cả trụ sạc giả lập và trụ sạc vật lý thật, xác minh phần mềm nhận diện đúng sự cố mất nguồn, chuyển trạng thái an toàn (không kẹt `Charging`), cho phép tài xế kết thúc phiên trên ứng dụng và chốt tiền đúng đến thời điểm mất điện.
+- Thực hiện Sanity Testing xung quanh các biến thể ngoại lệ lân cận: thử sụt nguồn trong khoảng thời gian ngắn hơn hoặc dài hơn (1 giây, 10 giây, 5 phút), sụt nguồn ở các trạng thái khác như đang `Preparing` hoặc `Finishing`, và xác minh hành vi đồng bộ với cả hai chuẩn OCPP.
+- Phạm vi Regression Testing: Thực hiện Targeted Regression Testing (hồi quy có mục tiêu) tập trung vào các luồng khởi động sạc, sạc bình thường đến 100%, rút súng sạc chủ động, tính phí chiếm chỗ và trừ tiền thanh toán, nhằm đảm bảo bản vá khẩn cấp không làm gián đoạn nhầm các phiên sạc đang hoạt động ổn định khi mạng chỉ dao động nhẹ.
 
-- **Tính kế thừa và lan truyền của lỗi (Defect Propagation):** Các giai đoạn trong SDLC có mối liên kết hữu cơ chặt chẽ; một khiếm khuyết được tạo ra ở giai đoạn đầu (như Phân tích yêu cầu hoặc Thiết kế hệ thống) sẽ tự động di truyền và phóng đại qua tất cả các giai đoạn phía sau nếu không có chốt chặn rà soát kịp thời.
-- **Sự cần thiết của kiểm thử toàn diện trên cả khía cạnh Chức năng và Phi chức năng:** Nếu quy trình SDLC chỉ tập trung kiểm tra các chức năng cơ bản (như đặt vé thành công ở Sự cố 1) mà bỏ qua việc rà soát tính đầy đủ của nghiệp vụ (Sự cố 2) và kiểm thử hiệu năng, chịu tải theo thiết kế kiến trúc (Sự cố 3), phần mềm vẫn có nguy cơ thất bại khi đưa vào vận hành thực tế.
+Chiến lược kiểm thử cho Đầu việc 7D (Preventive Maintenance — Tái cấu trúc mã và tối ưu cơ sở dữ liệu)
+
+- Phân tích tác động (Impact Analysis): Phạm vi tác động rất rộng trên toàn tầng lưu trữ dữ liệu và tầng đồng bộ cước — ảnh hưởng trực tiếp đến dịch vụ Tính cước Thời gian thực, Lịch sử phiên sạc trên ứng dụng tài xế, Cổng quản trị đối soát doanh thu và hệ thống báo cáo thống kê.
+- Kiểm thử trọng tâm:
+- Ưu tiên hàng đầu Non-functional Testing (Performance, Load và Stress Testing): xây dựng kịch bản mô phỏng quy mô mục tiêu 2.000 trạm sạc (gấp 4 lần tải hiện tại) kèm khối lượng bản ghi lịch sử cơ sở dữ liệu cực lớn để đo thời gian phản hồi truy vấn, mức tiêu thụ tài nguyên máy chủ và tốc độ ghi dữ liệu (đặc biệt lưu ý việc thêm chỉ mục cơ sở dữ liệu có thể giúp tăng tốc độ đọc nhưng lại làm chậm thao tác ghi đồng thời).
+- Kiểm tra tính toàn vẹn dữ liệu (Data Integrity & Migration Testing): xác minh quá trình đánh lại chỉ mục cơ sở dữ liệu không làm mất mát, sai lệch hay khóa cứng bảng dữ liệu lịch sử phiên sạc đang lưu trữ.
+- Phạm vi Regression Testing: Vì nguyên tắc cốt lõi của tái cấu trúc mã nguồn (Refactoring) là thay đổi cấu trúc bên trong nhưng phải giữ nguyên 100% hành vi nghiệp vụ bên ngoài, đội ngũ bắt buộc phải triển khai Full Regression Testing (hoặc hồi quy diện rộng trên toàn bộ các phân hệ liên quan đến phiên sạc, tính cước và đối soát), ưu tiên kết hợp tối đa bộ kiểm thử hồi quy tự động (API và UI) để phát hiện sớm mọi sai lệch âm thầm về công thức tính tiền hay đồng bộ dữ liệu trước khi triển khai chính thức.
 
 ### Common Software Development Models
 
