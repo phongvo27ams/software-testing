@@ -412,1252 +412,345 @@ Trong giai đoạn phân tích yêu cầu và tinh chỉnh backlog (Backlog Refi
 
 ## Black-box Testing Techniques
 
-### Boundary Value Analysis
-
-#### Room Booking Validation
-
-Hệ thống đặt phòng của một trường đại học cho phép người dùng đăng ký đặt phòng bằng cách nhập các dữ liệu sau:
-
-| Data field | Description | Valid range |
-| --- | --- | --- |
-| `Duration` | Thời gian sử dụng phòng tính bằng phút | 30 <= `Duration` <= 180 |
-| `Number of Students` | Số lượng sinh viên tham gia | 1 <= `Number of Students` <= 50 |
-
-Hệ thống áp dụng các quy tắc kiểm tra tính hợp lệ (validation rules) sau:
-- Nếu `Duration` nhỏ hơn 30 hoặc lớn hơn 180, yêu cầu phải bị từ chối và hiển thị thông báo lỗi.
-- Nếu `Number of Students` nhỏ hơn 1 hoặc lớn hơn 50, yêu cầu phải bị từ chối và hiển thị thông báo lỗi.
-- Yêu cầu đặt phòng chỉ được chấp nhận khi cả hai trường dữ liệu đều nằm trong phạm vi hợp lệ của chúng.
-
-Giả định các giá trị danh nghĩa (nominal values) như sau:
-- Giá trị danh nghĩa của `Duration` là 90 phút.
-- Giá trị danh nghĩa của `Number of Students` là 25 sinh viên.
-
-Sử dụng Boundary Value Analysis (BVA), hãy thiết kế các tập test case cho hệ thống trên bằng cách áp dụng lần lượt bốn phương pháp sau: Normal BVA, Robust BVA, Worst-case BVA, và Robust Worst-case BVA. Đối với mỗi phương pháp, hãy giải thích cách tính số lượng test case được tạo ra, xác định các giá trị kiểm thử (test values) được chọn cho mỗi biến, và trình bày các test case dưới dạng bảng.
-
-Giả định cả hai trường `Duration` và `Number of Students` đều là số nguyên. Hệ thống không chấp nhận giá trị thập phân, ký tự hoặc dữ liệu không đúng định dạng. Các test case trong bài tập tập trung vào kiểm thử ranh giới của miền giá trị số nguyên.
-
----
-
-Để thiết kế BVA test set, trước tiên ta cần xác định các phạm vi hợp lệ, giá trị danh nghĩa, và sau đó sinh ra các giá trị biên cho từng biến đầu vào. Có 2 biến đầu vào:
-
-| Variable | Valid range | Nominal value |
-| --- | --- | --- |
-| `Duration` | 30 -> 180 | 90 |
-| `Number of Students` | 1 -> 50 | 25 |
-
-Hệ thống chấp nhận việc đặt phòng khi cả `Duration` và `Number of Students` đều hợp lệ. Nếu một hoặc cả hai biến không hợp lệ, hệ thống sẽ hiển thị lỗi tương ứng.
-
-Đối với Normal BVA, ta chọn các giá trị biên và các giá trị ngay bên trong biên, sau đó thay đổi từng biến một trong khi giữ nguyên các biến khác ở giá trị danh nghĩa. Nghĩa là kiểm tra các giá trị biên hợp lệ và các giá trị cận biên hợp lệ, chỉ thay đổi một biến tại một thời điểm trong khi giữ biến còn lại ở giá trị danh nghĩa.
-
-Đối với mỗi biến, ta chọn 5 giá trị:
-
-| Variable | Normal BVA values |
-| --- | --- |
-| `Duration` | 30, 31, 90, 179, 180 |
-| `Number of Students` | 1, 2, 25, 49, 50 |
-
-Số lượng test case là:
-
-$$
-4n + 1 = 4 \times 2 + 1 = 9\ \text{test cases}
-$$
-
-Thiết kế bảng test case:
-
-| Test case | `Duration` | `Number of Students` | Expected result |
-| --- | --- | --- | --- |
-| TC-001 | 90 | 25 | Accept booking |
-| TC-002 | 30 | 25 | Accept booking |
-| TC-003 | 31 | 25 | Accept booking |
-| TC-004 | 179 | 25 | Accept booking |
-| TC-005 | 180 | 25 | Accept booking |
-| TC-006 | 90 | 1 | Accept booking |
-| TC-007 | 90 | 2 | Accept booking |
-| TC-008 | 90 | 49 | Accept booking |
-| TC-009 | 90 | 50 | Accept booking |
-
-Đối với Robust BVA, ta thêm các giá trị ngay bên ngoài mỗi biên hợp lệ để có thể kiểm thử cả các trường hợp biên hợp lệ và không hợp lệ. Đối với mỗi biến, ta chọn 7 giá trị:
-
-| Variable | Robust BVA values |
-| --- | --- |
-| `Duration` | 29, 30, 31, 90, 179, 180, 181 |
-| `Number of Students` | 0, 1, 2, 25, 49, 50, 51 |
-
-Số lượng test case là:
-
-$$
-6n + 1 = 6 \times 2 + 1 = 13\ \text{test cases}
-$$
-
-Thiết kế bảng test case:
-
-| Test case | `Duration` | `Number of Students` | Expected result |
-| --- | --- | --- | --- |
-| TC-001 | 90 | 25 | Accept booking |
-| TC-002 | 29 | 25 | Error: invalid `Duration` |
-| TC-003 | 30 | 25 | Accept booking |
-| TC-004 | 31 | 25 | Accept booking |
-| TC-005 | 179 | 25 | Accept booking |
-| TC-006 | 180 | 25 | Accept booking |
-| TC-007 | 181 | 25 | Error: invalid `Duration` |
-| TC-008 | 90 | 0 | Error: invalid `Number of Students` |
-| TC-009 | 90 | 1 | Accept booking |
-| TC-010 | 90 | 2 | Accept booking |
-| TC-011 | 90 | 49 | Accept booking |
-| TC-012 | 90 | 50 | Accept booking |
-| TC-013 | 90 | 51 | Error: invalid `Number of Students` |
-
-Đối với Worst-case BVA, ta sử dụng các giá trị biên hợp lệ giống như Normal BVA, nhưng kiểm thử tất cả các kết hợp giữa các biến bằng cách lấy tích Cartesian của các giá trị biên hợp lệ.
-
-| Variable | Worst-case BVA values |
-| --- | --- |
-| `Duration` | 30, 31, 90, 179, 180 |
-| `Number of Students` | 1, 2, 25, 49, 50 |
-
-Số lượng test case là:
-
-$$
-5^n = 5^2 = 25\ \text{test cases}
-$$
-
-Thiết kế bảng test case:
-
-| Test case | `Duration` | `Number of Students` | Expected result |
-| --- | --- | --- | --- |
-| TC-001 | 30 | 1 | Accept booking |
-| TC-002 | 30 | 2 | Accept booking |
-| TC-003 | 30 | 25 | Accept booking |
-| TC-004 | 30 | 49 | Accept booking |
-| TC-005 | 30 | 50 | Accept booking |
-| TC-006 | 31 | 1 | Accept booking |
-| TC-007 | 31 | 2 | Accept booking |
-| TC-008 | 31 | 25 | Accept booking |
-| TC-009 | 31 | 49 | Accept booking |
-| TC-010 | 31 | 50 | Accept booking |
-| TC-011 | 90 | 1 | Accept booking |
-| TC-012 | 90 | 2 | Accept booking |
-| TC-013 | 90 | 25 | Accept booking |
-| TC-014 | 90 | 49 | Accept booking |
-| TC-015 | 90 | 50 | Accept booking |
-| TC-016 | 179 | 1 | Accept booking |
-| TC-017 | 179 | 2 | Accept booking |
-| TC-018 | 179 | 25 | Accept booking |
-| TC-019 | 179 | 49 | Accept booking |
-| TC-020 | 179 | 50 | Accept booking |
-| TC-021 | 180 | 1 | Accept booking |
-| TC-022 | 180 | 2 | Accept booking |
-| TC-023 | 180 | 25 | Accept booking |
-| TC-024 | 180 | 49 | Accept booking |
-| TC-025 | 180 | 50 | Accept booking |
-
-Đối với Robust Worst-case BVA, ta sử dụng cả giá trị hợp lệ và không hợp lệ gần biên, và kiểm thử tất cả các kết hợp bằng cách lấy tích Cartesian của các giá trị biên, cận biên và ngoài phạm vi.
-
-| Variable | Robust Worst-case BVA values |
-| --- | --- |
-| `Duration` | 29, 30, 31, 90, 179, 180, 181 |
-| `Number of Students` | 0, 1, 2, 25, 49, 50, 51 |
-
-Số lượng test case là:
-
-$$
-7^n = 7^2 = 49\ \text{test cases}
-$$
-
-Thiết kế bảng test case:
-
-| Test case | `Duration` | `Number of Students` | Expected result |
-| --- | --- | --- | --- |
-| TC-001 | 29 | 0 | Error: invalid `Duration` and `Number of Students` |
-| TC-002 | 29 | 1 | Error: invalid `Duration` |
-| TC-003 | 29 | 2 | Error: invalid `Duration` |
-| TC-004 | 29 | 25 | Error: invalid `Duration` |
-| TC-005 | 29 | 49 | Error: invalid `Duration` |
-| TC-006 | 29 | 50 | Error: invalid `Duration` |
-| TC-007 | 29 | 51 | Error: invalid `Duration` and `Number of Students` |
-| TC-008 | 30 | 0 | Error: invalid `Number of Students` |
-| TC-009 | 30 | 1 | Accept booking |
-| TC-010 | 30 | 2 | Accept booking |
-| TC-011 | 30 | 25 | Accept booking |
-| TC-012 | 30 | 49 | Accept booking |
-| TC-013 | 30 | 50 | Accept booking |
-| TC-014 | 30 | 51 | Error: invalid `Number of Students` |
-| TC-015 | 31 | 0 | Error: invalid `Number of Students` |
-| TC-016 | 31 | 1 | Accept booking |
-| TC-017 | 31 | 2 | Accept booking |
-| TC-018 | 31 | 25 | Accept booking |
-| TC-019 | 31 | 49 | Accept booking |
-| TC-020 | 31 | 50 | Accept booking |
-| TC-021 | 31 | 51 | Error: invalid `Number of Students` |
-| TC-022 | 90 | 0 | Error: invalid `Number of Students` |
-| TC-023 | 90 | 1 | Accept booking |
-| TC-024 | 90 | 2 | Accept booking |
-| TC-025 | 90 | 25 | Accept booking |
-| TC-026 | 90 | 49 | Accept booking |
-| TC-027 | 90 | 50 | Accept booking |
-| TC-028 | 90 | 51 | Error: invalid `Number of Students` |
-| TC-029 | 179 | 0 | Error: invalid `Number of Students` |
-| TC-030 | 179 | 1 | Accept booking |
-| TC-031 | 179 | 2 | Accept booking |
-| TC-032 | 179 | 25 | Accept booking |
-| TC-033 | 179 | 49 | Accept booking |
-| TC-034 | 179 | 50 | Accept booking |
-| TC-035 | 179 | 51 | Error: invalid `Number of Students` |
-| TC-036 | 180 | 0 | Error: invalid `Number of Students` |
-| TC-037 | 180 | 1 | Accept booking |
-| TC-038 | 180 | 2 | Accept booking |
-| TC-039 | 180 | 25 | Accept booking |
-| TC-040 | 180 | 49 | Accept booking |
-| TC-041 | 180 | 50 | Accept booking |
-| TC-042 | 180 | 51 | Error: invalid `Number of Students` |
-| TC-043 | 181 | 0 | Error: invalid `Duration` and `Number of Students` |
-| TC-044 | 181 | 1 | Error: invalid `Duration` |
-| TC-045 | 181 | 2 | Error: invalid `Duration` |
-| TC-046 | 181 | 25 | Error: invalid `Duration` |
-| TC-047 | 181 | 49 | Error: invalid `Duration` |
-| TC-048 | 181 | 50 | Error: invalid `Duration` |
-| TC-049 | 181 | 51 | Error: invalid `Duration` and `Number of Students` |
-
-Với giả định hai trường dữ liệu được kiểm tra độc lập và mục tiêu chủ yếu là phát hiện lỗi validation tại các giá trị biên, Robust BVA là lựa chọn hiệu quả về số lượng test case và phạm vi kiểm thử. Tuy nhiên, kỹ thuật này không bảo đảm phát hiện các lỗi phát sinh từ tương tác giữa nhiều đầu vào.
-
-Nếu chỉ dùng Normal BVA, ta không kiểm tra dữ liệu ngoài biên như 29, 181, 0, 51, nên chưa đủ tốt cho validation. Nếu dùng Worst-case BVA, ta có 25 test case, nhưng vẫn không kiểm tra invalid. Nếu dùng Robust Worst-case BVA, ta có 49 test case. Độ phủ cao nhất, nhưng khá tốn công và nhiều trường hợp có thể dư thừa nếu `Duration` và Students được validate độc lập.
-
-Vì vậy, với giả định hai trường được validation độc lập, Robust BVA là lựa chọn cân bằng nhất: chỉ cần 13 test case nhưng vẫn kiểm tra được cả biên hợp lệ và biên không hợp lệ. Đây là kỹ thuật vừa đủ mạnh để bắt lỗi validation ở biên, vừa không làm số lượng test case tăng quá nhiều. Nếu hai trường có ràng buộc tương tác, cần bổ sung các tổ hợp liên quan hoặc dùng Worst-case/Robust Worst-case.
-
-#### Seminar Registration System
-
-Hệ thống đăng ký hội thảo học thuật của một trường đại học cho phép người dùng nhập các thông tin sau:
-
-| Data field | Description | Valid range |
-| --- | --- | --- |
-| `Age` | Tuổi của người tham gia | 18 <= `Age` <= 65 |
-| `Experience` | Số năm kinh nghiệm nghiên cứu | 0 <= `Experience` <= 40 |
-| `Registration Days Before Event` | Số ngày người dùng đăng ký trước ngày diễn ra hội thảo | 1 <= `Registration Days Before Event` <= 180 |
-| `Number of Workshops` | Số lượng workshop người dùng muốn tham dự | 1 <= `Number of Workshops` <= 10 |
-
-Hệ thống áp dụng các quy tắc validation sau:
-- Nếu `Age` nhỏ hơn 18 hoặc lớn hơn 65, việc đăng ký phải bị từ chối và hiển thị thông báo lỗi.
-- Nếu `Experience` nhỏ hơn 0 hoặc lớn hơn 40, việc đăng ký phải bị từ chối và hiển thị thông báo lỗi.
-- Nếu `Registration Days Before Event` nhỏ hơn 1 hoặc lớn hơn 180, việc đăng ký phải bị từ chối và hiển thị thông báo lỗi.
-- Nếu `Number of Workshops` nhỏ hơn 1 hoặc lớn hơn 10, việc đăng ký phải bị từ chối và hiển thị thông báo lỗi.
-- Việc đăng ký chỉ được chấp nhận khi tất cả các trường dữ liệu đều nằm trong phạm vi hợp lệ của chúng.
-
-Giả định các giá trị nominal như sau:
-- `Age` = 30
-- `Experience` = 10
-- `Registration Days Before Event` = 90
-- `Number of Workshops` = 5
-
-Sử dụng Boundary Value Analysis (BVA), hãy thiết kế các tập test case cho hệ thống trên bằng cách áp dụng lần lượt bốn phương pháp sau: Normal BVA, Robust BVA, Worst-case BVA, và Robust Worst-case BVA. Đối với mỗi phương pháp:
-- Giải thích cách tính số lượng test case được tạo ra.
-- Xác định các giá trị kiểm thử được chọn cho mỗi biến.
-- Trình bày các test case dưới dạng bảng.
-- Đối với Worst-case BVA và Robust Worst-case BVA, chỉ trình bày một vài test case đại diện.
-
----
-
-Để thiết kế các tập test case BVA, trước ta cần xác định các phạm vi hợp lệ, các giá trị nominal, và các giá trị biên cho từng biến đầu vào. Có 4 biến đầu vào:
-
-| Variable | Valid range | Nominal value |
-| --- | --- | --- |
-| `Age` | 18 -> 65 | 30 |
-| `Experience` | 0 -> 40 | 10 |
-| `Registration Days Before Event` | 1 -> 180 | 90 |
-| `Number of Workshops` | 1 -> 10 | 5 |
-
-Hệ thống chỉ chấp nhận đăng ký khi tất cả các biến đều hợp lệ. Nếu một hoặc nhiều biến không hợp lệ, hệ thống sẽ hiển thị lỗi tương ứng.
-
-Đối với Normal BVA, ta kiểm tra các giá trị biên hợp lệ và các giá trị hợp lệ cận biên. Chỉ có một biến được thay đổi tại một thời điểm trong khi các biến khác giữ nguyên ở giá trị nominal.
-
-Đối với mỗi biến, ta chọn 5 giá trị:
-
-| Variable | Normal BVA values |
-| --- | --- |
-| `Age` | 18, 19, 30, 64, 65 |
-| `Experience` | 0, 1, 10, 39, 40 |
-| `Registration Days Before Event` | 1, 2, 90, 179, 180 |
-| `Number of Workshops` | 1, 2, 5, 9, 10 |
-
-Số lượng test case là:
-
-$$
-4n + 1 = 4 \times 4 + 1 = 17\ \text{test cases}
-$$
-
-Thiết kế test case:
-
-| Test case | `Age` | `Experience` | `Registration Days Before Event` | Workshops | Expected result |
-| --- | --- | --- | --- | --- | --- |
-| TC-001 | 30 | 10 | 90 | 5 | Accept registration |
-| TC-002 | 18 | 10 | 90 | 5 | Accept registration |
-| TC-003 | 19 | 10 | 90 | 5 | Accept registration |
-| TC-004 | 64 | 10 | 90 | 5 | Accept registration |
-| TC-005 | 65 | 10 | 90 | 5 | Accept registration |
-| TC-006 | 30 | 0 | 90 | 5 | Accept registration |
-| TC-007 | 30 | 1 | 90 | 5 | Accept registration |
-| TC-008 | 30 | 39 | 90 | 5 | Accept registration |
-| TC-009 | 30 | 40 | 90 | 5 | Accept registration |
-| TC-010 | 30 | 10 | 1 | 5 | Accept registration |
-| TC-011 | 30 | 10 | 2 | 5 | Accept registration |
-| TC-012 | 30 | 10 | 179 | 5 | Accept registration |
-| TC-013 | 30 | 10 | 180 | 5 | Accept registration |
-| TC-014 | 30 | 10 | 90 | 1 | Accept registration |
-| TC-015 | 30 | 10 | 90 | 2 | Accept registration |
-| TC-016 | 30 | 10 | 90 | 9 | Accept registration |
-| TC-017 | 30 | 10 | 90 | 10 | Accept registration |
-
-Đối với Robust BVA, ta kiểm tra cả giá trị hợp lệ và giá trị không hợp lệ ngay bên ngoài các đường biên. Chỉ có một biến được thay đổi tại một thời điểm trong khi các biến khác giữ nguyên ở giá trị nominal.
-
-Đối với mỗi biến, ta chọn 7 giá trị:
-
-| Variable | Robust BVA values |
-| --- | --- |
-| `Age` | 17, 18, 19, 30, 64, 65, 66 |
-| `Experience` | -1, 0, 1, 10, 39, 40, 41 |
-| `Registration Days Before Event` | 0, 1, 2, 90, 179, 180, 181 |
-| `Number of Workshops` | 0, 1, 2, 5, 9, 10, 11 |
-
-Số lượng test case là:
-
-$$
-6n + 1 = 6 \times 4 + 1 = 25\ \text{test cases}
-$$
-
-Thiết kế test case:
-
-| Test case | `Age` | `Experience` | `Registration Days Before Event` | Workshops | Expected result |
-| --- | --- | --- | --- | --- | --- |
-| TC-001 | 30 | 10 | 90 | 5 | Accept registration |
-| TC-002 | 17 | 10 | 90 | 5 | Error: invalid `Age` |
-| TC-003 | 18 | 10 | 90 | 5 | Accept registration |
-| TC-004 | 19 | 10 | 90 | 5 | Accept registration |
-| TC-005 | 64 | 10 | 90 | 5 | Accept registration |
-| TC-006 | 65 | 10 | 90 | 5 | Accept registration |
-| TC-007 | 66 | 10 | 90 | 5 | Error: invalid `Age` |
-| TC-008 | 30 | -1 | 90 | 5 | Error: invalid `Experience` |
-| TC-009 | 30 | 0 | 90 | 5 | Accept registration |
-| TC-010 | 30 | 1 | 90 | 5 | Accept registration |
-| TC-011 | 30 | 39 | 90 | 5 | Accept registration |
-| TC-012 | 30 | 40 | 90 | 5 | Accept registration |
-| TC-013 | 30 | 41 | 90 | 5 | Error: invalid `Experience` |
-| TC-014 | 30 | 10 | 0 | 5 | Error: invalid `Registration Days Before Event` |
-| TC-015 | 30 | 10 | 1 | 5 | Accept registration |
-| TC-016 | 30 | 10 | 2 | 5 | Accept registration |
-| TC-017 | 30 | 10 | 179 | 5 | Accept registration |
-| TC-018 | 30 | 10 | 180 | 5 | Accept registration |
-| TC-019 | 30 | 10 | 181 | 5 | Error: invalid `Registration Days Before Event` |
-| TC-020 | 30 | 10 | 90 | 0 | Error: invalid `Number of Workshops` |
-| TC-021 | 30 | 10 | 90 | 1 | Accept registration |
-| TC-022 | 30 | 10 | 90 | 2 | Accept registration |
-| TC-023 | 30 | 10 | 90 | 9 | Accept registration |
-| TC-024 | 30 | 10 | 90 | 10 | Accept registration |
-| TC-025 | 30 | 10 | 90 | 11 | Error: invalid `Number of Workshops` |
-
-Đối với Worst-case BVA, ta sử dụng các giá trị biên hợp lệ tương tự như Normal BVA, nhưng kiểm thử tất cả các kết hợp giữa các biến bằng cách lấy tích Cartesian của các giá trị biên hợp lệ.
-
-Đối với mỗi biến, ta chọn 5 giá trị:
-
-| Variable | Worst-case BVA values |
-| --- | --- |
-| `Age` | 18, 19, 30, 64, 65 |
-| `Experience` | 0, 1, 10, 39, 40 |
-| `Registration Days Before Event` | 1, 2, 90, 179, 180 |
-| `Number of Workshops` | 1, 2, 5, 9, 10 |
-
-Số lượng test case là:
-
-$$
-5^n = 5^4 = 625\ \text{test cases}
-$$
-
-Thiết kế test case:
-
-| Test case | `Age` | `Experience` | `Registration Days Before Event` | Workshops | Expected result |
-| --- | --- | --- | --- | --- | --- |
-| TC-001 | 18 | 0 | 1 | 1 | Accept registration |
-| TC-002 | 19 | 0 | 1 | 1 | Accept registration |
-| TC-003 | 30 | 0 | 1 | 1 | Accept registration |
-| TC-004 | 64 | 0 | 1 | 1 | Accept registration |
-| TC-005 | 65 | 0 | 1 | 1 | Accept registration |
-| ... | ... | ... | ... | ... | ... |
-| TC-625 | 65 | 40 | 180 | 10 | Accept registration |
-
-Đối với Robust Worst-case BVA, ta sử dụng cả giá trị hợp lệ và không hợp lệ gần các đường biên, đồng thời kiểm thử tất cả các kết hợp giữa các biến.
-
-Đối với mỗi biến, ta chọn 7 giá trị:
-
-| Variable | Robust Worst-case BVA values |
-| --- | --- |
-| `Age` | 17, 18, 19, 30, 64, 65, 66 |
-| `Experience` | -1, 0, 1, 10, 39, 40, 41 |
-| `Registration Days Before Event` | 0, 1, 2, 90, 179, 180, 181 |
-| `Number of Workshops` | 0, 1, 2, 5, 9, 10, 11 |
-
-Số lượng test case là:
-
-$$
-7^n = 7^4 = 2401\ \text{test cases}
-$$
-
-Thiết kế test case:
-
-| Test case | `Age` | `Experience` | `Registration Days Before Event` | Workshops | Expected result |
-| --- | --- | --- | --- | --- | --- |
-| TC-001 | 17 | 0 | 1 | 1 | Error: invalid `Age` |
-| TC-002 | 18 | 0 | 1 | 1 | Accept registration |
-| TC-003 | 19 | 0 | 1 | 1 | Accept registration |
-| TC-004 | 30 | 0 | 1 | 1 | Accept registration |
-| TC-005 | 64 | 0 | 1 | 1 | Accept registration |
-| TC-006 | 65 | 0 | 1 | 1 | Accept registration |
-| TC-007 | 66 | 0 | 1 | 1 | Error: invalid `Age` |
-| ... | ... | ... | ... | ... | ... |
-| TC-2401 | 66 | 41 | 181 | 11 | Error: invalid `Age`, `Experience`, `Registration Days Before Event`, `Number of Workshops` |
-
 ### Equivalence Partitioning
 
-#### Movie Ticket Booking
+**Equivalence Partitioning (EP)** là một kỹ thuật thiết kế kiểm thử hộp đen (Black-box Testing Technique) dựa trên đặc tả yêu cầu. Kỹ thuật này chia miền dữ liệu của đối tượng kiểm thử thành các tập con gọi là các **phân vùng tương đương** (Equivalence Partitions) sao cho mọi giá trị nằm trong cùng một phân vùng đều được kỳ vọng sẽ được hệ thống xử lý theo cùng một cách.
 
-Một hệ thống đặt vé xem phim cho phép khách hàng đặt vé bằng cách nhập hai thông tin:
+Kỹ thuật này ra đời nhằm giải quyết trực tiếp một trong bảy nguyên lý kiểm thử cơ bản: **kiểm thử vét cạn là bất khả thi**. Thay vì phải kiểm tra hàng triệu giá trị đầu vào khác nhau, kiểm thử viên chỉ cần chọn ít nhất một giá trị đại diện cho mỗi phân vùng để thực thi.
 
-| Data field | Description | Valid range |
+Giả thuyết cốt lõi của ECP phát biểu rằng: nếu một giá trị đại diện trong phân vùng phát hiện ra một khiếm khuyết, thì các giá trị khác trong cùng phân vùng đó cũng có xác suất cao phát hiện ra khiếm khuyết tương tự; ngược lại, nếu giá trị đại diện đó đạt yêu cầu (Pass), thì các giá trị còn lại trong cùng phân vùng cũng được kỳ vọng sẽ đạt yêu cầu.
+
+Về mặt lý thuyết tập hợp, việc chia miền dữ liệu thành các phân vùng tương đương phải tuân thủ hai nguyên tắc:
+
+1. Tính rời nhau (Disjoint): Các phân vùng không được giao nhau; một giá trị cụ thể chỉ thuộc về duy nhất một phân vùng.
+2. Tính bao phủ toàn diện (Completeness): Hợp của tất cả các phân vùng (cả hợp lệ và không hợp lệ) phải phủ kín toàn bộ miền giá trị có thể xảy ra của biến dữ liệu.
+
+Trong quá trình phân tích đặc tả, kiểm thử viên luôn phải chia miền dữ liệu thành hai nhóm phân vùng cơ bản:
+
+- **Phân vùng hợp lệ (Valid Equivalence Partition):** Chứa các giá trị mà hệ thống chấp nhận và xử lý đúng theo luồng nghiệp vụ thông thường được mô tả trong tài liệu đặc tả.
+- **Phân vùng không hợp lệ (Invalid Equivalence Partition):** Chứa các giá trị nằm ngoài quy định, bị hệ thống từ chối, bỏ qua hoặc kích hoạt luồng xử lý ngoại lệ và thông báo lỗi (ví dụ: giá trị vượt ngưỡng, dưới ngưỡng, sai kiểu dữ liệu, sai định dạng, giá trị rỗng).
+
+ECP không chỉ áp dụng cho dữ liệu đầu vào (Inputs), mà còn có thể áp dụng cho dữ liệu đầu ra (Outputs), giá trị nội bộ của hệ thống, các mốc thời gian và các tham số giao diện (API).
+
+Cách xác định phân vùng cho các dạng dữ liệu phổ biến:
+
+- Đối với một khoảng giá trị liên tục (ví dụ: số nguyên từ $a$ đến $b$): Thường chia thành 1 phân vùng hợp lệ $[a, b]$ và ít nhất 2 phân vùng không hợp lệ là $(-\infty, a)$ và $(b, +\infty)$, bên cạnh các phân vùng không hợp lệ về kiểu dữ liệu (số thập phân, chữ cái, ký tự đặc biệt, rỗng).
+- Đối với một tập hợp giá trị rời rạc (ví dụ: loại tài khoản gồm Thường, Bạc, Vàng): Nếu mỗi giá trị dẫn đến một hành vi xử lý khác nhau của hệ thống, mỗi giá trị đó là một phân vùng hợp lệ riêng biệt; ngoài ra cần có phân vùng không hợp lệ cho các giá trị không nằm trong tập hợp quy định.
+- Đối với điều kiện đúng/sai (Boolean): Chia thành 2 phân vùng (giá trị Đúng và giá trị Sai).
+
+Độ bao phủ của kỹ thuật phân vùng tương đương (**Equivalence Partitioning Coverage**) được đo bằng tỷ lệ phần trăm số phân vùng đã được thực thi bởi ít nhất một kịch bản kiểm thử trên tổng số phân vùng đã xác định:
+
+$$\text{Độ bao phủ EP (\%)} = \frac{\text{Số phân vùng tương đương đã được kiểm thử}}{\text{Tổng số phân vùng tương đương đã xác định}} \times 100\%$$
+
+Để đạt độ bao phủ 100%, mỗi phân vùng hợp lệ và không hợp lệ đều phải xuất hiện trong ít nhất một kịch bản kiểm thử.
+
+Khi đối tượng kiểm thử chỉ có một biến đầu vào duy nhất, việc áp dụng ECP khá đơn giản. Tuy nhiên, các hệ thống phần mềm ngoài thực tế hầu như luôn tiếp nhận đồng thời nhiều biến đầu vào ($x_1, x_2, \dots, x_n$). Để giải quyết bài toán kết hợp nhiều biến một cách khoa học, lý thuyết kiểm thử mở rộng ECP thành **bốn biến thể kinh điển**, được phân loại dựa trên hai trục tư duy:
+
+- Trục thứ nhất phân biệt giữa **Normal** (Chuẩn — chỉ kiểm thử các phân vùng hợp lệ) và **Robust** (Vững mạnh/Bền — kiểm thử cả phân vùng hợp lệ lẫn phân vùng không hợp lệ).
+- Trục thứ hai phân biệt giữa **Weak** (Yếu — dựa trên giả định lỗi đơn **Single Fault Assumption**, cho rằng sự cố hiếm khi do hai yếu tố cùng lúc gây ra) và **Strong** (Mạnh — dựa trên giả định đa lỗi **Multiple Fault Assumption**, cho rằng sự cố có thể phát sinh từ sự tương tác đồng thời của nhiều yếu tố).
+
+Giả sử hệ thống có $n$ biến đầu vào; biến thứ $i$ có $V_i$ phân vùng hợp lệ và $I_i$ phân vùng không hợp lệ. Dưới đây là chi tiết của bốn biến thể:
+
+#### Weak Normal EP
+
+- Bản chất: Chỉ tập trung vào các phân vùng hợp lệ của các biến đầu vào.
+- Cách thiết kế: Ghép các giá trị đại diện hợp lệ của các biến lại với nhau sao cho mỗi phân vùng hợp lệ của từng biến xuất hiện **ít nhất một lần** trong tập kịch bản kiểm thử.
+- Công thức số lượng kịch bản tối thiểu: Bằng số phân vùng hợp lệ của biến có nhiều phân vùng hợp lệ nhất.
+
+$$N_{\text{Weak Normal}} = \max(V_1, V_2, \dots, V_n)$$
+
+- Đánh giá: Số lượng kịch bản rất gọn nhẹ, tiết kiệm thời gian thực thi. Tuy nhiên, biến thể này có hai nhược điểm lớn: bỏ qua hoàn toàn việc kiểm tra xử lý lỗi (dữ liệu không hợp lệ) và dễ bỏ sót các lỗi phát sinh do sự tương tác giữa một cặp phân vùng hợp lệ cụ thể.
+
+#### Weak Robust EP
+
+- Bản chất: Mở rộng trực tiếp từ Weak Normal bằng cách bổ sung kiểm thử các phân vùng không hợp lệ theo nguyên tắc độc lập từng lỗi.
+- Cách thiết kế: Gồm hai phần:
+  - Phần hợp lệ: Giống hệt bộ kịch bản của Weak Normal (mỗi phân vùng hợp lệ xuất hiện ít nhất một lần).
+  - Phần không hợp lệ: Với mỗi phân vùng không hợp lệ của từng biến, tạo riêng một kịch bản kiểm thử trong đó **chỉ có đúng một biến mang giá trị không hợp lệ**, còn tất cả các biến khác đều giữ ở giá trị hợp lệ.
+- Công thức số lượng kịch bản tối thiểu:
+
+$$N_{\text{Weak Robust}} = \max(V_1, V_2, \dots, V_n) + \sum_{i=1}^{n} I_i$$
+
+- Đánh giá: Đây là biến thể được sử dụng phổ biến nhất trong thực tế dự án phần mềm và được giáo trình ISTQB khuyến nghị áp dụng rộng rãi. Việc tách riêng từng giá trị không hợp lệ giúp ngăn chặn hiện tượng **che lấp lỗi (Defect Masking)** — tình trạng hệ thống dừng kiểm tra ngay khi gặp lỗi ở trường dữ liệu đầu tiên và bỏ qua việc kiểm tra các trường lỗi phía sau.
+
+#### Strong Normal EP
+
+- Bản chất: Tập trung kiểm thử toàn bộ các phân vùng hợp lệ dưới góc độ tương tác đa biến.
+- Cách thiết kế: Tạo ra tất cả các tổ hợp có thể có (tích Descartes — Cartesian Product) giữa các phân vùng hợp lệ của tất cả các biến đầu vào.
+- Công thức số lượng kịch bản: Bằng tích số lượng phân vùng hợp lệ của từng biến.
+
+$$N_{\text{Strong Normal}} = V_1 \times V_2 \times \dots \times V_n$$
+
+- Đánh giá: Khắc phục được nhược điểm bỏ sót lỗi tương tác logic giữa các điều kiện hợp lệ (ví dụ: lỗi chỉ xảy ra khi kết hợp đồng thời hạng khách hàng Vàng và khung giờ Khuyến mãi). Nhược điểm là vẫn chưa kiểm tra dữ liệu không hợp lệ và số lượng kịch bản sẽ tăng nhanh nếu có nhiều biến đầu vào.
+
+#### Strong Robust EP
+
+- Bản chất: Là biến thể có độ bao phủ tổ hợp cao nhất, kiểm thử mọi sự kết hợp giữa cả phân vùng hợp lệ và không hợp lệ trên toàn bộ các biến.
+- Cách thiết kế: Lấy tích Descartes của tổng số phân vùng (bao gồm cả hợp lệ và không hợp lệ) của tất cả các biến đầu vào.
+- Công thức số lượng kịch bản:
+
+$$N_{\text{Strong Robust}} = \prod_{i=1}^{n} (V_i + I_i)$$
+
+- Đánh giá: Bao phủ tuyệt đối mọi tổ hợp trạng thái hợp lệ và lỗi đồng thời. Tuy nhiên, biến thể này dễ dẫn đến hiện tượng **bùng nổ tổ hợp (Combinatorial Explosion)** khi số biến tăng lên, gây tốn kém chi phí và thời gian khổng lồ. Ngoài ra, phần lớn các kịch bản chứa từ hai giá trị không hợp lệ trở lên thường có giá trị thông tin thấp do bị che lấp lỗi ở tầng kiểm tra đầu vào. Do đó, Strong Robust chỉ nên áp dụng cho các hệ thống có yêu cầu an toàn cực kỳ cao (Safety-critical Systems) với số lượng biến nhỏ.
+
+**Bảng tổng hợp so sánh bốn biến thể của EP**
+
+| Tiêu chí so sánh | Weak Normal | Strong Normal | Weak Robust | Strong Robust |
+| --- | --- | --- | --- | --- |
+| Loại phân vùng xét đến | Chỉ phân vùng hợp lệ | Chỉ phân vùng hợp lệ | Cả hợp lệ và không hợp lệ | Cả hợp lệ và không hợp lệ |
+| Giả định lỗi cơ sở | Lỗi đơn (Single Fault) | Đa lỗi / Tương tác (Multiple Fault) | Lỗi đơn (Single Fault) | Đa lỗi / Tương tác (Multiple Fault) |
+| Công thức số Test Case | $\max(V_i)$ | $\prod V_i$ | $\max(V_i) + \sum I_i$ | $\prod (V_i + I_i)$ |
+| Khả năng phát hiện lỗi tương tác hợp lệ | Thấp | Rất cao | Thấp | Rất cao |
+| Khả năng phát hiện lỗi xử lý đầu vào sai | Không có | Không có | Cao (không bị che lấp lỗi) | Cao (nhưng dễ bị dư thừa và che lấp lỗi) |
+| Bối cảnh áp dụng phù hợp | Kiểm thử khói (Smoke Testing) hoặc các biến hoàn toàn độc lập, ít rủi ro. | Các mô-đun có công thức tính toán hoặc quy tắc nghiệp vụ phụ thuộc chéo chặt chẽ giữa các biến hợp lệ. | Phần lớn biểu mẫu nhập liệu và chức năng nghiệp vụ thông thường trong dự án. | Hệ thống an toàn trọng yếu (y tế, hàng không, điều khiển công nghiệp) với số lượng biến nhỏ. |
+
+Mặc dù Equivalence Class Partitioning là nền tảng không thể thiếu trong kiểm thử hộp đen, bạn cần lưu ý hai hạn chế cốt lõi khi vận dụng:
+
+- Không nhạy cảm với lỗi tại điểm biên: Lập trình viên rất thường mắc sai sót khi viết các toán tử so sánh tại ranh giới của phân vùng (ví dụ: viết nhầm dấu `>` thành `>=`, hoặc `<` thành `<=`). Vì ECP cho phép chọn bất kỳ giá trị đại diện nào nằm ở giữa phân vùng, nó dễ bỏ sót các lỗi tại biên. Do đó, trong thực tế, ECP hầu như luôn được kết hợp song hành với kỹ thuật **Boundary Value Analysis (Phân tích giá trị biên — BVA)**.
+- Phụ thuộc vào độ chính xác của tài liệu đặc tả: Nếu tài liệu đặc tả yêu cầu viết mơ hồ hoặc bỏ sót các quy tắc ngoại lệ, việc chia phân vùng tương đương sẽ bị thiếu hụt. Kiểm thử viên cần hoàn thành tốt giai đoạn phân tích yêu cầu (Requirement Analysis) trước khi thiết kế phân vùng.
+
+### Boundary Value Analysis
+
+**Boundary Value Analysis (BVA)** — hay Phân tích giá trị biên — là kỹ thuật thiết kế kiểm thử hộp đen dựa trên việc kiểm tra các giá trị nằm tại ranh giới (biên) giữa các phân vùng tương đương. Kỹ thuật này được xem là phần mở rộng trực tiếp và bổ trợ chặt chẽ cho Equivalence Class Partitioning (ECP).
+
+Cơ sở thực tiễn của BVA xuất phát từ một quy luật phổ biến trong lập trình: các khiếm khuyết có xác suất xuất hiện cao nhất tại các điểm biên của miền dữ liệu, thường được gọi là **lỗi lệch một đơn vị (Off-by-one error)**. Lập trình viên rất dễ viết nhầm toán tử so sánh trong câu lệnh điều kiện (ví dụ: viết nhầm `>` thành `>=`, `<` thành `<=`, hoặc `==` thành `!=`), hoặc xác định sai chỉ số đầu/cuối của mảng và vòng lặp. Trong khi ECP chỉ yêu cầu chọn một giá trị đại diện bất kỳ (thường nằm ở giữa phân vùng) nên dễ bỏ sót các lỗi này, BVA tập trung trực tiếp vào các giá trị nhỏ nhất, lớn nhất và các giá trị liền kề ngay sát ranh giới của phân vùng.
+
+Khác với ECP có thể áp dụng cho mọi loại dữ liệu (kể cả tập hợp rời rạc không có thứ tự như danh sách màu sắc hay tên quốc gia), BVA **chỉ có thể áp dụng cho các phân vùng có thứ tự (Ordered Partitions)** — tức là các miền giá trị có thể sắp xếp theo thứ tự tăng dần hoặc giảm dần và xác định được giá trị liền kề. Các đối tượng điển hình bao gồm:
+
+- Giá trị số học (số nguyên, số thực có độ chính xác cố định như 2 chữ số thập phân).
+- Độ dài chuỗi ký tự (ví dụ: mật khẩu từ 8 đến 20 ký tự).
+- Số lượng phần tử trong danh sách, mảng hoặc giỏ hàng.
+- Mốc thời gian, ngày tháng (ví dụ: ngày trong tháng, độ tuổi, khung giờ khuyến mãi).
+- Dung lượng tệp tin, băng thông hoặc giới hạn bộ nhớ.
+
+BVA có hai phiên bản chính dựa trên số lượng giá trị kiểm thử được chọn xung quanh mỗi điểm biên: **2-value BVA** và **3-value BVA**. Xét một biến đầu vào là số nguyên $x$ có miền hợp lệ là $[1, 100]$. Khi chia theo ECP, ta có 3 phân vùng:
+
+- Phân vùng không hợp lệ dưới: $(-\infty, 0]$
+- Phân vùng hợp lệ: $[1, 100]$ (biên dưới là `1`, biên trên là `100`)
+- Phân vùng không hợp lệ trên: $[101, +\infty)$
+
+**2-value BVA (Phân tích giá trị biên 2 giá trị)**
+
+- Nguyên tắc: Đối với mỗi điểm biên của phân vùng hợp lệ, ta chọn đúng 2 giá trị kiểm thử: chính giá trị biên đó và giá trị liền kề gần nhất nằm ngay bên ngoài (thuộc phân vùng kế cận).
+- Áp dụng cho ví dụ $x \in [1, 100]$:
+- Tại biên dưới (`1`): chọn `0` (không hợp lệ) và `1` (hợp lệ).
+- Tại biên trên (`100`): chọn `100` (hợp lệ) và `101` (không hợp lệ).
+- Tập giá trị kiểm thử thu được gồm 4 giá trị: `{0, 1, 100, 101}`.
+- Ý nghĩa: 2-value BVA giúp phát hiện hiệu quả các lỗi viết nhầm toán tử biên phổ biến (như viết `x > 1` thay vì `x >= 1`, hoặc `x < 100` thay vì `x <= 100`) với số lượng kịch bản tối giản.
+
+**3-value BVA (Phân tích giá trị biên 3 giá trị)**
+
+- Nguyên tắc: Đối với mỗi điểm biên, ta chọn 3 giá trị kiểm thử: chính giá trị biên, giá trị liền kề ngay dưới nó (giảm đi 1 đơn vị nhỏ nhất) và giá trị liền kề ngay trên nó (tăng thêm 1 đơn vị nhỏ nhất).
+- Áp dụng cho ví dụ $x \in [1, 100]$:
+- Tại biên dưới (`1`): chọn `0`, `1`, `2`.
+- Tại biên trên (`100`): chọn `99`, `100`, `101`.
+- Tập giá trị kiểm thử thu được gồm 6 giá trị: `{0, 1, 2, 99, 100, 101}`.
+- Ý nghĩa: 3-value BVA chặt chẽ hơn 2-value BVA vì nó có thể phát hiện thêm các lỗi tinh vi mà 2-value BVA có thể bỏ sót. Ví dụ, nếu yêu cầu là `x >= 1` nhưng lập trình viên viết nhầm thành `x == 1`, thì khi kiểm thử bằng 2-value BVA với `0` (Fail) và `1` (Pass), lỗi này vẫn không bị lộ ra. Với 3-value BVA, giá trị `2` sẽ lập tức phơi bày khiếm khuyết đó.
+
+Độ bao phủ của kỹ thuật BVA (**Boundary Value Coverage**) được tính theo tỷ lệ phần trăm số giá trị biên đã được thực thi trên tổng số giá trị biên đã xác định (tùy theo dự án chọn tiêu chuẩn 2-value hay 3-value):
+
+$$\text{Độ bao phủ BVA (\%)} = \frac{\text{Số giá trị biên đã được kiểm thử}}{\text{Tổng số giá trị biên đã xác định}} \times 100\%$$
+
+::: info INFO
+Khi xác định bước nhảy liền kề cho số thực, đơn vị liền kề không phải là `1` mà là độ chính xác nhỏ nhất của hệ thống. Ví dụ: nếu số tiền tính đến `0.01`, thì giá trị liền kề của biên `10.00` là `9.99` và `10.01`.*
+:::
+
+Tương tự như kỹ thuật ECP, khi hệ thống có nhiều biến đầu vào độc lập cùng lúc ($n$ biến, mỗi biến $x_i$ có miền hợp lệ $[a_i, b_i]$), lý thuyết kiểm thử chuyên sâu (theo Paul C. Jorgensen) mở rộng BVA thành **bốn biến thể** dựa trên hai tiêu chí: có kiểm tra giá trị ngoài biên hay không (**Normal** vs. **Robust**) và có tổ hợp đồng thời các giá trị biên giữa các biến hay không (**Single Fault Assumption** vs. **Worst-Case**).
+
+Với mỗi biến $x_i \in [a_i, b_i]$, ta định nghĩa các mốc giá trị sau:
+
+- `min`: giá trị biên dưới ($a_i$)
+- `min+`: giá trị ngay trên biên dưới ($a_i + \epsilon$)
+- `nom`: giá trị danh định nằm ở giữa miền hợp lệ (Nominal)
+- `max-`: giá trị ngay dưới biên trên ($b_i - \epsilon$)
+- `max`: giá trị biên trên ($b_i$)
+- `min-`: giá trị không hợp lệ ngay dưới biên dưới ($a_i - \epsilon$)
+- `max+`: giá trị không hợp lệ ngay trên biên trên ($b_i + \epsilon$)
+
+#### Normal BVA
+
+- Bản chất: Dựa trên giả định lỗi đơn (Single Fault Assumption) và chỉ xét các giá trị hợp lệ.
+- Cách thiết kế: Giữ tất cả các biến khác ở giá trị danh định (`nom`), lần lượt cho từng biến nhận 4 giá trị biên hợp lệ (`min`, `min+`, `max-`, `max`), cộng thêm 1 kịch bản mà tất cả các biến đều mang giá trị `nom`.
+- Công thức số lượng kịch bản:
+
+$$N_{\text{Standard BVA}} = 4n + 1$$
+
+#### Robust BVA
+
+- Bản chất: Mở rộng từ Standard BVA bằng cách bổ sung thêm 2 giá trị không hợp lệ sát biên (`min-` và `max+`) cho từng biến, nhằm kiểm tra khả năng xử lý ngoại lệ của hệ thống khi dữ liệu vượt nhẹ ra ngoài ngưỡng cho phép.
+- Cách thiết kế: Giữ tất cả các biến khác ở giá trị `nom`, lần lượt cho từng biến nhận 6 giá trị (`min-`, `min`, `min+`, `max-`, `max`, `max+`), cộng thêm 1 kịch bản tất cả đều là `nom`.
+- Công thức số lượng kịch bản:
+
+$$N_{\text{Robust BVA}} = 6n + 1$$
+
+#### Worst-Case BVA
+
+- Bản chất: Từ bỏ giả định lỗi đơn, kiểm tra tình huống nhiều biến đồng thời rơi vào các mốc giá trị biên hợp lệ cùng lúc.
+- Cách thiết kế: Lấy tích Descartes (Cartesian Product) của tập 5 giá trị hợp lệ `{min, min+, nom, max-, max}` trên toàn bộ $n$ biến.
+- Công thức số lượng kịch bản:
+
+$$N_{\text{Worst-Case BVA}} = 5^n$$
+
+#### Robust Worst-Case BVA
+
+- Bản chất: Là biến thể có độ bao phủ cao nhất, tổ hợp mọi mốc giá trị biên hợp lệ và không hợp lệ trên tất cả các biến.
+- Cách thiết kế: Lấy tích Descartes của tập 7 giá trị `{min-, min, min+, nom, max-, max, max+}` trên toàn bộ $n$ biến.
+- Công thức số lượng kịch bản:
+
+$$N_{\text{Robust Worst-Case BVA}} = 7^n$$
+
+**Bảng tổng hợp so sánh 2-value BVA và 3-value BVA**
+
+| Tiêu chí | 2-value BVA | 3-value BVA |
 | --- | --- | --- |
-| `Age` | Tuổi của khách hàng | 6 -> 80 |
-| `Seat type` | Loại ghế được chọn bởi khách hàng | S, P |
+| Giá trị kiểm thử tại mỗi biên | Giá trị biên và 1 giá trị liền kề ngoài biên | Giá trị biên, 1 giá trị ngay dưới và 1 giá trị ngay trên |
+| Số lượng kịch bản | Ít hơn, tối ưu thời gian thực thi | Nhiều hơn (tăng thêm khoảng 50% số điểm biên) |
+| Khả năng phát hiện lỗi | Bắt tốt lỗi nhầm toán tử (`>` và `>=`, `<` và `<=`) | Chặt chẽ hơn, bắt thêm lỗi gán cứng (`==`) hoặc sai logic sát biên |
+| Mức độ ưu tiên áp dụng | Các chức năng nghiệp vụ thông thường, quỹ thời gian hạn hẹp | Các mô-đun tính toán tài chính, ngưỡng an toàn, rủi ro cao |
 
-Hệ thống phải kiểm tra tính hợp lệ của dữ liệu đầu vào theo các quy tắc sau:
+**Bảng tổng hợp so sánh 4 biến thể đa biến**
 
-**Nhóm tuổi:**
-- Khách hàng từ 6 đến 12 tuổi được xếp vào nhóm Child.
-- Khách hàng từ 13 đến 59 tuổi được xếp vào nhóm Adult.
-- Khách hàng từ 60 đến 80 tuổi được xếp vào nhóm Senior.
-- Bất kỳ độ tuổi nào nhỏ hơn 6 hoặc lớn hơn 80 đều không hợp lệ.
-
-**Loại ghế:**
-- Ghế Standard được nhập là S.
-- Ghế Premium được nhập là P.
-- Nếu không có loại ghế nào được chọn, hệ thống phải hiển thị thông báo lỗi.
-- Nếu người dùng nhập bất kỳ giá trị nào khác ngoài S hoặc P, hệ thống phải hiển thị thông báo lỗi.
-
-Yêu cầu đặt vé chỉ được chấp nhận khi cả `Age` và `Seat type` đều hợp lệ.
-
-Sử dụng Equivalence Class Partitioning (ECP), hãy thiết kế các tập test case cho hệ thống trên bằng cách áp dụng lần lượt bốn kỹ thuật sau: Weak Normal ECP, Strong Normal ECP, Weak Robust ECP, và Strong Robust ECP. Đối với mỗi kỹ thuật:
-- Giải thích cách xác định số lượng test case được tạo ra.
-- Xác định các tương đương (equivalence classes) được sử dụng cho mỗi đầu vào.
-- Trình bày các test case dưới dạng bảng.
-- Đối với Strong Robust ECP, chỉ trình bày một vài test case đại diện.
-
----
-
-Để thiết kế các tập test case ECP, trước tiên ta cần xác định các equivalence classes cho từng biến đầu vào. Hệ thống chỉ chấp nhận đặt vé khi cả hai đầu vào đều thuộc về các equivalence classes hợp lệ:
-
-| Variable | Equivalence class | Value | Type |
+| Biến thể | Công thức số Test Case | Xét giá trị không hợp lệ | Xét tương tác đồng thời nhiều biên |
 | --- | --- | --- | --- |
-| `Age group` | EC1 | 6-12 | Valid: Child |
-| `Age group` | EC2 | 13-59 | Valid: Adult |
-| `Age group` | EC3 | 60-80 | Valid: Senior |
-| `Age group` | EC4 | < 6 | Invalid |
-| `Age group` | EC5 | > 80 | Invalid |
-| `Seat type` | EC6 | S | Valid: Standard |
-| `Seat type` | EC7 | P | Valid: Premium |
-| `Seat type` | EC8 | Blank | Invalid |
-| `Seat type` | EC9 | Any value other than S, P or Blank | Invalid |
-
-Giả định `Age` là trường bắt buộc và chỉ nhận số nguyên. Nếu giao diện cho phép nhập Blank, ký tự hoặc số thập phân thì cần bổ sung các lớp không hợp lệ tương ứng.
-
-Đối với Weak Normal ECP, ta chọn một đại diện từ mỗi lớp hợp lệ và đảm bảo mọi lớp hợp lệ đều xuất hiện ít nhất một lần: EC1, EC2, EC3, EC6, EC7.
-
-Thiết kế test case:
-
-| Test case | `Age` | `Seat type` | Covered classes | Expected result |
-| --- | --- | --- | --- | --- |
-| TC-001 | 8 | S | EC1, EC6 | Accept booking: Child, Standard |
-| TC-002 | 25 | P | EC2, EC7 | Accept booking: Adult, Premium |
-| TC-003 | 65 | S | EC3, EC6 | Accept booking: Senior, Standard |
-
-Weak Normal ECP chỉ yêu cầu 3 test cases trong trường hợp này.
-
-Đối với Weak Robust ECP, ta cần chọn cả lớp hợp lệ và không hợp lệ, nhưng vẫn chỉ yêu cầu mỗi lớp xuất hiện ít nhất một lần.
-
-Thiết kế test case:
-
-| Test case | `Age` | `Seat type` | Covered classes | Expected result |
-| --- | --- | --- | --- | --- |
-| TC-001 | 8 | S | EC1, EC6 | Accept booking: Child, Standard |
-| TC-002 | 25 | P | EC2, EC7 | Accept booking: Adult, Premium |
-| TC-003 | 65 | S | EC3, EC6 | Accept booking: Senior, Standard |
-| TC-004 | 5 | S | EC4, EC6 | Error: invalid `Age` |
-| TC-005 | 81 | P | EC5, EC7 | Error: invalid `Age` |
-| TC-006 | 25 | Blank | EC2, EC8 | Error: missing `Seat type` |
-| TC-007 | 25 | X | EC2, EC9 | Error: invalid `Seat type` |
-
-Weak Robust ECP yêu cầu 7 test cases trong trường hợp này, ta chỉ cần mỗi lớp xuất hiện ít nhất một lần, không cần kết hợp mọi invalid age với mọi invalid seat.
-
-Đối với Strong Normal ECP, ta kết hợp tất cả các lớp hợp lệ trên tất cả các đầu vào sao cho mỗi lớp hợp lệ được ghép cặp với mọi lớp hợp lệ khác.
-
-Có 3 lớp age hợp lệ và 2 lớp seat hợp lệ, do đó số lượng test case là:
-
-$$
-3 \times 2 = 6\ \text{test cases}
-$$
-
-Thiết kế test case:
-
-| Test case | `Age group` | `Seat type` | Expected result |
-| --- | --- | --- | --- |
-| TC-001 | 8 | S | Valid: Child, Standard |
-| TC-002 | 8 | P | Valid: Child, Premium |
-| TC-003 | 25 | S | Valid: Adult, Standard |
-| TC-004 | 25 | P | Valid: Adult, Premium |
-| TC-005 | 65 | S | Valid: Senior, Standard |
-| TC-006 | 65 | P | Valid: Senior, Premium |
-
-Đối với Strong Robust ECP, ta kết hợp tất cả các lớp hợp lệ và không hợp lệ trên tất cả các đầu vào, điều này tạo ra tập hợp lớn nhất.
-
-Có 5 lớp age và 4 lớp seat, do đó số lượng test case là:
-
-$$
-5 \times 4 = 20\ \text{test cases}
-$$
-
-Thiết kế test case:
-
-| Test case | `Age group` | `Seat type` | Expected result |
-| --- | --- | --- | --- |
-| TC-001 | 8 | S | Valid: Child, Standard |
-| TC-002 | 8 | P | Valid: Child, Premium |
-| TC-003 | 8 | Blank | Invalid: Child, Missing seat type |
-| TC-004 | 8 | X | Invalid: Child, Invalid seat type |
-| TC-005 | 25 | S | Valid: Adult, Standard |
-| TC-006 | 25 | P | Valid: Adult, Premium |
-| TC-007 | 25 | Blank | Invalid: Adult, Missing seat type |
-| TC-008 | 25 | X | Invalid: Adult, Invalid seat type |
-| TC-009 | 65 | S | Valid: Senior, Standard |
-| TC-010 | 65 | P | Valid: Senior, Premium |
-| TC-011 | 65 | Blank | Invalid: Senior, Missing seat type |
-| TC-012 | 65 | X | Invalid: Senior, Invalid seat type |
-| TC-013 | 5 | S | Invalid: Under 6, Standard |
-| TC-014 | 5 | P | Invalid: Under 6, Premium |
-| TC-015 | 5 | Blank | Invalid: Under 6, Missing seat type |
-| TC-016 | 5 | X | Invalid: Under 6, Invalid seat type |
-| TC-017 | 81 | S | Invalid: Over 80, Standard |
-| TC-018 | 81 | P | Invalid: Over 80, Premium |
-| TC-019 | 81 | Blank | Invalid: Over 80, Missing seat type |
-| TC-020 | 81 | X | Invalid: Over 80, Invalid seat type |
-
-Với tình huống bài tập đặt vé xem phim ở trên, kỹ thuật tối ưu nhất thường là Weak Robust ECP. Lý do là bài có cả dữ liệu hợp lệ và không hợp lệ: tuổi < 6, tuổi > 80, không chọn seat, chọn sai seat. Vì vậy nếu chỉ dùng Normal ECP thì chưa đủ tốt, vì nó bỏ qua các trường hợp lỗi. Tuy nhiên nếu dùng Strong Robust ECP thì quá nhiều test case: 20 test cases. Cách này phủ rất kỹ nhưng không tối ưu về thời gian, nhất là khi đây chỉ là bài toán có logic nhập liệu đơn giản.
-
-#### Smart Locker System
-
-Một hệ thống tủ gửi đồ tự động thông minh trong trường đại học cho phép sinh viên đặt tủ bằng cách nhập hai thông tin sau:
-
-| Data field | Description | Valid range |
-| --- | --- | --- |
-| `Duration` | Thời gian gửi đồ (tính bằng phút) | 1 ≤ `Duration` ≤ 120 |
-| `Locker size` | Loại tủ được chọn bởi người dùng | S, L, X |
-
-Hệ thống kiểm tra tính hợp lệ và xử lý tính phí theo các quy tắc:
-- Thời gian gửi đồ (`Duration`): chỉ nhận số nguyên tính bằng phút.
-  - Từ 1 đến dưới 30 phút: Miễn phí (0 USD).
-  - Từ 30 đến 120 phút: Phí cơ bản 1 USD.
-  - Nhỏ hơn 1 phút hoặc lớn hơn 120 phút: Không hợp lệ.
-- Loại tủ (`Locker size`):
-  - Tủ nhỏ (S): Phụ phí +0 USD.
-  - Tủ lớn (L): Phụ phí +1 USD.
-  - Tủ cực lớn (X): Phụ phí +1.5 USD.
-
-Nếu không chọn kích thước tủ hoặc nhập giá trị khác ngoài S, L, X: Không hợp lệ. Yêu cầu đặt tủ chỉ thành công khi cả `Duration` và `Locker size` đều hợp lệ. Khi vi phạm bất kỳ điều kiện nào, hệ thống hiển thị trạng thái lỗi và phát ra tiếng bíp.
-
-Sử dụng kỹ thuật Equivalence Partitioning (ECP), hãy thiết kế các tập test case bằng cách áp dụng lần lượt bốn phương pháp: Weak Normal ECP, Strong Normal ECP, Weak Robust ECP, và Strong Robust ECP. Đối với mỗi kỹ thuật:
-- Giải thích cách xác định số lượng test case.
-- Xác định các tương đương (equivalence classes) cho từng đầu vào.
-- Trình bày các test case dưới dạng bảng (đối với Strong Robust ECP, chỉ trình bày một vài test case đại diện).
-
----
-
-Để thiết kế các tập test case ECP, trước tiên ta cần xác định các equivalence classes cho từng biến đầu vào. Hệ thống chỉ chấp nhận yêu cầu đặt tủ khi cả hai đầu vào đều thuộc về các equivalence classes hợp lệ:
-
-| Variable | Equivalence class | Value | Type |
-| --- | --- | --- | --- |
-| `Duration` | EC1 | 1-29 | Valid: Free |
-| `Duration` | EC2 | 30-120 | Valid: Charged |
-| `Duration` | EC3 | < 1 | Invalid |
-| `Duration` | EC4 | > 120 | Invalid |
-| `Locker size` | EC5 | S | Valid: Small |
-| `Locker size` | EC6 | L | Valid: Large |
-| `Locker size` | EC7 | X | Valid: Extra Large |
-| `Locker size` | EC8 | Blank | Invalid: Missing |
-| `Locker size` | EC9 | Any value other than S, L, X or Blank | Invalid: Other character |
-
-Đối với Weak Normal ECP, ta chọn một đại diện từ mỗi lớp hợp lệ và đảm bảo mọi lớp hợp lệ đều xuất hiện ít nhất một lần: EC1, EC2, EC5, EC6, EC7.
-
-Số lượng test case: Do biến `Locker size` có số lớp hợp lệ lớn nhất (3 lớp), số lượng test case tối thiểu là 3.
-
-| Test case | `Duration` | `Locker size` | Covered classes | Expected Result |
-| --- | --- | --- | --- | --- |
-| TC-001 | 15 | S | EC1, EC5 | Success: Fee = 0 USD |
-| TC-002 | 45 | L | EC2, EC6 | Success: Fee = 2 USD (1 + 1) |
-| TC-003 | 60 | X | EC2, EC7 | Success: Fee = 2.5 USD (1 + 1.5) |
-
-Đối với Weak Robust ECP, ta cần đảm bảo mọi lớp (cả hợp lệ lẫn không hợp lệ) xuất hiện ít nhất một lần. Áp dụng giả định lỗi đơn (Single Fault Assumption), mỗi test case không hợp lệ chỉ chứa đúng 1 giá trị không hợp lệ.
-
-Số lượng test case: 3 (Normal) + 2 (Invalid `Duration`) + 2 (`Invalid Size`) = 7 test cases
-
-| Test case | `Duration` | `Locker size` | Covered classes | Expected Result |
-| --- | --- | --- | --- | --- |
-| TC-001 | 15 | S | EC1, EC5 | Success: Fee = 0 USD |
-| TC-002 | 45 | L | EC2, EC6 | Success: Fee = 2 USD (1 + 1) |
-| TC-003 | 60 | X | EC2, EC7 | Success: Fee = 2.5 USD (1 + 1.5) |
-| TC-004 | 0 | S | EC3, EC5 | Invalid: `Duration` < 1, Beep |
-| TC-005 | 150 | L | EC4, EC6 | Invalid: `Duration` > 120, Beep |
-| TC-006 | 45 | Blank | EC2, EC8 | Invalid: Missing locker size, Beep |
-| TC-007 | 45 | K | EC2, EC9 | Invalid: Invalid locker size, Beep |
-
-Đối với Strong Normal ECP, tất cả các lớp hợp lệ của biến này được kết hợp với tất cả các lớp hợp lệ của biến kia.
-
-Có 2 lớp `Duration` hợp lệ và 3 lớp `Locker size` hợp lệ, do đó số lượng test case là:
-
-$$
-2 \times 3 = 6\ \text{test cases}
-$$
-
-| Test case | `Duration` | `Locker size` | Expected Result |
-| --- | --- | --- | --- |
-| TC-001 | 15 | S | Success: Fee = 0 USD |
-| TC-002 | 15 | L | Success: Fee = 1 USD (0 + 1) |
-| TC-003 | 15 | X | Success: Fee = 1.5 USD (0 + 1.5) |
-| TC-004 | 45 | S | Success: Fee = 1 USD (1 + 0) |
-| TC-005 | 45 | L | Success: Fee = 2 USD (1 + 1) |
-| TC-006 | 45 | X | Success: Fee = 2.5 USD (1 + 1.5) |
-
-Giá trị `Duration = 120` vẫn thuộc EC2 và phải được chấp nhận với phí cơ bản 1 USD; `Duration = 121` thuộc EC4 và phải bị từ chối. Đây là hai giá trị nên được kiểm tra thêm bằng BVA để xác nhận biên trên.
-
-Đối với Strong Robust ECP, ta kết hợp tất cả các lớp hợp lệ và không hợp lệ của mọi đầu vào.
-
-Có 4 lớp `Duration` và 5 lớp `Locker size`, do đó số lượng test case là:
-
-$$
-4 \times 5 = 20\ \text{test cases}
-$$
-
-| Test case | `Duration` | `Locker size` | Expected Result |
-| --- | --- | --- | --- |
-| TC-001 | 15 | S | Success: Fee = 0 USD |
-| TC-002 | 45 | L | Success: Fee = 2 USD (1 + 1) |
-| TC-003 | 0 | S | Invalid: `Duration` < 1, Beep |
-| TC-004 | 45 | Blank | Invalid: Missing locker size, Beep |
-| TC-005 | 0 | Blank | Invalid: `Duration` < 1 & Missing size, Beep |
-| TC-006 | 150 | K | Invalid: `Duration` > 120 & Invalid size, Beep |
-| ... | ... | ... | ... |
-
-Đối với bài toán Smart Locker System, kỹ thuật Weak Robust ECP phù hợp để kiểm tra các lớp đầu vào hợp lệ và không hợp lệ với số lượng test case nhỏ. Tuy nhiên, do phí gửi đồ phụ thuộc đồng thời vào Duration và Locker size, nên kết hợp Strong Normal ECP để kiểm tra đầy đủ 6 tổ hợp tính phí, đồng thời bổ sung các test case không hợp lệ từ Weak Robust ECP.
-
-#### Smart Loan System
-
-Một ứng dụng ngân hàng số cho phép khách hàng đăng ký khoản vay tín chấp trực tuyến. Hệ thống yêu cầu người dùng nhập 3 thông tin đầu vào chính để duyệt tự động:
-
-| Data field | Description | Valid range |
-| --- | --- | --- |
-| `Credit Score` | Điểm tín dụng của khách hàng | 300 ≤ `Credit Score` ≤ 850 |
-| `Monthly Income` | Thu nhập hàng tháng (đơn vị: triệu VNĐ) | 10 ≤ `Monthly Income` ≤ 200 |
-| `Employment Type` | Form hợp đồng lao động | Permanent (P), Contract (C), Freelance (F) |
-
-Quy tắc xử lý và phê duyệt của hệ thống như sau:
-
-1. Điều kiện về Điểm tín dụng (`Credit Score`):
-- Từ 300 đến 599: Năng lực tín dụng yếu (Weak).
-- Từ 600 đến 749: Năng lực tín dụng tốt (Good).
-- Từ 750 đến 850: Năng lực tín dụng xuất sắc (Excellent).
-- Nhỏ hơn 300 hoặc lớn hơn 850: Dữ liệu không hợp lệ.
-
-2. Điều kiện về Thu nhập (`Monthly Income`):
-- Từ 10 đến dưới 30 triệu: Thu nhập trung bình (Tier 1).
-- Từ 30 đến 200 triệu: Thu nhập cao (Tier 2).
-- Nhỏ hơn 10 triệu hoặc lớn hơn 200 triệu: Dữ liệu không hợp lệ.
-
-3. Điều kiện về Loại hình lao động (`Employment Type`):
-- P (Permanent - Dài hạn): Hợp lệ.
-- C (Contract - Hợp đồng): Hợp lệ.
-- F (Freelance - Tự do): Hệ thống từ chối cho vay trực tuyến (Không hỗ trợ duyệt tự động, yêu cầu làm việc trực tiếp tại quầy).
-- Nếu để trống (Blank) hoặc nhập ký tự khác: Dữ liệu không hợp lệ.
-
-4. Ràng buộc kết hợp (Logic phê duyệt khoản vay):
-- Hồ sơ Duyệt thành công (Approved) khi cả 3 trường đều đúng định dạng, `Employment Type` là P hoặc C, đồng thời không rơi vào trường hợp (`Credit Score` thuộc nhóm Weak VÀ `Monthly Income` thuộc nhóm Tier 1).
-- Hồ sơ bị từ chối theo quy tắc nghiệp vụ nếu `Employment Type` là F, hoặc nếu Credit Score thuộc nhóm Weak và Monthly Income thuộc Tier 1, mặc dù cả hai giá trị đầu vào đều hợp lệ.
-- Hệ thống hiển thị Thông báo lỗi (Error) nếu có bất kỳ trường nào có dữ liệu không hợp lệ (out of range/invalid character/blank).
-
----
-
-Để thiết kế các tập test case ECP, trước tiên ta cần xác định các equivalence classes cho từng biến đầu vào bằng cách xây dựng bảng Phân tích các Lớp Tương Đương (Equivalence Classes):
-
-| Variable | Equivalence class | Value | Type |
-| --- | --- | --- | --- |
-| `Credit Score` | EC1 | 300 ≤ `Credit Score` ≤ 599 | Valid: Weak |
-| `Credit Score` | EC2 | 600 ≤ `Credit Score` ≤ 749 | Valid: Good |
-| `Credit Score` | EC3 | 750 ≤ `Credit Score` ≤ 850 | Valid: Excellent |
-| `Credit Score` | EC4 | `Credit Score` < 300 | Invalid |
-| `Credit Score` | EC5 | `Credit Score` > 850 | Invalid |
-| `Monthly Income` | EC6 | 10 ≤ `Monthly Income` < 30 | Valid: Tier 1 |
-| `Monthly Income` | EC7 | 30 ≤ `Monthly Income` ≤ 200 | Valid: Tier 2 |
-| `Monthly Income` | EC8 | `Monthly Income` < 10 | Invalid |
-| `Monthly Income` | EC9 | `Monthly Income` > 200 | Invalid |
-| `Employment Type` | EC10 | P | Valid: Permanent |
-| `Employment Type` | EC11 | C | Valid: Contract |
-| `Employment Type` | EC12 | F | Valid: Freelance (Logic Reject) |
-| `Employment Type` | EC13 | Blank | Invalid: Missing |
-| `Employment Type` | EC14 | Any value other than P, C, F or Blank | Invalid: Other character |
-
-Đối với Weak Normal ECP, ta chọn một đại diện từ mỗi lớp hợp lệ và đảm bảo mọi lớp hợp lệ đều xuất hiện ít nhất một lần: EC1 –> EC3, EC6 –> EC7, EC10 –> EC12. Biến `Credit Score` và `Employment Type` có số lớp hợp lệ lớn nhất (3 lớp), nên số lượng test case tối thiểu là 3.
-
-| Test case | `Credit Score` | `Monthly Income` | `Employment Type` | Covered classes | Expected result |
-| --- | --- | --- | --- | --- | --- |
-| TC-001 | 500 | 20 | P | EC1, EC6, EC10 | Rejected: Weak + Tier 1 |
-| TC-002 | 680 | 50 | C | EC2, EC7, EC11 | Approved |
-| TC-003 | 800 | 50 | F | EC3, EC7, EC12 | Rejected: Freelance |
-
-Đối với Weak Robust ECP, ta cần bao phủ tất cả các lớp (cả hợp lệ lẫn không hợp lệ) ít nhất một lần, tuân thủ nguyên tắc Single Fault Assumption (mỗi test case không hợp lệ chỉ vi phạm đúng 1 biến). Số lượng test case là:
-
-$$
-3_{\text{Base Normal}} + 2_{\text{Invalid Credit}} + 2_{\text{Invalid Income}} + 2_{\text{Invalid Employment}} = 9\ \text{test cases}
-$$
-
-| Test case | `Credit Score` | `Monthly Income` | `Employment Type` | Covered classes | Expected result |
-| --- | --- | --- | --- | --- | --- |
-| TC-001 | 500 | 20 | P | EC1, EC6, EC10 | Rejected: Weak + Tier 1 |
-| TC-002 | 680 | 50 | C | EC2, EC7, EC11 | Approved |
-| TC-003 | 800 | 50 | F | EC3, EC7, EC12 | Rejected: Freelance |
-| TC-004 | 200 | 50 | P | EC4, EC7, EC10 | Error: `Credit Score` < 300 |
-| TC-005 | 900 | 50 | C | EC5, EC7, EC11 | Error: `Credit Score` > 850 |
-| TC-006 | 680 | 5 | P | EC2, EC8, EC10 | Error: Income < 10 |
-| TC-007 | 680 | 250 | C | EC2, EC9, EC11 | Error: Income > 200 |
-| TC-008 | 680 | 50 | Blank | EC2, EC7, EC13 | Error: Missing employment type |
-| TC-009 | 680 | 50 | K | EC2, EC7, EC14 | Error: Invalid employment type |
-
-Đối với Strong Normal ECP, ta kết hợp tất cả các lớp hợp lệ của 3 biến được tổ hợp đầy đủ với nhau. Số lượng test case là:
-
-$$
-3_{\text{`Credit Score`}} \times 2_{\text{Income}} \times 3_{\text{Employment}} = 18\ \text{test cases}
-$$
-
-| Test case | `Credit Score` | `Monthly Income` | `Employment Type` | Expected result |
-| --- | --- | --- | --- | --- |
-| TC-001 | 500 | 20 | P | Rejected: Weak + Tier 1 |
-| TC-002 | 500 | 20 | C | Rejected: Weak + Tier 1 |
-| TC-003 | 500 | 20 | F | Rejected: Freelance & Weak + Tier 1 |
-| TC-004 | 500 | 50 | P | Approved |
-| TC-005 | 500 | 50 | C | Approved |
-| TC-006 | 500 | 50 | F | Rejected: Freelance |
-| TC-007 | 680 | 20 | P | Approved |
-| TC-008 | 680 | 20 | C | Approved |
-| TC-009 | 680 | 20 | F | Rejected: Freelance |
-| TC-010 | 680 | 50 | P | Approved |
-| TC-011 | 680 | 50 | C | Approved |
-| TC-012 | 680 | 50 | F | Rejected: Freelance |
-| TC-013 | 800 | 20 | P | Approved |
-| TC-014 | 800 | 20 | C | Approved |
-| TC-015 | 800 | 20 | F | Rejected: Freelance |
-| TC-016 | 800 | 50 | P | Approved |
-| TC-017 | 800 | 50 | C | Approved |
-| TC-018 | 800 | 50 | F | Rejected: Freelance |
-
-Đối với Strong Robust ECP, ta kết hợp tất cả các lớp hợp lệ và không hợp lệ của 3 biến được tổ hợp đầy đủ với nhau. Số lượng test case:
-
-$$
-5_{\text{`Credit Score`}} \times 4_{\text{Income}} \times 5_{\text{Employment}} = 100\ \text{test cases}
-$$
-
-| Test case | `Credit Score` | `Monthly Income` | `Employment Type` | Expected result |
-| --- | --- | --- | --- | --- |
-| TC-001 | 680 | 50 | P | Approved |
-| TC-002 | 800 | 50 | F | Rejected: Freelance |
-| TC-003 | 500 | 20 | C | Rejected: Weak + Tier 1 |
-| TC-004 | 200 | 50 | P | Error: `Credit Score` < 300 |
-| TC-005 | 680 | 5 | Blank | Error: Income < 10 & Missing employment type |
-| TC-006 | 200 | 250 | K | Error: Credit < 300, Income > 200 & Invalid employment type |
-| ... | ... | ... | ... | ... |
-
-Trong bài này, `Employment Type = F` là dữ liệu đầu vào hợp lệ về định dạng nhưng dẫn đến kết quả nghiệp vụ `Rejected`; cần phân biệt trường hợp này với dữ liệu không hợp lệ dẫn đến `Error`.
-
-Đối với hệ thống này, một lựa chọn thực tế là dùng Weak Robust ECP để kiểm tra validation, sau đó bổ sung các test có chủ đích cho tương tác nghiệp vụ: Weak + Tier 1, Weak + Tier 2, Good + Tier 1 và các trường hợp `Employment Type = F`. Strong Normal ECP vẫn hợp lệ và cho độ phủ đầy đủ 18 tổ hợp, nhưng có thể dư nếu mục tiêu chỉ là kiểm tra ràng buộc kết hợp đã nêu. Bộ Weak Normal hiện tại bắt được trường hợp Weak + Tier 1 do cách ghép đại diện đã chọn, nhưng bản thân kỹ thuật Weak Normal không bảo đảm bao phủ mọi tương tác giữa các lớp.
-
-Với các test Strong Robust chứa nhiều đầu vào không hợp lệ, đề bài chưa quy định hệ thống hiển thị lỗi đầu tiên hay tất cả lỗi. Các expected result liệt kê nhiều lỗi ở trên dựa trên giả định hệ thống hiển thị đồng thời tất cả lỗi; nếu hệ thống dùng cơ chế first-error thì phải điều chỉnh oracle theo thứ tự ưu tiên thực tế.
+| Standard BVA | $4n + 1$ | Không | Không |
+| Robust BVA | $6n + 1$ | Có | Không |
+| Worst-Case BVA | $5^n$ | Không | Có |
+| Robust Worst-Case BVA | $7^n$ | Có | Có |
+
+Khi vận dụng BVA vào dự án phần mềm thực tế, bạn cần lưu ý ba điểm quan trọng sau:
+
+- **Hạn chế về loại dữ liệu và sự bùng nổ tổ hợp:** BVA không áp dụng được cho dữ liệu kiểu Boolean (chỉ có Đúng/Sai) hoặc các danh sách phân loại không có thứ tự. Ngoài ra, với các biến thể tổ hợp như Worst-Case ($5^n$) hay Robust Worst-Case ($7^n$), số lượng kịch bản tăng theo hàm mũ rất nhanh (ví dụ với $n = 4$ biến, Robust Worst-Case sinh ra tới $7^4 = 2,401$ kịch bản), do đó trong thực tế dự án thông thường, kiểm thử viên chủ yếu sử dụng **Robust BVA** ($6n + 1$) hoặc kết hợp phân tích rủi ro để chỉ tổ hợp biên cho các biến thực sự có tương tác công thức với nhau.
+- **Không thay thế được hoàn toàn cho việc kiểm thử giá trị giữa phân vùng:** Dù lỗi thường tập trung ở biên, đôi khi lỗi nghiệp vụ vẫn xuất hiện ở vùng giữa phân vùng hoặc liên quan đến định dạng dữ liệu phi số học (như ký tự đặc biệt, chuỗi rỗng).
+- **Nguyên tắc kết hợp chuẩn mực giữa ECP và BVA:** Trong quy trình thiết kế kiểm thử hộp đen, ECP luôn được thực hiện trước để chia nhỏ toàn bộ miền dữ liệu thành các phân vùng hợp lệ và không hợp lệ (bao quát cả các trường hợp sai kiểu dữ liệu, bỏ trống). Sau đó, BVA được áp dụng lên các phân vùng có thứ tự để chọn ra các giá trị kiểm thử nhạy cảm nhất tại ranh giới. Sự kết hợp này giúp bộ kịch bản kiểm thử vừa đạt độ bao phủ toàn diện, vừa tối ưu hóa khả năng phát hiện lỗi với chi phí thực thi hợp lý nhất.
 
 ### Decision Table Testing
 
-#### Online Library Borrowing Rules
+**Decision Table Testing** (Kiểm thử Bảng quyết định) là một kỹ thuật thiết kế kiểm thử hộp đen được sử dụng để kiểm tra các yêu cầu nghiệp vụ phức tạp, trong đó kết quả đầu ra hoặc hành động của hệ thống phụ thuộc vào sự kết hợp đồng thời của nhiều điều kiện đầu vào khác nhau.
 
-Một thư viện trực tuyến cho phép người dùng mượn sách chỉ khi đáp ứng tất cả các điều kiện sau:
-- Người dùng có tài khoản hoạt động (active account).
-- Người dùng không có sách quá hạn (overdue books).
-- Người dùng chưa vượt quá giới hạn mượn sách cho phép.
-- Giả định rằng mỗi yêu cầu chỉ mượn thêm một cuốn sách.
+Trong khi Equivalence Partitioning (EP) và Boundary Value Analysis (BVA) tập trung vào việc chọn giá trị dữ liệu cho từng biến riêng lẻ hoặc các khoảng giá trị có thứ tự, thì hai kỹ thuật này thường gặp khó khăn khi phải mô hình hóa các quy tắc logic phức tạp (chứa nhiều phép toán kết hợp `AND`, `OR`, hoặc các điều kiện loại trừ lẫn nhau). Bảng quyết định giải quyết triệt để bài toán này bằng cách trình bày toàn bộ các tổ hợp điều kiện và hành động tương ứng dưới dạng một ma trận trực quan, giúp kiểm thử viên bao phủ đầy đủ logic nghiệp vụ mà không bỏ sót bất kỳ nhánh xử lý nào.
 
-Các quy tắc bổ sung:
-- Thành viên VIP có thể mượn tối đa 10 cuốn sách.
-- Thành viên Non-VIP có thể mượn tối đa 5 cuốn sách.
+Ngoài vai trò thiết kế kiểm thử động, việc lập Bảng quyết định còn mang lại giá trị rất lớn trong kiểm thử tĩnh (Static Testing): quá trình điền bảng thường giúp phát hiện sớm các điểm thiếu sót, mâu thuẫn hoặc mơ hồ trong tài liệu đặc tả yêu cầu (SRS) ngay trước khi lập trình.
 
-Sử dụng Decision Table Testing, hãy xây dựng một Decision Table cho các quy tắc trên và thiết kế các test case tương ứng.
-- Xác định các conditions và actions chính.
-- Trình bày một decision table rút gọn (reduced decision table).
-- Rút ra các test case từ decision table.
-- Giải thích xem bài toán có chứa quy tắc vô lý/bất khả thi (impossible rule) nào không.
+Một Bảng quyết định tiêu chuẩn được chia thành hai phần chính theo chiều ngang (Điều kiện ở trên, Hành động ở dưới) và hai phần theo chiều dọc (Danh mục ở bên trái, Các quy tắc ở bên phải), tạo thành bốn vùng cơ bản:
 
----
+1. Vùng danh mục điều kiện (Condition Stub): Liệt kê tất cả các điều kiện đầu vào ảnh hưởng đến quyết định của hệ thống (nằm ở góc trên bên trái).
+2. Vùng danh mục hành động (Action Stub): Liệt kê tất cả các kết quả đầu ra, trạng thái hoặc hành động mà hệ thống có thể thực hiện (nằm ở góc dưới bên trái).
+3. Vùng giá trị điều kiện (Condition Entries): Thể hiện các tổ hợp giá trị cụ thể của từng điều kiện (nằm ở góc trên bên phải).
+4. Vùng giá trị hành động (Action Entries): Thể hiện hành động nào sẽ được kích hoạt tương ứng với từng tổ hợp điều kiện phía trên (nằm ở góc dưới bên phải).
 
-Trước tiên, ta cần xác định các business conditions:
-- C1: Tài khoản có đang hoạt động không?
-- C2: Người dùng có sách quá hạn không?
-- C3: Người dùng có phải là thành viên VIP không?
-- C4: Người dùng đã đạt đến hoặc vượt quá giới hạn mượn sách chưa?
+Mỗi cột ở phía bên phải của bảng được gọi là một **Quy tắc quyết định (Decision Rule)**. Một quy tắc định nghĩa chính xác một tổ hợp điều kiện đầu vào và tập hợp các hành động đầu ra kỳ vọng tương ứng. Về nguyên tắc, mỗi cột khả thi trong bảng sẽ trở thành cơ sở để xây dựng ít nhất một kịch bản kiểm thử (Test Case).
 
-Với các actions là:
-- A1: Cho phép mượn
-- A2: Từ chối mượn
-- A3: Hiển thị lý do từ chối
+Đối với giá trị điều kiện:
 
-Các quy tắc chính là:
-- Nếu C1 = False, từ chối mượn.
-- Nếu C2 = True, từ chối mượn.
-- Nếu C4 = True, từ chối mượn.
-- Chỉ khi C1 = True, C2 = False, và C4 = False, hệ thống mới cho phép mượn.
-- C3 được dùng để xác định giới hạn là 5 hay 10, nhưng quyết định mượn sách cuối cùng đã được xác định bởi C4.
+- `T` (True) hoặc `Y` (Yes): Điều kiện đúng/được thỏa mãn.
+- `F` (False) hoặc `N` (No): Điều kiện sai/không được thỏa mãn.
+- `-` (Don't care/Irrelevant): Giá trị của điều kiện này (dù Đúng hay Sai) không ảnh hưởng đến hành động đầu ra của quy tắc đó.
+- `N/A` (Infeasible/Not Applicable): Điều kiện không áp dụng hoặc bất khả thi về mặt logic trong tổ hợp hiện tại.
 
-Từ các quy tắc trên, ta lập bảng Decision Table rút gọn. Bảng này giả định hệ thống chỉ trả về một lý do từ chối theo thứ tự ưu tiên: tài khoản không hoạt động -> có sách quá hạn -> đã đạt giới hạn. Nếu hệ thống phải hiển thị đồng thời mọi lý do, cần tách thêm các tổ hợp lỗi thay vì dùng dấu -:
+Đối với giá trị hành động:
 
-| Rule | R1 | R2 | R3 | R4 |
-| --- | --- | --- | --- | --- |
-| C1. Account active? | F | T | T | T |
-| C2. Overdue books? | - | T | F | F |
-| C4. Borrowing limit reached or exceeded? | - | - | T | F |
-| A1. Allow borrowing | F | F | F | T |
-| A2. Reject borrowing | T | T | T | F |
-| A3. Rejection reason | Account inactive | Overdue books exist | Borrowing limit exceeded | - |
+- `X` (hoặc `T`/`Y`): Hành động này được hệ thống thực thi.
+- Để trống (hoặc `F`/`N`): Hành động này không được thực thi.
 
-Bảng rút gọn này có bốn quy tắc cốt lõi:
-- R1: Từ chối vì tài khoản không hoạt động.
-- R2: Từ chối vì người dùng có sách quá hạn.
-- R3: Từ chối vì đã đạt hoặc vượt quá giới hạn mượn sách.
-- R4: Cho phép mượn.
+Dựa trên miền giá trị mà các điều kiện có thể nhận, Bảng quyết định được chia thành hai loại chính:
 
-Thiết kế bảng test case:
+#### Limited-Entry Decision Table
 
-| Test case | Account active | Overdue books | Member type | Current borrowed books | Limit | Expected result |
+- Bản chất: Mọi điều kiện trong bảng đều được phát biểu dưới dạng nhị phân (Boolean), chỉ nhận một trong hai giá trị Đúng (`T`) hoặc Sai (`F`). Đây là dạng bảng phổ biến nhất.
+- Công thức số lượng quy tắc tối đa (bảng đầy đủ): Với $n$ điều kiện nhị phân độc lập, tổng số cột (quy tắc) trong bảng đầy đủ là:
+
+$$N_{\text{Rules}} = 2^n$$
+
+#### Extended-Entry Decision Table
+
+- Bản chất: Các điều kiện không bị giới hạn ở hai giá trị Đúng/Sai mà có thể nhận nhiều giá trị rời rạc hoặc nhiều khoảng giá trị khác nhau (ví dụ: điều kiện "Hạng thành viên" nhận 3 giá trị `Thường`, `Bạc`, `Vàng`; điều kiện "Độ tuổi" nhận các khoảng `< 18`, `18 - 60`, `> 60`).
+- Công thức số lượng quy tắc tối đa: Nếu điều kiện thứ $i$ có $k_i$ giá trị khả dĩ, tổng số cột tối đa trong bảng đầy đủ là:
+
+$$N_{\text{Rules}} = k_1 \times k_2 \times \dots \times k_n$$
+
+::: info INFO
+Bảng quyết định đầu vào mở rộng thường gọn hơn về số dòng điều kiện so với việc tách nhỏ thành nhiều dòng nhị phân, tuy nhiên khi thiết kế vẫn có thể chuyển đổi qua lại với dạng Limited-Entry.
+:::
+
+Để áp dụng Decision Table Testing một cách bài bản trong thực tế, bạn thực hiện theo 5 bước sau:
+
+1. Bước 1 — Xác định điều kiện và hành động: Đọc kỹ tài liệu đặc tả để tách bạch toàn bộ các điều kiện đầu vào (Conditions) và các hành động đầu ra (Actions).
+2. Bước 2 — Lập bảng đầy đủ (Full Decision Table): Tính tổng số tổ hợp ($2^n$ đối với bảng nhị phân) và điền đầy đủ mọi tổ hợp giá trị vào vùng Condition Entries. Một mẹo điền chuẩn để không bị trùng lặp hay thiếu sót là điền xen kẽ theo quy luật lũy thừa của 2 (hàng cuối xen kẽ `T, F, T, F...`; hàng kế trên xen kẽ `T, T, F, F...`; hàng trên cùng chia đôi một nửa `T`, một nửa `F`).
+3. Bước 3 — Xác định hành động cho từng cột: Dựa vào quy tắc nghiệp vụ trong đặc tả, đánh dấu `X` vào các hành động tương ứng với từng cột.
+4. Bước 4 — Rút gọn bảng quyết định (**Collapsed Decision Table**):
+- Loại bỏ các cột bất khả thi (Infeasible Rules): Những tổ hợp điều kiện không thể cùng tồn tại trên thực tế (ví dụ: điều kiện 1 là "Khách hàng chưa đăng nhập = True" nhưng điều kiện 2 là "Khách hàng là thành viên VIP = True").
+- Gộp các cột tương đương: Nếu hai cột có kết quả hành động giống hệt nhau và chỉ khác nhau ở giá trị của duy nhất một điều kiện (một cột là `T`, một cột là `F`), ta gộp hai cột đó thành một cột duy nhất và thay giá trị của điều kiện khác biệt đó bằng dấu `-` (Don't care).
+5. Bước 5 — Chuyển đổi thành Test Cases: Mỗi cột còn lại sau khi rút gọn sẽ được chuyển thành một kịch bản kiểm thử cụ thể kèm dữ liệu đầu vào và kết quả kỳ vọng rõ ràng.
+
+Ví dụ, giả sử một sàn thương mại điện tử có 3 điều kiện (nhị phân) quyết định việc giảm giá 15% và miễn phí vận chuyển:
+
+- Điều kiện C1: Khách hàng là thành viên VIP (`T`/`F`).
+- Điều kiện C2: Tổng giá trị đơn hàng từ 500,000 VNĐ trở lên (`T`/`F`).
+- Điều kiện C3: Đơn hàng có áp dụng mã khuyến mãi đặc biệt (`T`/`F`).
+
+Quy tắc nghiệp vụ:
+
+- Hành động A1 (Giảm giá 15%): Áp dụng nếu khách hàng là VIP (bất kể giá trị đơn hay mã khuyến mãi), HOẶC nếu đơn hàng có áp dụng mã khuyến mãi đặc biệt.
+- Hành động A2 (Miễn phí vận chuyển): Áp dụng nếu tổng giá trị đơn hàng từ 500.000 VNĐ trở lên (bất kể các điều kiện khác).
+
+Bảng quyết định đầy đủ ($2^3 = 8$ quy tắc):
+
+| Điều kiện / Hành động | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C1: Là thành viên VIP | T | T | T | T | F | F | F | F |
+| C2: Đơn hàng $\ge$ 500.000 VNĐ | T | T | F | F | T | T | F | F |
+| C3: Có mã khuyến mãi đặc biệt | T | F | T | F | T | F | T | F |
+| A1: Giảm giá 15% | X | X | X | X | X |  | X |  |
+| A2: Miễn phí vận chuyển | X | X |  |  | X | X |  |  |
+
+Rút gọn bảng quyết định (Collapsed Decision Table):
+
+Quan sát bảng đầy đủ, ta thấy:
+
+- Cột R1 và R2 có hành động giống hệt nhau (cùng thực hiện A1 và A2), chỉ khác nhau ở C3 (`T` và `F`) $\rightarrow$ Gộp thành cột R1-2 với C3 là `-`.
+- Cột R3 và R4 có hành động giống hệt nhau (chỉ thực hiện A1), chỉ khác nhau ở C3 (`T` và `F`) $\rightarrow$ Gộp thành cột R3-4 với C3 là `-`.
+
+Bảng sau khi rút gọn còn 6 quy tắc tối ưu:
+
+| Điều kiện / Hành động | R1-2 | R3-4 | R5 | R6 | R7 | R8 |
 | --- | --- | --- | --- | --- | --- | --- |
-| TC-001 | False | False | Non-VIP | 0 | 5 | Reject, show “account inactive” |
-| TC-002 | True | True | Non-VIP | 2 | 5 | Reject, show “overdue books exist” |
-| TC-003 | True | False | Non-VIP | 5 | 5 | Reject, show “borrowing limit exceeded” |
-| TC-004 | True | False | VIP | 9 | 10 | Allow borrowing |
+| C1: Là thành viên VIP | T | T | F | F | F | F |
+| C2: Đơn hàng $\ge$ 500.000 VNĐ | T | F | T | T | F | F |
+| C3: Có mã khuyến mãi đặc biệt | - | - | T | F | T | F |
+| A1: Giảm giá 15% | X | X | X |  | X |  |
+| A2: Miễn phí vận chuyển | X |  | X | X |  |  |
 
-Bốn test case trên là đủ để bao phủ bốn quy tắc rút gọn.
+Từ bảng rút gọn này, thay vì phải viết 8 kịch bản kiểm thử, kiểm thử viên chỉ cần thiết kế 6 kịch bản nhưng vẫn đảm bảo bao phủ 100% logic nghiệp vụ.
 
-Bởi vì C3 ảnh hưởng đến cách đánh giá C4, bộ test case thực tế cũng nên xác minh hai giới hạn mượn sách khác nhau:
+Độ bao phủ của kỹ thuật Kiểm thử Bảng quyết định (**Decision Table Coverage**) được tính bằng tỷ lệ phần trăm số cột (quy tắc) khả thi đã được thực thi bởi ít nhất một kịch bản kiểm thử trên tổng số cột khả thi có trong bảng:
 
-| Test case | Account active | Overdue books | Member type | Current borrowed books | Limit | Expected result |
-| --- | --- | --- | --- | --- | --- | --- |
-| TC-005 | True | False | Non-VIP | 4 | 5 | Allow borrowing |
-| TC-006 | True | False | Non-VIP | 5 | 5 | Reject because the limit has been reached |
-| TC-007 | True | False | VIP | 9 | 10 | Allow borrowing |
-| TC-008 | True | False | VIP | 10 | 10 | Reject because the limit has been reached |
+$$\text{Độ bao phủ Decision Table (\%)} = \frac{\text{Số cột (quy tắc) khả thi đã được kiểm thử}}{\text{Tổng số cột (quy tắc) khả thi trong bảng}} \times 100\%$$
 
-Như vậy, Reduced Decision Table chỉ cần 4 test case cốt lõi, nhưng một bộ test case thực tế đầy đủ hơn nên chứa 8 test case để xác minh chính xác cả hai chính sách giới hạn.
+::: info INFO
+- Các cột bất khả thi (Infeasible Rules) phải được loại bỏ trước khi tính mẫu số để phản ánh chính xác độ bao phủ thực tế.
+- Nếu sử dụng bảng đã rút gọn (Collapsed Decision Table), mỗi cột rút gọn được tính là một đơn vị bao phủ; đạt 100% độ bao phủ nghĩa là mọi cột khả thi trong bảng đều đã được thực thi ít nhất một lần.
+:::
 
-Một Impossible rule xuất hiện khi hai hoặc nhiều điều kiện không thể cùng đúng tại một thời điểm do ràng buộc nghiệp vụ. Ví dụ: C1: Người đó là sinh viên. C2: Người đó là giảng viên. Nếu quy tắc nghiệp vụ nói rằng một người không thể vừa là sinh viên vừa là giảng viên cùng một lúc, thì kết hợp C1 = True và C2 = True sẽ là một impossible rule.
+Ưu điểm nổi bật:
 
-Bảng rút gọn trên không chứa impossible rule vì C4 được coi là điều kiện dẫn xuất đã tính sẵn và mọi giá trị True/False của nó đều có thể xảy ra với cả VIP và Non-VIP khi số sách hiện tại thay đổi. Tuy nhiên, C4 không hoàn toàn độc lập: nó được tính từ loại thành viên, số sách đang mượn và giới hạn tương ứng. Nếu một decision table chi tiết đồng thời chứa `Member type`, `Current borrowed books`, `Limit` và `Exceeded limit?`, các tổ hợp không nhất quán như Non-VIP nhưng `Limit = 10` sẽ là impossible rule và phải được loại bỏ.
+- Tính hệ thống và độ tin cậy cao: Giúp kiểm thử viên không bỏ sót bất kỳ tổ hợp điều kiện phức tạp nào trong các quy tắc nghiệp vụ tài chính, bảo hiểm, tính thuế, phân quyền hoặc chính sách khuyến mãi.
+- Hỗ trợ kiểm thử tĩnh hiệu quả: Khi lập bảng, những cột không tìm được hành động tương ứng trong tài liệu đặc tả sẽ lập tức phơi bày lỗ hổng yêu cầu (Missing Requirements) để nhóm dự án làm rõ sớm với BA/PO.
+- Dễ dàng giao tiếp với các bên liên quan: Dạng bảng biểu trực quan giúp BA, lập trình viên và khách hàng dễ dàng đọc hiểu và xác nhận lại tính đúng đắn của quy tắc nghiệp vụ.
 
-### Use Case Testing
+Hạn chế cốt lõi:
 
-#### Hotel Guest Check-in
+- Hiện tượng bùng nổ tổ hợp (Combinatorial Explosion): Số lượng cột tăng theo hàm mũ $2^n$ khi số lượng điều kiện tăng lên. Ví dụ: với 4 điều kiện chỉ có $2^4 = 16$ cột, nhưng với 10 điều kiện sẽ sinh ra tới $2^{10} = 1.024$ cột, khiến việc lập bảng thủ công và thực thi toàn bộ trở nên không khả thi.
+- Không xử lý được yếu tố trình tự thời gian hoặc trạng thái: Bảng quyết định chỉ mô tả mối quan hệ tĩnh giữa các điều kiện đầu vào và đầu ra tại một thời điểm, không phù hợp để mô tả các luồng có chuỗi trạng thái phụ thuộc vào lịch sử thao tác trước đó (khi đó cần dùng kỹ thuật **State Transition Testing**).
 
-Cho bảng sau về một quy trình check-in khách tại khách sạn. Hãy vẽ sơ đồ Activity Diagram, sau đó thiết kế các Test Scenario và Test Case để kiểm tra quy trình này.
+Nguyên tắc kết hợp và tối ưu hóa trong dự án thực tế
 
-| Mục | Nội dung |
-| --- | --- |
-| Use Case name | Check in guest at the hotel |
-| Assumption | Receptionist has logged in and is at the check-in page. |
-| Basic flow | 1. Receptionist chooses a room type from the list to search.<br>2. System shows the list of available rooms of that room type.<br>3. Receptionist chooses a room from the list of available rooms.<br>4. System shows the detail of the selected room, and the check-in date is the current date.<br>5. Receptionist enters the information of the guest and the expected check-out date and confirms the check-in.<br>6. System checks the information and records the information. |
-| Alternative flow | **Change room:** Before entering guest information in Step 5, receptionist may choose to change the room:<br>- 5A.1. Receptionist chooses another room from the list of other available rooms.<br>Continue at step 4 of the basic flow.<br><br>**Upgrade room:** Before selecting a room in Step 3, receptionist may choose to view available rooms of higher room types:<br>- 3B.1. Receptionist chooses the upgrade button.<br>- 3B.2. System shows the list of available rooms of higher room types, ordered by room type categories.<br>Continue at step 3 of the basic flow.<br><br>**Check-in by reservation:** At Step 1 of the basic flow, when there is possibly a reservation:<br>- 1A.1. Receptionist enters the guest name to search for the reservation.<br>- 1A.2. System shows the page of matched reservations.<br>- 1A.3. Receptionist chooses the correct reservation.<br>- 1A.4. System shows the list of other available rooms of the room type of the booking.<br>Continue at step 3 of the basic flow. |
-| Exception | **No reservation:** After searching reservation using guest name in Step 1A.1, if no reservation is found:<br>- 1A.2.B.1. System shows the page of no reservations.<br>Continue at step 1 of the basic flow.<br><br>**Mis-configure required information:** At Step 6 of the basic flow, when there are violations of required guest information or when the expected check-out date is before the check-in date, the system shows the message: "[data item] misconfigured, please check" and does not continue.<br>The required guest information includes: first name, last name, date of birth, gender, and ID number. |
-
-Activity diagram của quy trình check-in khách tại khách sạn được trình bày trong hình sau:
-
-![](diagrams/V0S2AU6.png)
-
-- Với Alternative flow Change room, xảy ra ngay trước bước 5 để khách hàng có thể chọn lại phòng khác, sau đó nối vào flow bước 4 để hệ thống hiển thị lại thông tin chi tiết về phòng đó.
-- Với Alternative flow Upgrade room, tùy theo ngữ cảnh thực tế mà nối flow vào. Ví dụ, sau bước 3B2, nếu nối flow vào sau bước 2: việc upgrade có thể diễn ra nhiều lần. Nếu nối flow vào trước bước 3, việc upgrade chỉ diễn ra một lần như trong sơ đồ đang vẽ.
-- Với Alternative flow Check-in by reservation, xảy ra trước bước 1 khi khách hàng đã có đặt phòng trước. 1A4 cần được nối flow vào sau bước 2, và ngay trước Alternative flow 3B1, để khách hàng có thể thực hiện upgrade. Nếu 1A4 được nối flow vào sau Alternative flow 3B1, khách hàng không thể upgrade.
-- Với Exception No reservation, xảy ra ngày sau 1A1, sau đó 1A2B1 cần được nối flow vào Alternative node trước bước 1 để có thể thực hiện từ bước 1, hoặc có thể đi vào flow 1A1 để kiểm tra reservation.
-- Với Exception Mis-configure required information, cần thực hiện trước bước 6. Exception này không được thực thi theo như mô tả "does not continue", do đó nó cần đi đến điểm kết thúc.
-
-Dựa trên Activity Diagram và Use Case Specification, ta thiết kế 6 Test Scenario cơ bản nhằm bao phủ Basic Flow, các Alternative Flow và các Exception Flow. Mỗi luồng được kiểm thử ít nhất một lần. Bộ scenario này hướng đến bao phủ các nhánh nghiệp vụ chính (Branch Coverage), không nhằm liệt kê toàn bộ đường đi khả thi (All-Paths Coverage), vì các Alternative Flow và Exception Flow có thể kết hợp với nhau hoặc được thực hiện lặp lại. Các test scenarios được trình bày trong bảng sau:
-
-| Test scenario ID | Mô tả | Flow |
-| --- | --- | --- |
-| TS-001 | Happy Path: Check-in trực tiếp thành công | 1 → 2 → 3 → 4 → 5 → 6 |
-| TS-002 | Check-in by reservation thành công | 1A1 → 1A2 → 1A3 → 1A4 → 3 → 4 → 5 → 6 |
-| TS-003 | Không tìm thấy reservation, sau đó check-in trực tiếp | 1A1 → 1A2B1 → 1 → 2 → 3 → 4 → 5 → 6 |
-| TS-004 | Upgrade room trước khi chọn phòng | 1 → 2 → 3B1 → 3B2 → 3 → 4 → 5 → 6 |
-| TS-005 | Change room trước khi nhập thông tin check-in | 1 → 2 → 3 → 4 → 5A1 → 4 → 5 → 6 |
-| TS-006 | Dữ liệu check-in không hợp lệ | 1 → 2 → 3 → 4 → 5 → ERR |
-
-Để thiết kế Test Case, ta sử dụng bộ dữ liệu mẫu sau:
-
-| Data Field             | Test Data        |
-| ---------------------- | ---------------- |
-| Receptionist Account   | `receptionist01` |
-| Room Type              | Standard         |
-| Available Room         | 101, 102         |
-| Upgrade Room Type      | Deluxe           |
-| Upgrade Available Room | 201              |
-| Guest First Name       | An               |
-| Guest Last Name        | Nguyen           |
-| Date of Birth          | 10/02/1995       |
-| Gender                 | Male             |
-| ID Number              | ID001            |
-| Reservation ID         | RES001           |
-| Reservation Guest Name | An Nguyen        |
-| Reservation Room Type  | Deluxe           |
-| Check-in Date          | 04/06/2026       |
-| Valid Check-out Date   | 05/06/2026       |
-
-Giả định kiểm thử: Ngày hiện tại của hệ thống được cố định là 04/06/2026 trong môi trường test. Các phòng 101, 102 và 201 đều còn trống. Reservation `RES001` tồn tại và thuộc về khách An Nguyen. Các test case được thực thi độc lập, với trạng thái phòng và reservation được khôi phục trước mỗi lần chạy để tránh trường hợp test case trước làm ảnh hưởng đến test case sau.
-
-Use Case Testing: Nhóm này kiểm tra các luồng Basic Flow, Alternative Flow và Exception Flow liên quan đến tìm kiếm reservation, upgrade room và change room.
-
-| Test Case ID | Test Scenario | Test Case Description                                            | Preconditions                                                                                                                  | Test Data                                                                                                            | Test Steps                                                                                                                                                                                                                                | Expected Result                                                                                                                                                                                                                                                                       |
-| ------------ | ------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TC-001       | TS-001        | Check-in trực tiếp thành công (Basic Flow)                       | Receptionist đã đăng nhập và đang ở Check-in Page. Phòng Standard 101 còn trống.                                               | Room Type: Standard; Room: 101; Guest: An Nguyen; DOB: 10/02/1995; Gender: Male; ID: ID001; Check-out: 05/06/2026    | 1. Chọn Room Type = Standard. 2. Chọn phòng 101 trong danh sách. 3. Kiểm tra thông tin phòng. 4. Nhập đầy đủ Guest Information và Check-out Date. 5. Nhấn Confirm Check-in.                                                               | 1. Hệ thống hiển thị danh sách phòng Standard còn trống. 2. Hiển thị đúng thông tin phòng 101. 3. Check-in Date mặc định là 04/06/2026. 4. Thông tin hợp lệ được chấp nhận. 5. Hệ thống ghi nhận check-in thành công cho khách An Nguyen tại phòng 101.                               |
-| TC-002       | TS-002        | Check-in thành công bằng reservation có sẵn                      | Receptionist đã đăng nhập. Reservation RES001 tồn tại. Phòng Deluxe 201 còn trống.                                             | Guest Search: An Nguyen; Reservation: RES001; Room Type: Deluxe; Room: 201; Check-out: 05/06/2026                    | 1. Chọn tìm kiếm reservation. 2. Nhập tên An Nguyen. 3. Chọn reservation RES001. 4. Chọn phòng Deluxe 201. 5. Nhập đầy đủ thông tin khách và ngày check-out. 6. Nhấn Confirm Check-in.                                                    | 1. Hiển thị các reservation khớp với tên khách. 2. Reservation RES001 được tìm thấy. 3. Hiển thị danh sách phòng Deluxe còn trống. 4. Hiển thị đúng thông tin phòng 201. 5. Check-in được ghi nhận thành công cho khách An Nguyen tại phòng 201.                                      |
-| TC-003       | TS-003        | Không tìm thấy reservation, sau đó check-in trực tiếp thành công | Receptionist đã đăng nhập. Không tồn tại reservation cho tên No Match. Phòng Standard 101 còn trống.                           | Guest Search: No Match; Room Type: Standard; Room: 101; Guest: An Nguyen; Check-out: 05/06/2026                      | 1. Chọn tìm kiếm reservation. 2. Nhập No Match. 3. Thực hiện tìm kiếm. 4. Quay về bước chọn Room Type. 5. Chọn Standard và phòng 101. 6. Nhập đầy đủ thông tin khách. 7. Nhấn Confirm Check-in.                                           | 1. Hệ thống hiển thị trang không tìm thấy reservation. 2. Cho phép quay lại bước chọn Room Type. 3. Hiển thị danh sách phòng Standard còn trống. 4. Hệ thống ghi nhận check-in thành công tại phòng 101.                                                                              |
-| TC-004       | TS-004        | Upgrade room trước khi chọn phòng                                | Receptionist đã đăng nhập. Có phòng Standard và Deluxe còn trống. Deluxe là loại phòng cao hơn Standard theo dữ liệu kiểm thử. | Original Room Type: Standard; Upgrade Room Type: Deluxe; Selected Room: 201; Guest: An Nguyen; Check-out: 05/06/2026 | 1. Chọn Room Type = Standard. 2. Tại danh sách phòng, chọn Upgrade Room. 3. Kiểm tra danh sách các loại phòng cao hơn. 4. Chọn phòng Deluxe 201. 5. Nhập đầy đủ thông tin khách và ngày check-out. 6. Nhấn Confirm Check-in.              | 1. Hệ thống hiển thị danh sách phòng thuộc các loại cao hơn Standard và còn trống. 2. Danh sách được sắp xếp theo Room Type Category. 3. Phòng Deluxe 201 có thể được chọn. 4. Hệ thống hiển thị đúng thông tin phòng 201. 5. Check-in được ghi nhận thành công tại phòng Deluxe 201. |
-| TC-005       | TS-005        | Change room trước khi nhập thông tin khách                       | Receptionist đã đăng nhập. Phòng Standard 101 và 102 còn trống.                                                                | Original Room: 101; New Room: 102; Room Type: Standard; Guest: An Nguyen; Check-out: 05/06/2026                      | 1. Chọn Room Type = Standard. 2. Chọn phòng 101. 3. Tại trang thông tin phòng, chọn Change Room. 4. Chọn phòng Standard 102. 5. Kiểm tra thông tin phòng mới. 6. Nhập đầy đủ thông tin khách và ngày check-out. 7. Nhấn Confirm Check-in. | 1. Hệ thống hiển thị danh sách các phòng khác còn trống. 2. Cho phép chọn phòng 102. 3. Hiển thị thông tin chi tiết của phòng 102 thay cho phòng 101. 4. Check-in Date là 04/06/2026. 5. Check-in được ghi nhận thành công cho phòng 102, không phải phòng 101.                       |
-
-Equivalence Partitioning: Nhóm này bao phủ TS-006, theo Use Case Specification, năm trường thông tin bắt buộc là First Name, Last Name, Date of Birth, Gender và ID Number. Với mỗi test case, chỉ một trường được để trống, tất cả trường còn lại đều hợp lệ. Cách thiết kế này giúp xác định rõ lỗi validation tương ứng.
-
-| Test Case ID | Test Scenario | Test Case Description                       | Preconditions                                                                                | Test Data                                                                                             | Test Steps                                                                                                                           | Expected Result                                                                               |
-| ------------ | ------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| TC-006       | TS-006        | Kiểm tra validation khi thiếu First Name    | Receptionist đã đăng nhập. Phòng Standard 101 còn trống. Đang ở bước nhập Guest Information. | First Name: Blank; Last Name: Nguyen; DOB: 10/02/1995; Gender: Male; ID: ID001; Check-out: 05/06/2026 | 1. Để trống First Name. 2. Nhập đầy đủ các trường còn lại. 3. Nhấn Confirm Check-in.                                                 | 1. Hiển thị `First Name misconfigured, please check`. 2. Hệ thống không ghi nhận check-in.    |
-| TC-007       | TS-006        | Kiểm tra validation khi thiếu Last Name     | Receptionist đã đăng nhập. Phòng Standard 101 còn trống. Đang ở bước nhập Guest Information. | First Name: An; Last Name: Blank; DOB: 10/02/1995; Gender: Male; ID: ID001; Check-out: 05/06/2026     | 1. Nhập First Name = An. 2. Để trống Last Name. 3. Nhập đầy đủ các trường còn lại. 4. Nhấn Confirm Check-in.                         | 1. Hiển thị `Last Name misconfigured, please check`. 2. Hệ thống không ghi nhận check-in.     |
-| TC-008       | TS-006        | Kiểm tra validation khi thiếu Date of Birth | Receptionist đã đăng nhập. Phòng Standard 101 còn trống. Đang ở bước nhập Guest Information. | First Name: An; Last Name: Nguyen; DOB: Blank; Gender: Male; ID: ID001; Check-out: 05/06/2026         | 1. Nhập First Name và Last Name hợp lệ. 2. Để trống Date of Birth. 3. Nhập đầy đủ các trường còn lại. 4. Nhấn Confirm Check-in.      | 1. Hiển thị `Date of Birth misconfigured, please check`. 2. Hệ thống không ghi nhận check-in. |
-| TC-009       | TS-006        | Kiểm tra validation khi thiếu Gender        | Receptionist đã đăng nhập. Phòng Standard 101 còn trống. Đang ở bước nhập Guest Information. | First Name: An; Last Name: Nguyen; DOB: 10/02/1995; Gender: Blank; ID: ID001; Check-out: 05/06/2026   | 1. Nhập First Name, Last Name và DOB hợp lệ. 2. Không chọn Gender. 3. Nhập các trường còn lại. 4. Nhấn Confirm Check-in.             | 1. Hiển thị `Gender misconfigured, please check`. 2. Hệ thống không ghi nhận check-in.        |
-| TC-010       | TS-006        | Kiểm tra validation khi thiếu ID Number     | Receptionist đã đăng nhập. Phòng Standard 101 còn trống. Đang ở bước nhập Guest Information. | First Name: An; Last Name: Nguyen; DOB: 10/02/1995; Gender: Male; ID: Blank; Check-out: 05/06/2026    | 1. Nhập đầy đủ First Name, Last Name, DOB và Gender. 2. Để trống ID Number. 3. Nhập Check-out Date hợp lệ. 4. Nhấn Confirm Check-in. | 1. Hiển thị `ID Number misconfigured, please check`. 2. Hệ thống không ghi nhận check-in.     |
-
-Các trường hợp có dữ liệu hợp lệ đã được kiểm thử trong TC-001 đến TC-005. Vì vậy, không cần tạo thêm một test case ECP chỉ để kiểm tra tất cả trường hợp lệ.
-
-Boundary Value Analysis: Theo Use Case Specification, Expected Check-out Date không được trước Check-in Date.
-
-| Test Case ID | Test Scenario | Test Case Description                                | Preconditions                                                                                      | Test Data                                                                                               | Test Steps                                                                                                                                                                | Expected Result                                                                                                                                          |
-| ------------ | ------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TC-011       | TS-006        | Kiểm tra Check-out Date trước Check-in Date một ngày | Receptionist đã đăng nhập. Phòng Standard 101 còn trống. Check-in Date của hệ thống là 04/06/2026. | Check-in: 04/06/2026; Check-out: 03/06/2026; Guest: An Nguyen; DOB: 10/02/1995; Gender: Male; ID: ID001 | 1. Chọn phòng Standard 101. 2. Kiểm tra Check-in Date = 04/06/2026. 3. Nhập đầy đủ thông tin khách hợp lệ. 4. Nhập Check-out Date = 03/06/2026. 5. Nhấn Confirm Check-in. | 1. Hệ thống phát hiện Check-out Date trước Check-in Date. 2. Hiển thị `Expected Check-out Date misconfigured, please check`. 3. Không ghi nhận check-in. |
-| TC-012       | TS-001        | Kiểm tra Check-out Date bằng Check-in Date           | Receptionist đã đăng nhập. Phòng Standard 101 còn trống. Check-in Date của hệ thống là 04/06/2026. | Check-in: 04/06/2026; Check-out: 04/06/2026; Guest: An Nguyen; DOB: 10/02/1995; Gender: Male; ID: ID001 | 1. Chọn phòng Standard 101. 2. Kiểm tra Check-in Date = 04/06/2026. 3. Nhập đầy đủ thông tin khách hợp lệ. 4. Nhập Check-out Date = 04/06/2026. 5. Nhấn Confirm Check-in. | 1. Check-out Date được chấp nhận theo đặc tả hiện tại. 2. Không hiển thị lỗi ngày check-out. 3. Hệ thống ghi nhận check-in thành công.                   |
-| TC-013       | TS-001        | Kiểm tra Check-out Date sau Check-in Date một ngày   | Receptionist đã đăng nhập. Phòng Standard 101 còn trống. Check-in Date của hệ thống là 04/06/2026. | Check-in: 04/06/2026; Check-out: 05/06/2026; Guest: An Nguyen; DOB: 10/02/1995; Gender: Male; ID: ID001 | 1. Chọn phòng Standard 101. 2. Kiểm tra Check-in Date = 04/06/2026. 3. Nhập đầy đủ thông tin khách hợp lệ. 4. Nhập Check-out Date = 05/06/2026. 5. Nhấn Confirm Check-in. | 1. Check-out Date được chấp nhận. 2. Không hiển thị lỗi validation. 3. Hệ thống ghi nhận check-in thành công cho phòng 101.                              |
-
-Lưu ý: TC-012 chấp nhận ngày check-out bằng ngày check-in vì đặc tả chỉ cấm ngày check-out trước ngày check-in. Đây là kết quả theo yêu cầu đã cho, không khẳng định rằng mọi khách sạn đều cho phép lưu trú không qua đêm.
-
-Decision Table Testing không cần thiết phải áp dụng vì logic kiểm tra dữ liệu tương đối đơn giản, các điều kiện validation độc lập và những trường hợp quan trọng đã được bao phủ bằng Equivalence Partitioning (ECP) và Boundary Value Analysis (BVA). Decision Table Testing đặc biệt hữu ích khi kết quả của hệ thống phụ thuộc vào sự kết hợp của nhiều điều kiện. Nếu chỉ kiểm thử từng điều kiện độc lập, ta có thể bỏ sót lỗi trong logic kết hợp. Đây là trường hợp Decision Table phát huy tác dụng.
-
-Bảng Test Coverage Matrix:
-
-| Requirement/Flow                      | Test Case ID | Technique        |
-| ------------------------------------- | ------------ | ---------------- |
-| Basic Flow — Direct Check-in          | TC-001       | Use Case Testing |
-| Alternative — Check-in by Reservation | TC-002       | Use Case Testing |
-| Exception — No Reservation            | TC-003       | Use Case Testing |
-| Alternative — Upgrade Room            | TC-004       | Use Case Testing |
-| Alternative — Change Room             | TC-005       | Use Case Testing |
-| Required Field — First Name           | TC-006       | ECP              |
-| Required Field — Last Name            | TC-007       | ECP              |
-| Required Field — Date of Birth        | TC-008       | ECP              |
-| Required Field — Gender               | TC-009       | ECP              |
-| Required Field — ID Number            | TC-010       | ECP              |
-| Check-out Date below boundary         | TC-011       | BVA              |
-| Check-out Date at boundary            | TC-012       | BVA              |
-| Check-out Date above boundary         | TC-013       | BVA              |
+- Tách bảng lớn thành các bảng con (Sub-tables): Khi một chức năng có quá nhiều điều kiện (thường từ 6 điều kiện trở lên), cần phân tách theo nhóm nghiệp vụ độc lập thành nhiều bảng quyết định nhỏ hơn có liên kết với nhau.
+- Kết hợp với phân tích rủi ro (Risk-based Testing) hoặc rút gọn bảng: Luôn ưu tiên rút gọn bảng bằng cách loại bỏ tổ hợp bất khả thi và gộp các cột có điều kiện không ảnh hưởng (`-`). Nếu số lượng cột vẫn quá lớn, ưu tiên thực thi các quy tắc có rủi ro kinh doanh cao nhất.
+- Kết hợp chặt chẽ với ECP và BVA: Mỗi điều kiện trong Bảng quyết định (ví dụ: `Đơn hàng >= 500,000 VNĐ`) thực chất đại diện cho một phân vùng tương đương. Khi chuyển đổi từng cột của bảng thành Test Case cụ thể, kiểm thử viên sẽ dùng BVA để chọn dữ liệu nhạy cảm ngay tại điểm biên (ví dụ: chọn `499,999 VNĐ` cho `F` và `500,000 VNĐ` cho `T`) nhằm tối đa hóa khả năng phát hiện lỗi trên cùng một bộ kịch bản.
 
 ### State Transition Testing
 
-#### E-commerce Order Management System
-
-**Project Overview**
-
-- Project Name: E-Commerce Order Management System (OMS)
-- Module: Order Lifecycle Management
-- Testing Technique: State Transition Testing
-- Business Context: Một công ty thương mại điện tử đang phát triển hệ thống quản lý đơn hàng. Sau khi khách hàng đặt hàng thành công, đơn hàng sẽ trải qua nhiều trạng thái tùy thuộc vào quá trình thanh toán, xử lý tại kho, vận chuyển và giao hàng. Hệ thống cho phép khách hàng hủy đơn trong một số giai đoạn nhất định. Ngoài ra, nếu đơn hàng đã thanh toán nhưng bị hủy, hệ thống phải thực hiện hoàn tiền.
-
-**Software Requirements Specification (SRS)**
-
-*BR-01. Order Creation*
-
-- Khi khách hàng đặt hàng thành công, hệ thống tạo một đơn hàng có trạng thái ban đầu là `PENDING_PAYMENT`.
-- Mỗi đơn hàng có một mã `Order ID` duy nhất.
-
-*BR-02. Payment Processing*
-
-- Khi đơn hàng ở trạng thái `PENDING_PAYMENT`:
-  - Nếu thanh toán thành công, đơn hàng chuyển sang `PAID`.
-  - Nếu thanh toán thất bại, đơn hàng vẫn ở `PENDING_PAYMENT` để khách hàng thử lại.
-  - Nếu không thanh toán trong vòng 30 phút kể từ khi tạo đơn, đơn hàng tự động chuyển sang `CANCELLED`.
-- Khi đơn hàng đã `PAID`, hệ thống không được ghi nhận thêm một lần thanh toán thành công cho cùng đơn hàng.
-
-*BR-03. Order Processing*
-
-- Khi đơn hàng ở trạng thái `PAID`, nhân viên kho có thể xác nhận bắt đầu xử lý đơn hàng.
-- Đơn hàng chuyển sang `PROCESSING`.
-- Sau khi đóng gói hoàn tất, đơn hàng chuyển sang `READY_TO_SHIP`.
-
-*BR-04. Shipping*
-
-- Khi đơn hàng ở trạng thái `READY_TO_SHIP`, nhân viên vận chuyển có thể xác nhận bàn giao đơn hàng.
-- Đơn hàng chuyển sang `SHIPPED`.
-- Khi giao hàng thành công, đơn hàng chuyển sang `DELIVERED`.
-
-*BR-05. Order Cancellation*
-
-- Khách hàng được phép hủy đơn khi đơn hàng đang ở một trong các trạng thái: `PENDING_PAYMENT`, `PAID`, `PROCESSING`.
-- Quy tắc xử lý:
-  - Nếu đơn hàng chưa thanh toán (`PENDING_PAYMENT`), hủy đơn sẽ chuyển trực tiếp sang `CANCELLED`.
-  - Nếu đơn hàng đã thanh toán (`PAID` hoặc `PROCESSING`), hủy đơn sẽ chuyển sang `REFUND_PENDING` để chờ hoàn tiền.
-  - Nếu hoàn tiền thành công, đơn hàng chuyển sang `REFUNDED`.
-  - Nếu hoàn tiền thất bại, đơn hàng vẫn ở `REFUND_PENDING` để hệ thống thử lại.
-- Khách hàng không được phép hủy đơn khi trạng thái là `READY_TO_SHIP`, `SHIPPED`, `DELIVERED`, `CANCELLED`, `REFUND_PENDING` hoặc `REFUNDED`.
-
-*BR-06. Invalid State Transition*
-
-- Nếu người dùng hoặc hệ thống gửi một yêu cầu chuyển trạng thái không hợp lệ:
-  - Hệ thống phải từ chối yêu cầu.
-  - Trạng thái đơn hàng phải giữ nguyên.
-  - Không được tạo ra tác động phụ không hợp lệ, chẳng hạn ghi nhận thêm thanh toán, tạo yêu cầu hoàn tiền hoặc bàn giao hàng.
-  - API trả về HTTP `409 Conflict` với thông báo `Invalid order state transition`.
-- Quy định này áp dụng cho các yêu cầu thay đổi trạng thái không hợp lệ; không áp dụng cho thanh toán thất bại hoặc hoàn tiền thất bại đã được định nghĩa là những kết quả nghiệp vụ hợp lệ.
-
-*BR-07. Terminal States*
-
-- Các trạng thái sau được xem là trạng thái kết thúc: `CANCELLED`, `DELIVERED`, `REFUNDED`.
-- Một khi đơn hàng đã ở trạng thái kết thúc, không được chuyển sang bất kỳ trạng thái nào khác.
-
-*BR-08. Operational Assumptions*
-
-- Để bài tập có thể kiểm thử một cách xác định, dự án thống nhất thêm các giả định:
-  - Các sự kiện được xử lý tuần tự theo thời điểm hệ thống chấp nhận.
-  - Payment Success và Refund Success chỉ được xử lý khi đơn hàng đang ở trạng thái cho phép tương ứng.
-  - Các thao tác không hợp lệ không làm thay đổi dữ liệu nghiệp vụ.
-  - Việc thanh toán, hoàn tiền và vận chuyển được mô phỏng bằng các dịch vụ giả lập (mock services) trong môi trường test.
-  - Mỗi test case có thể bắt đầu từ một đơn hàng được chuẩn bị sẵn ở trạng thái cần kiểm tra.
-
-Hãy thiết kể bảng test case đầy đủ, và xác định ít nhất năm lỗi có thể xảy ra nếu lập trình viên triển khai sai logic trạng thái.
-
----
-
-State Transition Testing là một kỹ thuật Black Box Testing dựa trên mô hình, dùng để kiểm tra hành vi của hệ thống khi nó chuyển từ trạng thái này sang trạng thái khác dưới tác động của các sự kiện.
-
-Ví dụ: `PENDING_PAYMENT + Payment Success → PAID`. Trong đó:
-
-- Current State: `PENDING_PAYMENT`
-- Event: `Payment Success`
-- Next State: `PAID`
-
-Một chuyển đổi không hợp lệ có thể là: `DELIVERED + Cancel Order → Rejected`. Trong trường hợp này, hệ thống không được chuyển sang `CANCELLED`.
-
-Sự phân biệt giữa các khái niệm State, Event, Transition và Guard được trình bày trong bảng sau:
-
-| Thuật ngữ  | Ý nghĩa                                           | Ví dụ                   |
-| ---------- | ------------------------------------------------- | ----------------------- |
-| State      | Trạng thái hiện tại của đối tượng                 | `PAID`                  |
-| Event      | Sự kiện tác động lên đối tượng                    | `Cancel Order`          |
-| Transition | Chuyển đổi từ trạng thái này sang trạng thái khác | `PAID → REFUND_PENDING` |
-| Guard      | Điều kiện cần thỏa mãn để chuyển đổi              | Order đang ở `PAID`     |
-| Action     | Hành động thực hiện khi xử lý sự kiện             | Tạo yêu cầu hoàn tiền   |
-
-> Một Event không nhất thiết phải làm thay đổi State.
-
-Ví dụ: `PENDING_PAYMENT + Payment Failed → PENDING_PAYMENT`
-
-Đây là một chuyển đổi tự quay lại trạng thái cũ (*self-transition*), nhưng hệ thống vẫn phải xử lý kết quả thanh toán thất bại.
-
-Tương tự: `REFUND_PENDING + Refund Failed → REFUND_PENDING`
-
-Đây là hành vi hợp lệ theo yêu cầu, không phải Invalid Transition.
-
-Các mức độ bao phủ được trình bày trong bảng sau:
-
-| Coverage                     | Ý nghĩa                                                            |
-| ---------------------------- | ------------------------------------------------------------------ |
-| State Coverage               | Mỗi trạng thái được đi qua ít nhất một lần                         |
-| Valid Transition Coverage    | Mỗi chuyển đổi hợp lệ được thực hiện ít nhất một lần               |
-| Invalid Transition Coverage  | Các chuyển đổi không hợp lệ được kiểm tra theo phạm vi xác định    |
-| Transition Pair Coverage     | Mỗi cặp chuyển đổi hợp lệ liên tiếp được thực hiện ít nhất một lần |
-| Transition Sequence Coverage | Kiểm tra các chuỗi chuyển đổi có độ dài được xác định              |
-
-State Coverage yếu hơn Transition Coverage: đi qua tất cả trạng thái không đồng nghĩa đã kiểm thử tất cả cách chuyển đến hoặc rời khỏi từng trạng thái.
-
-Từ tài liệu SRS, ta xác định được 9 trạng thái trong bảng sau:
-
-| State ID | State Name      | Description                | Type         |
-| -------- | --------------- | -------------------------- | ------------ |
-| S1       | PENDING_PAYMENT | Chờ thanh toán             | Non-terminal |
-| S2       | PAID            | Đã thanh toán              | Non-terminal |
-| S3       | PROCESSING      | Đang xử lý tại kho         | Non-terminal |
-| S4       | READY_TO_SHIP   | Đã đóng gói, sẵn sàng giao | Non-terminal |
-| S5       | SHIPPED         | Đã bàn giao vận chuyển     | Non-terminal |
-| S6       | DELIVERED       | Đã giao hàng thành công    | Terminal     |
-| S7       | CANCELLED       | Đã hủy khi chưa thanh toán | Terminal     |
-| S8       | REFUND_PENDING  | Đang chờ hoàn tiền         | Non-terminal |
-| S9       | REFUNDED        | Đã hoàn tiền thành công    | Terminal     |
-
-Danh sách sự kiện được trình bày trong bảng sau:
-
-| Event ID | Event               |
-| -------- | ------------------- |
-| E1       | Payment Success     |
-| E2       | Payment Failed      |
-| E3       | Payment Timeout     |
-| E4       | Start Processing    |
-| E5       | Finish Packing      |
-| E6       | Handover to Carrier |
-| E7       | Delivery Success    |
-| E8       | Cancel Order        |
-| E9       | Refund Success      |
-| E10      | Refund Failed       |
-
-Bảng State Transition Table được trình bày như sau:
-
-| Transition ID | Current State   | Event               | Next State      | Expected Action                 |
-| ------------- | --------------- | ------------------- | --------------- | ------------------------------- |
-| T01           | PENDING_PAYMENT | Payment Success     | PAID            | Ghi nhận thanh toán             |
-| T02           | PENDING_PAYMENT | Payment Failed      | PENDING_PAYMENT | Thông báo thất bại, cho thử lại |
-| T03           | PENDING_PAYMENT | Payment Timeout     | CANCELLED       | Hủy đơn khi đủ 30 phút          |
-| T04           | PENDING_PAYMENT | Cancel Order        | CANCELLED       | Hủy đơn, không hoàn tiền        |
-| T05           | PAID            | Start Processing    | PROCESSING      | Bắt đầu xử lý tại kho           |
-| T06           | PAID            | Cancel Order        | REFUND_PENDING  | Tạo yêu cầu hoàn tiền           |
-| T07           | PROCESSING      | Finish Packing      | READY_TO_SHIP   | Xác nhận đóng gói               |
-| T08           | PROCESSING      | Cancel Order        | REFUND_PENDING  | Tạo yêu cầu hoàn tiền           |
-| T09           | READY_TO_SHIP   | Handover to Carrier | SHIPPED         | Ghi nhận bàn giao               |
-| T10           | SHIPPED         | Delivery Success    | DELIVERED       | Xác nhận giao thành công        |
-| T11           | REFUND_PENDING  | Refund Success      | REFUNDED        | Ghi nhận hoàn tiền              |
-| T12           | REFUND_PENDING  | Refund Failed       | REFUND_PENDING  | Ghi nhận thất bại, chờ thử lại  |
-
-Ta có 12 valid transitions. Trong đó, T02 và T12 là các self-transitions.
-
-Bảng Invalid Transition Table được trình bày như sau:
-
-| Invalid ID | Current State   | Event               | Expected Result             |
-| ---------- | --------------- | ------------------- | --------------------------- |
-| IT01       | PAID            | Payment Success     | Reject, giữ PAID            |
-| IT02       | PROCESSING      | Payment Success     | Reject, giữ PROCESSING      |
-| IT03       | READY_TO_SHIP   | Cancel Order        | Reject, giữ READY_TO_SHIP   |
-| IT04       | SHIPPED         | Cancel Order        | Reject, giữ SHIPPED         |
-| IT05       | DELIVERED       | Cancel Order        | Reject, giữ DELIVERED       |
-| IT06       | CANCELLED       | Payment Success     | Reject, giữ CANCELLED       |
-| IT07       | REFUNDED        | Refund Success      | Reject, giữ REFUNDED        |
-| IT08       | PENDING_PAYMENT | Start Processing    | Reject, giữ PENDING_PAYMENT |
-| IT09       | PAID            | Handover to Carrier | Reject, giữ PAID            |
-| IT10       | SHIPPED         | Refund Success      | Reject, giữ SHIPPED         |
-
-Ta không cần liệt kê mọi cặp State–Event không hợp lệ ngay lập tức. Trước tiên, chọn các trường hợp có rủi ro nghiệp vụ cao. Mỗi trường hợp phải trả về HTTP `409 Conflict`, thông báo `Invalid order state transition` và không phát sinh tác động phụ không hợp lệ.
-
-Tập đường đi sau có thể bao phủ toàn bộ 12 chuyển đổi theo All Valid Transitions Coverage:
-
-| Path | Transition Sequence               |
-| ---- | --------------------------------- |
-| P1   | T02 → T01 → T05 → T07 → T09 → T10 |
-| P2   | T03                               |
-| P3   | T04                               |
-| P4   | T01 → T06 → T12 → T11             |
-| P5   | T01 → T05 → T08 → T11             |
-
-Transition Pair Coverage kiểm tra các cặp chuyển đổi hợp lệ có thể diễn ra liên tiếp. Để không bỏ sót, ta có thể lập bảng các cặp chuyển đổi dựa trên trạng thái đích của chuyển đổi thứ nhất và trạng thái nguồn của chuyển đổi thứ hai:
-
-| First Transition | Possible Next Transitions |
-| ---------------- | ------------------------- |
-| T01              | T05, T06                  |
-| T02              | T01, T02, T03, T04        |
-| T03              | Không có                  |
-| T04              | Không có                  |
-| T05              | T07, T08                  |
-| T06              | T11, T12                  |
-| T07              | T09                       |
-| T08              | T11, T12                  |
-| T09              | T10                       |
-| T10              | Không có                  |
-| T11              | Không có                  |
-| T12              | T11, T12                  |
-
-Vậy có **16 cặp chuyển đổi hợp lệ** theo mô hình này. Một bộ test đạt 100% Valid Transition Coverage chưa chắc đạt 100% Transition Pair Coverage. Ví dụ, T01 và T06 có thể đều được thực hiện, nhưng cặp `T01 → T06` chưa chắc đã xuất hiện trong một chuỗi kiểm thử.
-
-Để test case dễ thực thi, ta sử dụng các dữ liệu mẫu:
-
-| Field                  | Test Data           |
-| ---------------------- | ------------------- |
-| Customer ID            | CUST001             |
-| Order ID               | ORD1001 đến ORD1030 |
-| Order Amount           | 1,500,000 VND       |
-| Payment Method         | Bank Transfer       |
-| Payment Transaction ID | PAY001              |
-| Refund Transaction ID  | REF001              |
-| Carrier                | GHN                 |
-| Warehouse Staff        | WH001               |
-| Shipping Staff         | SH001               |
-
-Valid Transition Test Cases:
-
-| TC ID     | Description             | Preconditions                            | Test Data                       | Test Steps                                                                      | Expected Result                                                                   |
-| --------- | ----------------------- | ---------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| TC-ST-001 | Thanh toán thành công   | Order ở PENDING_PAYMENT                  | ORD1001; PAY001; 1,500,000 VND  | 1. Mở ORD1001. 2. Giả lập Payment Success. 3. Kiểm tra trạng thái và giao dịch. | Order chuyển PAID; thanh toán được ghi nhận một lần                               |
-| TC-ST-002 | Thanh toán thất bại     | Order ở PENDING_PAYMENT                  | ORD1002; Payment Failed         | 1. Mở ORD1002. 2. Giả lập Payment Failed. 3. Kiểm tra trạng thái.               | Order vẫn PENDING_PAYMENT; cho phép thử lại; không ghi nhận thanh toán thành công |
-| TC-ST-003 | Hết hạn thanh toán      | Order ở PENDING_PAYMENT; chưa thanh toán | ORD1003; elapsed time = 30 phút | 1. Tạo đơn. 2. Giả lập thời gian đạt mốc 30 phút. 3. Chạy xử lý timeout.        | Order chuyển CANCELLED; không tạo yêu cầu hoàn tiền                               |
-| TC-ST-004 | Hủy đơn chưa thanh toán | Order ở PENDING_PAYMENT                  | ORD1004; Cancel Order           | 1. Mở ORD1004. 2. Chọn Cancel Order. 3. Xác nhận hủy.                           | Order chuyển CANCELLED; không tạo yêu cầu hoàn tiền                               |
-| TC-ST-005 | Bắt đầu xử lý đơn       | Order ở PAID                             | ORD1005; WH001                  | 1. Mở ORD1005. 2. Chọn Start Processing.                                        | Order chuyển PROCESSING                                                           |
-| TC-ST-006 | Hủy đơn đã thanh toán   | Order ở PAID                             | ORD1006; Cancel Order           | 1. Mở ORD1006. 2. Chọn Cancel Order. 3. Xác nhận.                               | Order chuyển REFUND_PENDING; tạo yêu cầu hoàn tiền                                |
-| TC-ST-007 | Hoàn tất đóng gói       | Order ở PROCESSING                       | ORD1007; WH001                  | 1. Mở ORD1007. 2. Chọn Finish Packing.                                          | Order chuyển READY_TO_SHIP                                                        |
-| TC-ST-008 | Hủy đơn đang xử lý      | Order ở PROCESSING                       | ORD1008; Cancel Order           | 1. Mở ORD1008. 2. Chọn Cancel Order.                                            | Order chuyển REFUND_PENDING; tạo yêu cầu hoàn tiền                                |
-| TC-ST-009 | Bàn giao vận chuyển     | Order ở READY_TO_SHIP                    | ORD1009; Carrier = GHN          | 1. Mở ORD1009. 2. Chọn Handover to Carrier.                                     | Order chuyển SHIPPED; ghi nhận bàn giao                                           |
-| TC-ST-010 | Giao hàng thành công    | Order ở SHIPPED                          | ORD1010; Delivery Success       | 1. Mở ORD1010. 2. Giả lập Delivery Success.                                     | Order chuyển DELIVERED                                                            |
-| TC-ST-011 | Hoàn tiền thành công    | Order ở REFUND_PENDING                   | ORD1011; REF001                 | 1. Mở ORD1011. 2. Giả lập Refund Success.                                       | Order chuyển REFUNDED; ghi nhận hoàn tiền                                         |
-| TC-ST-012 | Hoàn tiền thất bại      | Order ở REFUND_PENDING                   | ORD1012; Refund Failed          | 1. Mở ORD1012. 2. Giả lập Refund Failed.                                        | Order vẫn REFUND_PENDING; ghi nhận thất bại; có thể thử lại                       |
-
-Invalid Transition Test Cases:
-
-| TC ID     | Description                        | Preconditions           | Test Data                    | Test Steps                                                                     | Expected Result                                                      |
-| --------- | ---------------------------------- | ----------------------- | ---------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| TC-ST-013 | Thanh toán lại đơn đã PAID         | Order ở PAID            | ORD1013; Payment Success     | 1. Gửi Payment Success lần nữa. 2. Kiểm tra response, trạng thái và giao dịch. | HTTP 409; trạng thái PAID giữ nguyên; không ghi nhận thêm thanh toán |
-| TC-ST-014 | Thanh toán khi đơn đang PROCESSING | Order ở PROCESSING      | ORD1014; Payment Success     | 1. Gửi Payment Success. 2. Kiểm tra response và dữ liệu.                       | HTTP 409; giữ PROCESSING; không ghi nhận thêm thanh toán             |
-| TC-ST-015 | Hủy đơn đã READY_TO_SHIP           | Order ở READY_TO_SHIP   | ORD1015; Cancel Order        | 1. Gửi Cancel Order. 2. Kiểm tra response.                                     | HTTP 409; giữ READY_TO_SHIP; không tạo refund                        |
-| TC-ST-016 | Hủy đơn đã SHIPPED                 | Order ở SHIPPED         | ORD1016; Cancel Order        | 1. Gửi Cancel Order. 2. Kiểm tra response.                                     | HTTP 409; giữ SHIPPED; không tạo refund                              |
-| TC-ST-017 | Hủy đơn đã DELIVERED               | Order ở DELIVERED       | ORD1017; Cancel Order        | 1. Gửi Cancel Order. 2. Kiểm tra response.                                     | HTTP 409; giữ DELIVERED                                              |
-| TC-ST-018 | Thanh toán đơn đã CANCELLED        | Order ở CANCELLED       | ORD1018; Payment Success     | 1. Gửi Payment Success. 2. Kiểm tra response và dữ liệu.                       | HTTP 409; giữ CANCELLED; không ghi nhận thanh toán                   |
-| TC-ST-019 | Hoàn tiền lại đơn đã REFUNDED      | Order ở REFUNDED        | ORD1019; Refund Success      | 1. Gửi Refund Success lần nữa. 2. Kiểm tra response và giao dịch.              | HTTP 409; giữ REFUNDED; không ghi nhận thêm hoàn tiền                |
-| TC-ST-020 | Xử lý đơn chưa thanh toán          | Order ở PENDING_PAYMENT | ORD1020; Start Processing    | 1. Gửi Start Processing. 2. Kiểm tra response.                                 | HTTP 409; giữ PENDING_PAYMENT                                        |
-| TC-ST-021 | Bàn giao đơn chưa xử lý            | Order ở PAID            | ORD1021; Handover to Carrier | 1. Gửi Handover to Carrier. 2. Kiểm tra response.                              | HTTP 409; giữ PAID; không ghi nhận bàn giao                          |
-| TC-ST-022 | Hoàn tiền đơn đang vận chuyển      | Order ở SHIPPED         | ORD1022; Refund Success      | 1. Gửi Refund Success. 2. Kiểm tra response.                                   | HTTP 409; giữ SHIPPED; không ghi nhận hoàn tiền                      |
-
-Các test case đơn lẻ phía trên chủ yếu kiểm tra một chuyển đổi tại một thời điểm. Để kiểm tra hành vi xuyên suốt, ta cần thêm các test cases kiểm tra chuỗi chuyển đổi:
-
-| TC ID     | Description                                   | Preconditions               | Test Steps                                                                        | Expected Result                                                                  |
-| --------- | --------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| TC-ST-023 | Hoàn tất toàn bộ vòng đời đơn hàng            | Order mới ở PENDING_PAYMENT | Payment Success → Start Processing → Finish Packing → Handover → Delivery Success | Trạng thái lần lượt: PAID → PROCESSING → READY_TO_SHIP → SHIPPED → DELIVERED     |
-| TC-ST-024 | Thanh toán thất bại rồi thanh toán thành công | Order ở PENDING_PAYMENT     | Payment Failed → Payment Success                                                  | Trạng thái: PENDING_PAYMENT → PAID; chỉ ghi nhận thanh toán thành công một lần   |
-| TC-ST-025 | Hủy đơn đang xử lý và hoàn tiền               | Order ở PENDING_PAYMENT     | Payment Success → Start Processing → Cancel Order → Refund Success                | Trạng thái: PAID → PROCESSING → REFUND_PENDING → REFUNDED                        |
-| TC-ST-026 | Hoàn tiền thất bại rồi thử lại thành công     | Order ở REFUND_PENDING      | Refund Failed → Refund Success                                                    | Trạng thái: REFUND_PENDING → REFUNDED; chỉ ghi nhận một lần hoàn tiền thành công |
-
-Bốn test case này giúp kiểm tra những chuỗi nghiệp vụ quan trọng. Tuy nhiên, chúng **chưa bảo đảm 100% Transition Pair Coverage** vì chưa bao phủ toàn bộ 16 cặp đã liệt kê. Muốn đạt 100%, cần đối chiếu từng cặp với các chuỗi thực thi và bổ sung các chuỗi còn thiếu.
-
-Phân tích các lỗi tiềm ẩn: Dưới đây là những lỗi thường gặp khi triển khai hệ thống quản lý trạng thái:
-
-| Defect ID | Potential Defect                                                 | Hậu quả                                     |
-| --------- | ---------------------------------------------------------------- | ------------------------------------------- |
-| BUG-01    | Đơn đã PAID vẫn cho phép Payment Success lần nữa                 | Nguy cơ ghi nhận thanh toán trùng           |
-| BUG-02    | Đơn SHIPPED vẫn cho phép Cancel Order                            | Hủy đơn khi hàng đã vận chuyển              |
-| BUG-03    | Đơn PAID bị hủy trực tiếp sang CANCELLED                         | Bỏ qua quy trình hoàn tiền                  |
-| BUG-04    | Refund Failed làm đơn chuyển REFUNDED                            | Hiển thị đã hoàn tiền dù giao dịch thất bại |
-| BUG-05    | Payment Timeout vẫn hủy đơn đã PAID                              | Mất tính nhất quán trạng thái               |
-| BUG-06    | Đơn DELIVERED vẫn có thể chuyển trạng thái                       | Vi phạm Terminal State                      |
-| BUG-07    | Đơn PENDING_PAYMENT được chuyển thẳng sang SHIPPED               | Bỏ qua thanh toán và xử lý kho              |
-| BUG-08    | Hai yêu cầu Cancel Order tạo hai refund requests                 | Nguy cơ hoàn tiền trùng                     |
-| BUG-09    | Payment Success đến trễ sau khi đơn CANCELLED vẫn được chấp nhận | Đơn đã hủy nhưng phát sinh thanh toán       |
-| BUG-10    | API trả 409 nhưng vẫn cập nhật dữ liệu                           | Trạng thái và phản hồi API không nhất quán  |
-
-Trong thực tế, BUG-08 và BUG-09 đặc biệt đáng quan tâm vì chúng liên quan đến xử lý bất đồng bộ và các yêu cầu đến gần như đồng thời.
-
----
+### Use Case Testing
 
 ## Experience-based Techniques
 
