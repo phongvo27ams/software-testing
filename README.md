@@ -319,120 +319,168 @@ Về Chi phí chất lượng (Cost of Quality):
 
 ### Seven Testing Principles
 
-#### Nhận diện và giải mã nguyên lý từ các phát biểu trong dự án
+#### Nền tảng Quản lý Bệnh viện và Kê đơn Thông minh MedCore HIS
 
-Bối cảnh: Trong quá trình làm việc tại một công ty phần mềm, bạn thường xuyên nghe thấy các đồng nghiệp, Quản lý dự án (PM) hoặc khách hàng đưa ra những phát biểu hoặc đề xuất sau đây:
+Bạn là Kiểm thử viên cao cấp (Senior QA Engineer) tham gia dự án triển khai *MedCore HIS* — hệ thống quản lý bệnh viện tổng thể, hồ sơ bệnh án điện tử (EMR) và kê đơn thuốc thông minh cho một mạng lưới gồm 5 bệnh viện đa khoa lớn.
 
-- Phát biểu A (Khách hàng): "Đội ngũ của các bạn đã kiểm thử suốt 2 tuần và báo cáo không còn lỗi nào nữa. Như vậy tôi có thể hoàn toàn yên tâm rằng phần mềm này đã sạch bóng 100% lỗi và sẽ không bao giờ gặp sự cố khi vận hành thực tế."
-- Phát biểu B (Trưởng nhóm kiểm thử): "Thống kê 3 phiên bản gần đây cho thấy 80% số lượng lỗi nghiêm trọng đều nằm ở hai mô-đun 'Thanh toán trực tuyến' và 'Đồng bộ tồn kho'. Vì vậy, ở đợt kiểm thử tuần tới, chúng ta sẽ dồn phần lớn thời gian và nhân lực vào hai mô-đun này thay vì chia đều cho cả 15 mô-đun của hệ thống."
-- Phát biểu C (Thực tập sinh kiểm thử): "Chức năng đăng ký tài khoản có 10 trường nhập liệu, mỗi trường chấp nhận hàng triệu tổ hợp ký tự khác nhau. Em dự định sẽ viết kịch bản kiểm thử tất cả mọi tổ hợp dữ liệu có thể nhập vào để đảm bảo không sót trường hợp nào."
-- Phát biểu D (Chuyên viên kiểm thử tự động): "Bộ kịch bản kiểm thử hồi quy tự động (Automated Regression Suite) gồm 500 Test Cases của chúng ta chạy suốt 6 tháng qua đều báo xanh (Pass) và không tìm thêm được lỗi mới nào. Tuy nhiên, người dùng thực tế vẫn liên tục phàn nàn về các lỗi phát sinh ở những tính năng vừa cập nhật."
-- Phát biểu E (Quản lý dự án): "Dự án xây dựng ứng dụng đặt đồ ăn nội bộ cho công ty không cần áp dụng quy trình kiểm thử khắt khe và tốn kém như dự án phần mềm điều khiển thiết bị y tế bệnh viện mà chúng ta làm tháng trước."
+Kiến trúc của MedCore HIS gồm 10 module vận hành, trong đó nổi bật 5 phân hệ tiêu biểu sau:
 
-Yêu cầu: Với mỗi phát biểu trên (từ A đến E), hãy chỉ rõ phát biểu đó đang minh họa hoặc vi phạm nguyên lý nào trong Bảy nguyên lý cơ bản của kiểm thử.
+1. Phân hệ Khám bệnh và Kê đơn thuốc điện tử (e-Prescribing): Cho phép bác sĩ tại phòng khám và khoa cấp cứu lập đơn thuốc trực tiếp trên máy tính hoặc máy tính bảng tại buồng bệnh.
+2. Động cơ Cảnh báo Tương tác thuốc và Chống chỉ định (Drug Interaction Engine): Tự động đối chiếu các thuốc trong đơn với hồ sơ dị ứng, tuổi, cân nặng, chỉ số chức năng gan/thận và tình trạng thai kỳ của bệnh nhân để phát cảnh báo an toàn trước khi bác sĩ ký duyệt đơn.
+3. Phân hệ Thanh toán Viện phí và Giám định Bảo hiểm Y tế (Billing & BHYT Claim): Tự động tính mức đồng chi trả, trần thanh toán và xuất dữ liệu giám định theo các thông tư quy định hiện hành của Bảo hiểm Y tế.
+4. Phân hệ Kết nối Thiết bị Xét nghiệm tự động (LIS Integration): Đồng bộ kết quả phân tích sinh hóa, huyết học từ các máy xét nghiệm chuyên dụng vào hồ sơ bệnh án theo thời gian thực.
+5. Cổng thông tin Bệnh viện và Cẩm nang Sức khỏe cộng đồng (Public Hospital Portal): Trang web công khai đăng tải bài viết kiến thức y khoa, tin tức sự kiện, lịch khám tổng quát tham khảo và sơ đồ hướng dẫn đường đi trong bệnh viện.
 
----
+Trong quá trình nâng cấp hệ thống lên phiên bản `v2.5` để chuẩn bị đưa vào vận hành đồng loạt (Go-Live) trên toàn bộ 5 bệnh viện, 7 tình huống thực tế sau đây đã liên tiếp diễn ra:
 
-::: info INFO
-Trong hơn 50 năm phát triển của ngành kỹ thuật phần mềm, bảy nguyên lý dưới đây đã được đúc kết và trở thành kim chỉ nam cho mọi hoạt động kiểm thử:
+- Tình huống A: Sau khi đội QA hoàn tất thực thi 600 kịch bản kiểm thử chức năng cho Phân hệ Khám bệnh và Kê đơn thuốc với tỷ lệ đạt (Pass) 100%, Quản lý dự án (PM) đề xuất hủy bỏ giai đoạn chạy thử nghiệm thí điểm (Pilot Rollout) tại 1 bệnh viện và cho phép triển khai đồng loạt ngay lập tức trên cả 5 bệnh viện. PM lập luận rằng tỷ lệ Pass 100% trên 600 kịch bản đã chứng minh phân hệ hoàn toàn sạch lỗi và tuyệt đối an toàn.
+- Tình huống B: Lo ngại rủi ro y khoa, Giám đốc Chuyên môn của mạng lưới bệnh viện gửi văn bản yêu cầu đội QA trước khi nghiệm thu phải kiểm thử đầy đủ mọi tổ hợp có thể xảy ra của Động cơ Cảnh báo Tương tác thuốc — bao gồm danh mục 2.000 hoạt chất thuốc, đơn thuốc phối hợp từ 2 đến 8 loại thuốc, kết hợp với 5 nhóm độ tuổi, 4 mức suy giảm chức năng gan/thận, 3 trạng thái thai kỳ/cho con bú và lịch sử dị ứng.
+- Tình huống C: Khi cần cập nhật Thông tư mới về mức trần đồng chi trả vào Phân hệ Thanh toán và Giám định BHYT, Trưởng nhóm kỹ thuật (Tech Lead) đề nghị không mời QA tham gia rà soát tài liệu đặc tả yêu cầu (SRS) và thiết kế cơ sở dữ liệu ngay từ đầu để đội QA tập trung làm việc khác; thay vào đó cứ để đội phát triển lập trình xong trong 6 tuần rồi bàn giao QA kiểm thử một lượt. Đến tuần thứ 7 (chỉ còn 1 tuần trước hạn triển khai), QA phát hiện kiến trúc bảng dữ liệu bị thiết kế sai quy tắc tách tỷ lệ chi trả cho thuốc ngoài danh mục, buộc dự án phải sửa lại toàn bộ từ tầng cơ sở dữ liệu, API cho đến giao diện và trễ hạn 3 tuần.
+- Tình huống D: Báo cáo tổng hợp lỗi qua 3 phiên bản trước (`v2.2`, `v2.3`, `v2.4`) của MedCore HIS chỉ ra rằng 82% tổng số khiếm khuyết mức độ Nghiêm trọng (Critical và High) đều tập trung tại đúng 2 phân hệ là Thanh toán & Giám định BHYT và Kết nối Thiết bị Xét nghiệm (trong tổng số 10 module của toàn hệ thống). Tuy vậy, khi lập kế hoạch kiểm thử cho phiên bản `v2.5`, người điều phối dự án vẫn yêu cầu chia đều quỹ thời gian của 4 kiểm thử viên cho cả 10 module (mỗi module 10% nguồn lực) để đảm bảo mọi phân hệ được đối xử đồng đều.
+- Tình huống E: Từ phiên bản `v2.0` đến `v2.4`, đội QA duy trì việc chạy lại chính xác bộ 350 kịch bản kiểm thử hồi quy tự động đã được thiết kế từ giai đoạn đầu dự án mà không chỉnh sửa hay bổ sung kịch bản mới. Trong 3 chu kỳ phát hành gần nhất, bộ kiểm thử này luôn đạt kết quả Pass 100% và không phát hiện thêm bất kỳ lỗi nào; tuy nhiên, các bệnh viện liên tục gửi báo cáo sự cố thực tế phát sinh khi bác sĩ áp dụng các phác đồ phối hợp thuốc thế hệ mới hoặc khi thao tác kê đơn trên máy tính bảng tại buồng bệnh.
+- Tình huống F: Để thống nhất tiêu chuẩn chất lượng chung cho dự án, một quản lý mới đề xuất áp dụng quy trình kiểm thử chặt chẽ giống hệt nhau (bao gồm quy trình Inspection chính thức cho mọi tài liệu, yêu cầu độ bao phủ nhánh mã nguồn cao, kiểm thử tải và xác minh đa lớp) cho cả Động cơ Cảnh báo Tương tác thuốc lẫn Cổng thông tin Bệnh viện và Cẩm nang Sức khỏe cộng đồng.
+- Tình huống G: Phiên bản nâng cấp của Động cơ Cảnh báo Tương tác thuốc vượt qua toàn bộ các bài kiểm thử theo tài liệu đặc tả yêu cầu mà không còn bất kỳ lỗi kỹ thuật nào (đúng 100% logic phần mềm). Tuy nhiên, khi đưa vào dùng thử tại Khoa Cấp cứu, đội ngũ bác sĩ phản ứng gay gắt và từ chối sử dụng, đòi quay lại viết đơn giấy. Nguyên nhân là mỗi khi bác sĩ kê một đơn gồm 5 loại thuốc, hệ thống bật liên tiếp 6 cửa sổ cảnh báo (bao gồm cả các tương tác mức độ rất nhẹ không ảnh hưởng lâm sàng), bắt buộc bác sĩ phải gõ lý do giải trình và bấm xác nhận 4 bước cho từng cảnh báo, gây chậm trễ nghiêm trọng quy trình cấp cứu bệnh nhân.
 
-1. Kiểm thử chỉ chứng minh sự hiện diện của lỗi, chứ không chứng minh được sự vắng mặt của lỗi (Testing shows the presence of defects, not their absence).
-2. Kiểm thử vét cạn là điều không thể (Exhaustive testing is impossible).
-3. Kiểm thử sớm giúp tiết kiệm thời gian và chi phí (Early testing saves time and money).
-4. Sự tập trung của lỗi (Defects cluster together — tuân theo nguyên lý Pareto 80/20).
-5. Nghịch lý thuốc trừ sâu/Bộ kiểm thử bị hao mòn (Beware of the pesticide paradox/Tests wear out).
-6. Kiểm thử phụ thuộc vào ngữ cảnh (Testing is context dependent).
-7. Ngụy biện về việc không có lỗi (Absence-of-errors is a fallacy).
-:::
+**Nhiệm vụ 1: Nhận diện và ánh xạ Bảy nguyên lý kiểm thử (Mapping & Diagnosis)**
 
-- Phát biểu A (Khách hàng): Đang vi phạm Nguyên lý 1. Hoạt động kiểm thử chỉ có thể chứng minh rằng phần mềm có tồn tại khiếm khuyết khi phát hiện ra lỗi, chứ không bao giờ có thể chứng minh một phần mềm là hoàn toàn sạch bóng 100% lỗi. Việc không tìm thấy lỗi sau 2 tuần chỉ có nghĩa là các kịch bản kiểm thử đã thực thi chưa kích hoạt trúng vào các lỗi tiềm ẩn còn ẩn giấu trong hệ thống, do đó đội ngũ dự án vẫn cần có kế hoạch giám sát và hỗ trợ sau khi phát hành.
-- Phát biểu B (Trưởng nhóm kiểm thử): Đang minh họa trực tiếp Nguyên lý 4. Theo nguyên lý Pareto (quy luật 80/20) trong kỹ thuật phần mềm, phần lớn các khiếm khuyết thường không phân bố đồng đều mà tập trung dày đặc ở một số ít mô-đun có độ phức tạp cao, thay đổi mã nguồn thường xuyên hoặc tích hợp nhiều thành phần. Việc sử dụng dữ liệu lỗi trong quá khứ để phân bổ trọng tâm nguồn lực kiểm thử vào hai mô-đun rủi ro cao là một chiến lược quản lý kiểm thử dựa trên rủi ro (Risk-based Testing) hoàn toàn chính xác.
-- Phát biểu C (Thực tập sinh kiểm thử): Đang vi phạm Nguyên lý 2. Việc kiểm thử toàn bộ mọi tổ hợp dữ liệu đầu vào và mọi điều kiện tiên quyết (kiểm thử vét cạn) là bất khả thi về mặt toán học, thời gian và ngân sách đối với hầu hết các hệ thống phần mềm thực tế. Thay vì cố gắng bao phủ mọi tổ hợp vô hạn, kiểm thử viên cần áp dụng kỹ thuật phân tích rủi ro và các kỹ thuật thiết kế kiểm thử hộp đen (như phân vùng tương đương, phân tích giá trị biên) để chọn lọc ra tập hợp dữ liệu đại diện tối ưu nhất.
-- Phát biểu D (Chuyên viên kiểm thử tự động): Đang minh họa hệ quả của Nguyên lý 5. Giống như côn trùng dần kháng thuốc nếu chỉ phun lặp đi lặp lại một loại thuốc trừ sâu, một bộ kịch bản kiểm thử chạy lặp lại nhiều lần qua các phiên bản sẽ mất dần khả năng phát hiện các lỗi mới. Để khắc phục tình trạng này, đội ngũ kiểm thử cần thường xuyên rà soát, cập nhật dữ liệu kiểm thử, loại bỏ các kịch bản lỗi thời và bổ sung thêm các kịch bản mới bao phủ các tính năng vừa cập nhật.
-- Phát biểu E (Quản lý dự án): Đang minh họa đúng đắn Nguyên lý 6. Hoạt động kiểm thử không áp dụng một khuôn mẫu cứng nhắc cho mọi dự án mà phải được điều chỉnh linh hoạt dựa trên lĩnh vực hoạt động, mức độ rủi ro và mục tiêu kinh doanh. Phần mềm điều khiển thiết bị y tế liên quan trực tiếp đến tính mạng con người nên đòi hỏi quy trình kiểm thử nghiêm ngặt và tuân thủ tiêu chuẩn an toàn khắt khe, trong khi ứng dụng đặt đồ ăn nội bộ có mức độ rủi ro thấp hơn nhiều nên có thể áp dụng quy trình kiểm thử tinh gọn để tối ưu chi phí.
+Dựa trên 7 tình huống thực tế (A, B, C, D, E, F, G) trong dự án MedCore HIS, hãy lập một bảng ánh xạ xác định:
 
-#### Phân tích chiến lược kiểm thử tối ưu
+1. Mỗi tình huống đang minh họa trực tiếp hoặc vi phạm nguyên lý nào trong Seven Testing Principles của ISTQB.
+2. Phân tích ngắn gọn dấu hiệu cốt lõi trong từng tình huống cho thấy sự liên hệ với nguyên lý tương ứng.
 
-Bối cảnh: Bạn được giao phụ trách kiểm thử chức năng "Tính điểm tín dụng và phê duyệt khoản vay tự động" của một ứng dụng tài chính. Hệ thống yêu cầu người dùng nhập vào 12 thông tin đầu vào (Độ tuổi, Thu nhập hàng tháng, Số năm công tác, Lịch sử nợ xấu, Giá trị tài sản đảm bảo, Số tiền vay, Kỳ hạn vay...).
+**Nhiệm vụ 2: Lập luận phản biện chuyên môn cho các quyết định quản lý (Tình huống A, C và G)**
 
-- Bạn chỉ có 3 ngày để hoàn thành việc kiểm thử chức năng này trước khi phát hành.
-- Trong quá khứ, bộ kịch bản kiểm thử cũ gồm 150 Test Cases đã được chạy lặp đi lặp lại qua 5 lần cập nhật phần mềm nhưng không còn phát hiện ra lỗi nào mới, mặc dù khách hàng vẫn báo cáo các lỗi tính toán sai lãi suất ở những gói vay mới.
-- Dữ liệu lịch sử của dự án cho thấy phần lớn lỗi lập trình thường tập trung ở công thức tính lãi suất thả nổi và bước tích hợp dữ liệu từ Trung tâm Thông tin Tín dụng (CIC).
+Với vai trò là Senior QA Engineer, hãy xây dựng lập luận chuyên môn rõ ràng, khách quan để trao đổi với các bên liên quan trong 3 tình huống sau:
 
-Yêu cầu:
+- Với PM ở Tình huống A: Giải thích tại sao kết quả Pass 100% trên 600 kịch bản không đồng nghĩa với việc hệ thống sạch lỗi tuyệt đối, và đề xuất biện pháp giảm thiểu rủi ro trước khi triển khai toàn mạng lưới 5 bệnh viện.
+- Với Tech Lead ở Tình huống C: Phân tích cơ chế khuếch đại chi phí khi bỏ qua kiểm thử sớm và đề xuất 3 hoạt động kiểm thử cụ thể mà QA nên tham gia ngay từ giai đoạn yêu cầu và thiết kế cho các đợt cập nhật thông tư BHYT về sau.
+- Với Product Owner và nhóm dự án ở Tình huống G: Phân tích sự khác biệt giữa việc phần mềm không có lỗi kỹ thuật (Verification) với việc phần mềm đáp ứng nhu cầu vận hành thực tế (Validation), đồng thời đề xuất hướng cải thiện thiết kế cảnh báo tương tác thuốc để giải quyết bài toán của Khoa Cấp cứu.
 
-1. Tại sao bạn không thể kiểm thử toàn bộ mọi tổ hợp dữ liệu đầu vào của 12 trường thông tin trên? Hãy nêu tên nguyên lý tương ứng và đề xuất giải pháp thay thế mang tính kỹ thuật để giải quyết bài toán này.
-2. Dựa trên Nguyên lý 4 (Sự tập trung của lỗi) và Nguyên lý 5 (Nghịch lý thuốc trừ sâu), bạn hãy đề xuất 2 hành động cụ thể để cải thiện hiệu quả tìm lỗi trong 3 ngày làm việc tới.
+**Nhiệm vụ 3: Đề xuất giải pháp kỹ thuật và phân bổ nguồn lực (Tình huống B, D và E)**
 
----
+- Giải quyết yêu cầu của Giám đốc Chuyên môn ở Tình huống B: Chứng minh ngắn gọn sự bùng nổ tổ hợp khiến kiểm thử vét cạn bất khả thi, sau đó đề xuất một chiến lược thiết kế kiểm thử thực tế (sử dụng phân tích rủi ro và các kỹ thuật kiểm thử hộp đen đã học như Phân vùng tương đương, Phân tích giá trị biên, Bảng quyết định hoặc kiểm thử theo cặp) để đạt độ tin cậy cao trong nguồn lực cho phép.
+- Điều chỉnh phân bổ nguồn lực ở Tình huống D: Đề xuất phương án tái phân bổ 4 kiểm thử viên và quỹ thời gian dựa trên dữ liệu lịch sử mật độ lỗi, đồng thời nêu rõ lưu ý cần tránh để không bỏ quên hoàn toàn 8 module còn lại.
+- Khắc phục tình trạng bộ kiểm thử ở Tình huống E: Đề xuất 3 hành động cụ thể để làm mới bộ kiểm thử hồi quy và kết hợp thêm phương pháp kiểm thử phù hợp nhằm bắt được các lỗi từ phác đồ thuốc mới và thao tác trên máy tính bảng.
 
-1. Tình huống này chịu sự chi phối trực tiếp của Nguyên lý 2: Kiểm thử vét cạn là điều không thể (Exhaustive testing is impossible). Với 12 trường thông tin đầu vào (bao gồm các biến số liên tục như thu nhập, giá trị tài sản, số tiền vay...), tổng số tổ hợp dữ liệu có thể tạo ra lên tới hàng tỷ trường hợp. Với quỹ thời gian chỉ có 3 ngày làm việc, việc thực thi toàn bộ mọi tổ hợp là điều bất khả thi về mặt vật lý và kinh tế.
+**Nhiệm vụ 4: Thiết kế chiến lược kiểm thử phân tầng theo ngữ cảnh (Tình huống F)**
 
-Thay vì kiểm thử vét cạn, kiểm thử viên phải áp dụng phương pháp Kiểm thử dựa trên rủi ro (Risk-based Testing) kết hợp với các Kỹ thuật thiết kế kiểm thử hộp đen (Black-box Test Design Techniques) để thu hẹp không gian kiểm thử mà vẫn giữ được độ bao phủ cao:
+Hãy lập bảng so sánh chiến lược kiểm thử phù hợp cho hai phân hệ có ngữ cảnh khác biệt rõ rệt trong MedCore HIS là Động cơ Cảnh báo Tương tác thuốc và Cổng thông tin Bệnh viện & Cẩm nang Sức khỏe cộng đồng theo 4 khía cạnh:
 
-- Phân vùng tương đương (Equivalence Partitioning): Chia miền giá trị đầu vào của từng trường (ví dụ: độ tuổi, thu nhập) thành các phân vùng hợp lệ và không hợp lệ, sau đó chỉ chọn một giá trị đại diện cho mỗi vùng.
-- Phân tích giá trị biên (Boundary Value Analysis): Tập trung kiểm thử tại các điểm ranh giới chuyển giao điều kiện (ví dụ: độ tuổi tối thiểu được vay là 18 tuổi thì kiểm thử các giá trị 17, 18, 19).
-- Bảng quyết định (Decision Table Testing) và Kiểm thử theo cặp (Pairwise Testing): Sử dụng để kiểm tra sự kết hợp logic giữa các điều kiện phê duyệt khoản vay quan trọng mà không cần nhân chéo toàn bộ 12 trường.
-
-2. Hai hành động cụ thể cải thiện hiệu quả tìm lỗi trong 3 ngày tới
-
-- Vận dụng Nguyên lý 4 (Sự tập trung của lỗi — Defect clustering): Phân bổ lại tỷ trọng thời gian và nỗ lực kiểm thử theo nguyên lý Pareto 80/20. Dành khoảng 70% đến 80% quỹ thời gian (tương đương hơn 2 ngày) để kiểm thử chuyên sâu vào hai khu vực có mật độ lỗi lịch sử cao và rủi ro tài chính lớn nhất là công thức tính lãi suất thả nổi và luồng tích hợp dữ liệu từ Trung tâm Thông tin Tín dụng (CIC); phần thời gian còn lại dùng để kiểm tra lướt các trường thông tin giao diện cơ bản.
-- Vận dụng Nguyên lý 5 (Bộ kiểm thử bị hao mòn — Tests wear out): Ngừng việc chạy lại một cách máy móc bộ 150 kịch bản kiểm thử cũ vốn đã mất khả năng tìm lỗi. Thay vào đó, tiến hành bảo trì bộ kiểm thử bằng cách rà soát, chỉnh sửa dữ liệu đầu vào cũ, đồng thời thiết kế mới các kịch bản kiểm thử tập trung vào các gói vay mới vừa cập nhật, các trường hợp tính toán lãi suất ở điều kiện biên và các tình huống ngoại lệ (ví dụ: hệ thống CIC phản hồi chậm hoặc trả về dữ liệu rỗng).
-
-#### Phản biện quyết định phát hành sản phẩm
-
-Bối cảnh: Một công ty khởi nghiệp (Startup) phát triển ứng dụng "Trợ lý học ngoại ngữ qua giọng nói".
-
-- Để tiết kiệm chi phí, công ty không thuê Tester từ đầu mà để lập trình viên tự viết tài liệu và tự phát triển sản phẩm trong 4 tháng. Đến tuần cuối cùng trước ngày ra mắt, công ty mới thuê bạn vào kiểm thử.
-- Sau 5 ngày làm việc nỗ lực, bạn phát hiện được 35 lỗi. Lập trình viên đã sửa xong toàn bộ 35 lỗi này. Khi bạn chạy lại toàn bộ kịch bản kiểm thử theo đúng tài liệu mô tả của công ty, hệ thống hoạt động trơn tru và không còn phát sinh bất kỳ lỗi nào (0 Bugs).
-- Tuy nhiên, trong quá trình kiểm thử, bạn nhận thấy một vấn đề lớn: Ứng dụng yêu cầu người dùng phải bấm tới 6 bước mới có thể ghi âm một câu tiếng Anh, đồng thời chức năng nhận diện giọng nói phản hồi chậm tới 8 giây cho mỗi câu, khiến trải nghiệm học tập vô cùng ức chế và không đáp ứng được nhu cầu thực tế của người học.
-- Giám đốc Startup tuyên bố: "Phần mềm đã đạt trạng thái 0 lỗi theo đúng tài liệu thiết kế. Chúng ta chắc chắn sẽ thành công rực rỡ khi ra mắt thị trường vào ngày mai."
-
-Yêu cầu:
-
-1. Phân tích sai lầm trong tuyên bố của Giám đốc Startup dựa trên Nguyên lý 1 và Nguyên lý 7 (Ngụy biện về việc không có lỗi).
-2. Đánh giá hậu quả về mặt chi phí và thời gian mà công ty này đã phải gánh chịu do vi phạm Nguyên lý 3 (Kiểm thử sớm), đồng thời chỉ ra việc kiểm thử sớm ngay từ tháng đầu tiên có thể đã ngăn chặn vấn đề trải nghiệm người dùng trên như thế nào.
-
----
-
-1. Tuyên bố của Giám đốc Startup mắc phải hai sai lầm nghiêm trọng về mặt nhận thức chất lượng phần mềm:
-
-- Sai lầm thứ nhất (Vi phạm Nguyên lý 1 — Testing shows the presence of defects, not their absence): Giám đốc đang nhầm lẫn giữa việc "không tìm thấy lỗi nào trong phạm vi các kịch bản đã chạy" với việc "phần mềm hoàn toàn không tồn tại lỗi". Bộ kịch bản kiểm thử chỉ được viết dựa trên tài liệu mô tả sơ sài của lập trình viên, do đó trạng thái 0 lỗi chỉ phản ánh sự tuân thủ tài liệu (Verification) ở mức cơ bản chứ không đảm bảo phần mềm sạch bóng lỗi khi người dùng thực tế thao tác đa dạng ngoài thị trường.
-- Sai lầm thứ hai (Mắc phải Nguyên lý 7 — Ngụy biện về việc không có lỗi/Absence-of-errors is a fallacy): Đây là sai lầm cốt lõi nhất trong tình huống này. Theo giáo trình ISTQB, việc tìm và sửa hết toàn bộ các lỗi kỹ thuật (Bugs) sẽ trở nên hoàn toàn vô nghĩa nếu hệ thống được xây dựng ra lại không đáp ứng được nhu cầu, kỳ vọng của người dùng cuối và không giúp họ đạt được mục tiêu kinh doanh. Một ứng dụng học ngoại ngữ qua giọng nói bắt người dùng bấm tới 6 bước để ghi âm và bắt chờ đợi 8 giây để nhận diện một câu là một sản phẩm thất bại về mặt trải nghiệm người dùng (Usability) và hiệu năng (Performance). Dù phần mềm đạt 0 lỗi kỹ thuật, người dùng vẫn sẽ gỡ bỏ ứng dụng ngay sau lần sử dụng đầu tiên.
-
-2. Hậu quả do vi phạm Nguyên lý 3 và tác động của việc kiểm thử sớm
-
-- Công ty Startup đã bỏ qua hoàn toàn các hoạt động kiểm thử trong suốt 4 tháng đầu tiên của vòng đời phát triển. Khi những sai lầm về thiết kế luồng thao tác (6 bước ghi âm) và kiến trúc xử lý giọng nói (trễ 8 giây) không được phát hiện ở giai đoạn phân tích thiết kế, lập trình viên đã xây dựng toàn bộ mã nguồn dựa trên nền tảng sai lệch đó. Đến tuần cuối cùng trước ngày ra mắt mới phát hiện ra vấn đề, việc sửa chữa lúc này đòi hỏi phải thiết kế lại giao diện, cấu trúc lại luồng xử lý và tối ưu hóa thuật toán lõi, khiến chi phí sửa lỗi tăng cao gấp hàng chục lần và buộc công ty phải đối mặt với lựa chọn: hoặc trì hoãn ngày ra mắt, hoặc phát hành một sản phẩm thất bại.
-- Cách thức kiểm thử sớm ngăn chặn vấn đề ngay từ tháng đầu tiên: Nếu có sự tham gia của kiểm thử viên ngay từ tháng đầu tiên thông qua hoạt động Kiểm thử tĩnh (Static Testing) — cụ thể là rà soát tài liệu đặc tả yêu cầu (SRS) và bản vẽ thiết kế nguyên mẫu (Wireframe/Prototype) — kiểm thử viên đã có thể mô phỏng hành trình người dùng trên bản vẽ để chỉ ra sự bất hợp lý của quy trình 6 bước ghi âm, đồng thời đề xuất bổ sung yêu cầu phi chức năng về thời gian phản hồi tối đa (ví dụ: nhỏ hơn 2 giây) trước khi lập trình viên viết bất kỳ dòng mã nào.
-
-#### Thiết kế chiến lược kiểm thử theo ngữ cảnh (Vận dụng Nguyên lý 6)
-
-Bối cảnh: Bạn là Trưởng nhóm Kiểm thử (Test Lead) tại một tập đoàn công nghệ đa lĩnh vực. Trong cùng một tháng, bộ phận của bạn tiếp nhận hai dự án hoàn toàn khác biệt:
-
-- Dự án 1: Xây dựng một trang web mini-game giải đố vui nhộn phục vụ chiến dịch tiếp thị (Marketing Campaign) kéo dài 7 ngày của một nhãn hàng nước giải khát. Mục tiêu của khách hàng là ra mắt thật nhanh để kịp sự kiện khuyến mãi cuối tuần.
-- Dự án 2: Xây dựng phần mềm điều khiển hệ thống bơm truyền dịch tự động (Infusion Pump) sử dụng trong các phòng hồi sức tích cực (ICU) của bệnh viện.
-
-Yêu cầu: Dựa trên Nguyên lý 6 (Kiểm thử phụ thuộc vào ngữ cảnh), hãy lập bảng so sánh chiến lược kiểm thử giữa Dự án 1 và Dự án 2 dựa trên 4 tiêu chí sau:
-
-1. Mức độ ưu tiên về chất lượng so với tiến độ ra mắt (Time-to-market).
-2. Mức độ nghiêm ngặt của quy trình và tài liệu kiểm thử.
-3. Các loại kiểm thử trọng tâm cần thực hiện (ví dụ: giao diện, hiệu năng, độ tin cậy, an toàn, tuân thủ tiêu chuẩn...).
-4. Tiêu chí chấp nhận rủi ro khi phát hành (Exit Criteria).
+- Kỹ thuật kiểm thử tĩnh (Review tài liệu).
+- Độ sâu thiết kế kiểm thử động và mức độ bao phủ yêu cầu.
+- Các loại hình kiểm thử phi chức năng ưu tiên (bảo mật, hiệu năng, khả năng sử dụng, tương thích).
+- Tiêu chí kết thúc kiểm thử (Exit Criteria) và mức độ chấp nhận lỗi tồn đọng khi phát hành.
 
 ---
 
 ::: info INFO
-Theo Nguyên lý 6: Kiểm thử phụ thuộc vào ngữ cảnh (Testing is context dependent), hoạt động kiểm thử được thực hiện theo những cách thức hoàn toàn khác nhau trong những bối cảnh khác nhau. Không tồn tại một quy trình kiểm thử tiêu chuẩn chung áp dụng cho mọi dự án; chiến lược kiểm thử phải được thiết kế dựa trên mức độ rủi ro của sản phẩm, lĩnh vực nghiệp vụ, mô hình phát triển phần mềm và các ràng buộc về thương mại hoặc pháp lý.
+Có bảy nguyên lý kiểm thử cơ bản đóng vai trò kim chỉ nam chung cho mọi hoạt động đảm bảo chất lượng phần mềm, bất kể mô hình phát triển hay loại hình dự án:
+
+**1. Testing shows the presence, not the absence of defects** (Kiểm thử chỉ ra sự hiện diện của khiếm khuyết, không chứng minh được sự vắng mặt của chúng): Kiểm thử có thể phát hiện lỗi đang tồn tại trong phần mềm, từ đó làm giảm xác suất còn sót lại các lỗi chưa được tìm thấy. Tuy nhiên, ngay cả khi không tìm thấy bất kỳ lỗi nào sau khi thực thi kiểm thử, điều đó vẫn không phải là bằng chứng chứng minh phần mềm hoàn toàn sạch lỗi (100% không có khiếm khuyết).
+
+**2. Exhaustive testing is impossible** (Kiểm thử vét cạn là bất khả thi): Việc kiểm thử tất cả các tổ hợp đầu vào và điều kiện tiên quyết là không thể thực hiện trong thực tế (ngoại trừ những trường hợp cực kỳ đơn giản). Thay vì cố gắng kiểm thử mọi thứ, kiểm thử viên phải sử dụng các kỹ thuật thiết kế kiểm thử, phân tích rủi ro (Risk Analysis) và sắp xếp ưu tiên để tập trung nỗ lực vào những khu vực trọng yếu nhất.
+
+**3. Early testing saves time and money** (Kiểm thử sớm giúp tiết kiệm thời gian và chi phí): Những khiếm khuyết được phát hiện và khắc phục sớm ngay từ giai đoạn phân tích yêu cầu hoặc thiết kế (thông qua Static Testing như rà soát tài liệu) sẽ có chi phí xử lý thấp hơn rất nhiều so với khi để lỗi lây lan sang giai đoạn lập trình, kiểm thử hệ thống hoặc vận hành thực tế. Do đó, các hoạt động kiểm thử (cả tĩnh và động) cần bắt đầu sớm nhất có thể trong vòng đời phát triển phần mềm (tư duy Shift-left).
+
+**4. Defects cluster together** (Các khiếm khuyết có xu hướng tập trung thành cụm): Trong thực tế dự án, một số lượng nhỏ các module hoặc thành phần phần mềm thường chứa phần lớn các khiếm khuyết được phát hiện trước và sau phát hành (tương ứng với nguyên lý Pareto 80/20). Các cụm lỗi dự đoán được và cụm lỗi thực tế quan sát từ lịch sử là đầu vào quan trọng cho phân tích rủi ro nhằm tập trung nguồn lực kiểm thử đúng trọng tâm.
+
+**5. Tests wear out** (Các bài kiểm thử bị hao mòn — Beware of the pesticide paradox/Nghịch lý thuốc trừ sâu): Nếu các bài kiểm thử giống hệt nhau được lặp đi lặp lại nhiều lần, theo thời gian chúng sẽ dần mất đi hiệu quả trong việc phát hiện các khiếm khuyết mới. Để khắc phục hiện tượng này, bộ kịch bản kiểm thử và dữ liệu kiểm thử cần được rà soát, chỉnh sửa thường xuyên, đồng thời viết mới kịch bản để bao phủ các phần mềm vừa thay đổi hoặc các hướng tiếp cận chưa từng khai thác.
+
+**6. Testing is context dependent** (Kiểm thử phụ thuộc vào ngữ cảnh): Không tồn tại một phương pháp hay mức độ kiểm thử duy nhất áp dụng đồng loạt cho mọi phần mềm. Cách thức tổ chức kiểm thử phải được điều chỉnh tùy theo ngữ cảnh cụ thể: mức độ an toàn của lĩnh vực (y tế, hàng không khác với trang tin tức), rủi ro kinh doanh, yêu cầu pháp lý, công nghệ và mô hình phát triển (Agile khác với Waterfall).
+
+**7. Absence-of-defects fallacy** (Ngụy biện về việc không có khiếm khuyết — còn gọi là Absence-of-errors is a fallacy): Quan niệm cho rằng chỉ cần tìm và sửa hết lỗi kỹ thuật là hệ thống chắc chắn thành công là một ngụy biện. Việc xác minh (Verification) hệ thống vận hành không lỗi theo đặc tả sẽ trở nên vô nghĩa nếu hệ thống không đáp ứng nhu cầu thực tế của người dùng, khó sử dụng trong bối cảnh vận hành hoặc không mang lại giá trị kinh doanh (Validation).
 :::
 
-Bảng so sánh chiến lược kiểm thử giữa Dự án 1 và Dự án 2:
+**Nhiệm vụ 1: Nhận diện và ánh xạ Bảy nguyên lý kiểm thử (Mapping & Diagnosis)**
 
-| Tiêu chí so sánh | Dự án 1: Web Mini-game chiến dịch Marketing 7 ngày | Dự án 2: Phần mềm điều khiển bơm truyền dịch ICU |
+Dựa trên cơ sở lý thuyết của giáo trình ISTQB Foundation Level, 7 tình huống thực tế trong dự án MedCore HIS ánh xạ trực tiếp tới từng nguyên lý trong Seven Testing Principles như bảng dưới đây:
+
+| Tình huống | Nguyên lý kiểm thử tương ứng (ISTQB) | Dấu hiệu nhận diện cốt lõi trong bối cảnh MedCore HIS |
 | --- | --- | --- |
-| **1. Ưu tiên Chất lượng so với Tiến độ (Time-to-market)** | **Ưu tiên tiến độ ra mắt (Time-to-market) lên hàng đầu.** Chiến dịch chỉ kéo dài 7 ngày, nếu trễ hạn ra mắt thì sản phẩm mất hoàn toàn giá trị thương mại. Có thể chấp nhận đánh đổi một phần độ hoàn hảo để kịp giờ mở chiến dịch. | **Ưu tiên chất lượng và độ an toàn tuyệt đối lên hàng đầu.** Tiến độ có thể điều chỉnh nếu hệ thống chưa đạt chuẩn an toàn, bởi bất kỳ sai sót nhỏ nào cũng đe dọa trực tiếp đến tính mạng bệnh nhân. |
-| **2. Mức độ nghiêm ngặt của quy trình và tài liệu** | **Quy trình tinh gọn, linh hoạt (Agile / Exploratory).** Giảm thiểu tài liệu hành chính rườm rà; sử dụng danh sách kiểm tra ngắn gọn (Checklist) và tập trung vào kiểm thử khám phá (Exploratory Testing) để tiết kiệm thời gian. | **Quy trình cực kỳ nghiêm ngặt, chuẩn mực và có tính truy vết cao.** Mọi bước từ yêu cầu, thiết kế, kịch bản kiểm thử đến bằng chứng thực thi đều phải được văn bản hóa đầy đủ, phê duyệt nhiều cấp và tuân thủ các tiêu chuẩn y tế quốc tế (như IEC 62304). |
-| **3. Các loại kiểm thử trọng tâm** | - **Kiểm thử tương thích (Compatibility):** Đảm bảo game chạy tốt trên nhiều trình duyệt và điện thoại di động phổ biến.<br>- **Kiểm thử giao diện (UI/UX):** Đảm bảo hình ảnh đẹp, bắt mắt.<br>- **Kiểm thử tải cơ bản (Load Testing):** Đảm bảo web không bị sập khi lượng người chơi tăng đột biến vào giờ vàng. | - **Kiểm thử an toàn và độ tin cậy (Safety & Reliability):** Đảm bảo liều lượng truyền dịch chính xác tuyệt đối, hệ thống hoạt động liên tục 24/7 không treo máy.<br>- **Kiểm thử xử lý ngoại lệ và cảnh báo:** Kiểm tra hệ thống báo động khi tắc ống truyền, hết thuốc hoặc mất điện.<br>- **Kiểm thử tuân thủ quy định (Compliance Testing).** |
-| **4. Tiêu chí chấp nhận rủi ro khi phát hành (Exit Criteria)** | **Mức độ chấp nhận rủi ro cao.** Chặn các lỗi gây sập hệ thống (Crash) hoặc lỗi gian lận phần thưởng nghiêm trọng; cho phép phát hành ngay cả khi còn tồn đọng các lỗi nhỏ về hiển thị trên một số dòng thiết bị cũ. | **Mức độ chấp nhận rủi ro gần như bằng không (Zero-defect tolerance).** Không cho phép phát hành nếu còn tồn tại bất kỳ lỗi nào có khả năng gây sai lệch liều lượng thuốc, sai lệch thông số hiển thị hoặc làm gián đoạn cơ chế cảnh báo an toàn. |
+| Tình huống A | Nguyên lý 1: Testing shows the presence, not the absence of defects (Kiểm thử chỉ ra sự hiện diện của khiếm khuyết, không chứng minh được sự vắng mặt của chúng) | Quản lý dự án kết luận sai lầm rằng tỷ lệ đạt 100% trên 600 kịch bản đồng nghĩa với việc phân hệ hoàn toàn sạch lỗi và tuyệt đối an toàn, từ đó muốn bỏ qua giai đoạn chạy thí điểm tại 1 bệnh viện. |
+| Tình huống B | Nguyên lý 2: Exhaustive testing is impossible (Kiểm thử vét cạn là bất khả thi) | Giám đốc Chuyên môn yêu cầu kiểm thử toàn bộ mọi tổ hợp giữa 2.000 hoạt chất thuốc (từ 2 đến 8 thuốc một đơn) kết hợp với độ tuổi, chức năng gan/thận, thai kỳ và dị ứng — tạo ra số lượng tổ hợp khổng lồ không thể thực thi trong thực tế. |
+| Tình huống C | Nguyên lý 3: Early testing saves time and money (Kiểm thử sớm giúp tiết kiệm thời gian và chi phí) | Dự án bỏ qua hoạt động kiểm thử tĩnh (rà soát tài liệu SRS và thiết kế cơ sở dữ liệu) ở đầu chu kỳ; hậu quả là lỗi thiết kế bảng dữ liệu BHYT chỉ bị phát hiện ở tuần thứ 7 khi đã lập trình xong, buộc sửa lại từ tầng cơ sở dữ liệu đến giao diện và gây trễ hạn 3 tuần. |
+| Tình huống D | Nguyên lý 4: Defects cluster together (Các khiếm khuyết có xu hướng tập trung thành cụm) | Dữ liệu lịch sử qua 3 phiên bản cho thấy 82% lỗi mức độ Nghiêm trọng và Cao tập trung tại đúng 2 trong 10 module (Thanh toán BHYT và Kết nối Thiết bị Xét nghiệm), nhưng kế hoạch lại chia đều 10% nguồn lực cho mỗi module một cách máy móc. |
+| Tình huống E | Nguyên lý 5: Tests wear out (Các bài kiểm thử bị hao mòn — trước đây gọi là Nghịch lý thuốc trừ sâu) | Đội QA chạy lặp lại nguyên vẹn bộ 350 kịch bản cũ qua nhiều phiên bản mà không rà soát hay bổ sung, dẫn đến bộ kiểm thử luôn đạt 100% nhưng không còn phát hiện được lỗi mới từ phác đồ phối hợp thuốc thế hệ mới và giao diện máy tính bảng. |
+| Tình huống F | Nguyên lý 6: Testing is context dependent (Kiểm thử phụ thuộc vào ngữ cảnh) | Đề xuất áp dụng một quy trình kiểm thử nghiêm ngặt giống hệt nhau cho hai phân hệ có mức độ rủi ro và mục đích hoàn toàn khác biệt: hệ thống an toàn y khoa (Cảnh báo tương tác thuốc) và trang tin tức công khai (Cổng thông tin bệnh viện). |
+| Tình huống G | Nguyên lý 7: Absence-of-defects fallacy (Ngụy biện về việc không có khiếm khuyết) | Động cơ Cảnh báo Tương tác thuốc vượt qua 100% kịch bản kiểm thử theo tài liệu đặc tả và không còn lỗi kỹ thuật, nhưng lại thất bại hoàn toàn trong vận hành thực tế vì gây quá tải cảnh báo và làm chậm quy trình cấp cứu của bác sĩ. |
+
+**Nhiệm vụ 2: Lập luận phản biện chuyên môn cho các quyết định quản lý (Tình huống A, C và G)**
+
+Lập luận trao đổi với Quản lý dự án (Tình huống A)
+
+- Cơ sở chuyên môn: Kết quả đạt 100% trên 600 kịch bản chỉ chứng minh rằng hệ thống không phát sinh lỗi trong đúng 600 điều kiện đầu vào, dữ liệu mẫu và môi trường kiểm thử đã được chuẩn bị. Kết quả này giúp giảm xác suất rủi ro nhưng hoàn toàn không phải bằng chứng khẳng định phần mềm có 0 khiếm khuyết. Khi đưa vào vận hành thực tế tại 5 bệnh viện đa khoa lớn, hệ thống sẽ đối mặt với hàng nghìn tình huống chưa nằm trong 600 kịch bản như dữ liệu bệnh án lịch sử bị dị dạng, tải truy cập đồng thời giờ cao điểm buổi sáng, hoặc thói quen nhập liệu đặc thù của từng khoa phòng.
+- Biện pháp giảm thiểu rủi ro đề xuất:
+  - Giữ nguyên giai đoạn triển khai thí điểm (Pilot Rollout) tại 1 bệnh viện đại diện (hoặc triển khai trước tại một số khoa ít nhạy cảm hơn khoa Cấp cứu) trong thời gian từ 1 đến 2 tuần để thu thập dữ liệu vận hành thực tế.
+  - Tổ chức nghiệm thu người dùng thực tế (UAT) với sự tham gia trực tiếp của bác sĩ, dược sĩ và điều dưỡng trước khi chốt triển khai đồng loạt.
+  - Thiết lập cơ chế giám sát lỗi theo thời gian thực (logging, cảnh báo sự cố máy chủ) và chuẩn bị sẵn kế hoạch dự phòng hoặc quay lui phiên bản (Rollback Plan) trong trường hợp phát sinh sự cố nghiêm trọng ảnh hưởng đến công tác khám chữa bệnh.
+
+Lập luận trao đổi với Trưởng nhóm kỹ thuật (Tình huống C)
+
+- Phân tích cơ chế khuếch đại chi phí: Theo quy luật lan truyền khiếm khuyết (Defect Propagation) trong vòng đời phát triển phần mềm, một hiểu nhầm hoặc thiếu sót ở tầng tài liệu yêu cầu và thiết kế cơ sở dữ liệu nếu không bị chặn lại sớm sẽ lan sang mã nguồn tầng xử lý nghiệp vụ, các giao diện lập trình API, giao diện người dùng và kịch bản kiểm thử. Nếu lỗi tách tỷ lệ chi trả thuốc ngoài danh mục được phát hiện ngay tuần đầu tiên qua hoạt động rà soát tài liệu, chi phí xử lý chỉ là vài giờ chỉnh sửa văn bản và sơ đồ bảng dữ liệu. Khi để sang tuần thứ 7 mới phát hiện bằng kiểm thử động, đội ngũ phải gánh chịu chi phí gấp nhiều lần để viết lại mã nguồn, chuyển đổi dữ liệu (data migration), kiểm thử lại toàn bộ luồng và chịu thiệt hại do chậm tiến độ 3 tuần.
+- Ba hoạt động kiểm thử sớm (Shift-left) QA cần tham gia cho các đợt cập nhật thông tư BHYT về sau:
+  - Tham gia rà soát tài liệu yêu cầu (SRS) và đối chiếu trực tiếp với văn bản thông tư BHYT gốc thông qua kỹ thuật Inspection hoặc Walkthrough nhằm phát hiện sớm các điểm mơ hồ, thiếu ngoại lệ (như thuốc ngoài danh mục, mức trần đồng chi trả, tuyến chuyển viện).
+  - Tham gia Technical Review đối với tài liệu thiết kế cơ sở dữ liệu (Database Schema) và thiết kế API cùng Tech Lead để xác minh cấu trúc lưu trữ có hỗ trợ đầy đủ quy tắc tính toán, tách tỷ lệ chi trả và truy vết xuất hồ sơ giám định hay không.
+  - Thực hiện phân tích và thiết kế điều kiện kiểm thử sớm (xây dựng bảng quyết định tính toán BHYT và tiêu chí chấp nhận) ngay trong giai đoạn phân tích yêu cầu, sau đó gửi lại cho BA và lập trình viên cùng đối chiếu để đồng bộ hóa cách hiểu trước khi viết dòng mã đầu tiên.
+
+Lập luận trao đổi với Product Owner và nhóm dự án (Tình huống G)
+
+- Phân biệt Verification và Validation:
+  - Verification (Xác minh — "Xây dựng sản phẩm đúng cách") trả lời câu hỏi phần mềm có tuân thủ chính xác tài liệu đặc tả yêu cầu hay không. Trong Tình huống G, đội phát triển và QA đã hoàn thành tốt bước Verification vì toàn bộ logic cảnh báo hoạt động đúng 100% đặc tả và không có lỗi kỹ thuật.
+  - Validation (Xác nhận — "Xây dựng đúng sản phẩm cần thiết") trả lời câu hỏi phần mềm có thực sự giải quyết bài toán của người dùng cuối trong bối cảnh vận hành thực tế hay không. Hệ thống đã thất bại ở khâu Validation vì tài liệu đặc tả chưa tính đến áp lực thời gian sinh tử tại Khoa Cấp cứu, gây ra hiện tượng quá tải cảnh báo (Alert Fatigue) khiến bác sĩ từ chối sử dụng.
+
+- Đề xuất cải thiện thiết kế cảnh báo cho Khoa Cấp cứu:
+  - Phân tầng mức độ nghiêm trọng lâm sàng của cảnh báo: chỉ bật cửa sổ chặn bắt buộc nhập lý do (Hard-stop) đối với các tương tác chống chỉ định tuyệt đối hoặc đe dọa tính mạng; chuyển các tương tác mức độ nhẹ hoặc ít ý nghĩa lâm sàng sang dạng hiển thị thông tin thụ động trên giao diện (nhãn màu hoặc bảng bên cạnh) không làm gián đoạn thao tác.
+  - Gom nhóm cảnh báo trên cùng một màn hình tổng hợp trước bước ký duyệt đơn thay vì bật liên tiếp 6 cửa sổ rời rạc, đồng thời cung cấp danh sách lý do vượt cảnh báo chọn nhanh (Preset Reasons) thay vì bắt buộc bác sĩ gõ tay từng mục.
+  - Đưa bác sĩ lâm sàng (đặc biệt là bác sĩ Khoa Cấp cứu) tham gia sớm vào giai đoạn rà soát bản mẫu giao diện (Prototype Review) và thực hiện Usability Testing (Kiểm thử khả năng sử dụng) trước khi đóng băng thiết kế.
+
+**Nhiệm vụ 3: Đề xuất giải pháp kỹ thuật và phân bổ nguồn lực**
+
+Giải quyết yêu cầu của Giám đốc Chuyên môn (Tình huống B)
+
+Chỉ tính riêng việc chọn ngẫu nhiên 2 hoạt chất từ danh mục 2.000 hoạt chất thuốc, số lượng cặp thuốc đã là:
+
+$$C(2000, 2) = \frac{2000 \times 1999}{2} = 1.999.000 \text{ cặp}$$
+
+Khi mở rộng cho đơn thuốc phối hợp từ 2 đến 8 loại thuốc, tổng số tổ hợp thuốc là:
+
+$$\sum_{k=2}^{8} \binom{2000}{k} \approx 6,3 \times 10^{21} \text{ tổ hợp thuốc}$$
+
+Nếu nhân tiếp với 5 nhóm độ tuổi, 4 mức chức năng gan/thận, 3 trạng thái thai kỳ/cho con bú ($5 \times 4 \times 3 = 60$ tổ hợp bệnh nhân) cùng các trạng thái lịch sử dị ứng, tổng số trường hợp kiểm thử sẽ vượt xa khả năng thực thi của bất kỳ đội ngũ hay hệ thống máy tính nào trong toàn bộ lịch sử dự án. Do đó, kiểm thử vét cạn là hoàn toàn bất khả thi về mặt toán học lẫn chi phí.
+
+* Chiến lược thiết kế kiểm thử thực tế có độ tin cậy cao:
+
+- Kiểm thử dựa trên rủi ro (Risk-based Testing): Phối hợp cùng Hội đồng Dược lâm sàng phân loại và ưu tiên kiểm thử tuyệt đối nhóm thuốc có nguy cơ cao (High-Alert Medications như thuốc chống đông, insulin, thuốc tim mạch, kháng sinh đặc trị), các cặp tương tác chống chỉ định nghiêm trọng và các phác đồ kê đơn có tần suất sử dụng cao nhất tại bệnh viện.
+- Áp dụng kỹ thuật Equivalence Partitioning (Phân vùng tương đương) kết hợp Boundary Value Analysis (Phân tích giá trị biên): Thay vì thử từng hoạt chất rời rạc, gom các thuốc có cùng nhóm dược lý và cơ chế tương tác thành các lớp tương đương để chọn đại diện; kiểm tra kỹ các mốc giá trị biên của độ tuổi (sơ sinh, trẻ em, người cao tuổi), ngưỡng chỉ số chức năng thận (eGFR) và ngưỡng men gan.
+- Áp dụng Decision Table Testing (Bảng quyết định) và Pairwise Testing (Kiểm thử theo cặp): Dùng bảng quyết định để mô hình hóa rõ ràng các quy tắc chống chỉ định kết hợp giữa nhóm thuốc và trạng thái bệnh nhân (thai kỳ, suy gan/thận, dị ứng); dùng kỹ thuật tổ hợp theo cặp để giảm số ca kiểm thử đa biến mà vẫn bắt được phần lớn lỗi tương tác cặp.
+- Kết hợp kiểm thử tự động theo hướng dữ liệu (Data-driven Automated Testing): Xây dựng kịch bản gọi API tự động đối chiếu hàng chục nghìn bộ dữ liệu đơn thuốc chuẩn hóa với cơ sở dữ liệu tương tác thuốc y khoa đã được thẩm định (như bộ chuẩn Dược thư Quốc gia hoặc cơ sở dữ liệu dược lâm sàng) nhằm mở rộng phạm vi kiểm tra nhanh chóng và chính xác.
+
+Điều chỉnh phân bổ nguồn lực theo mật độ lỗi (Tình huống D)
+
+- Phương án tái phân bổ 4 kiểm thử viên và quỹ thời gian dựa trên dữ liệu lịch sử (82% lỗi nghiêm trọng nằm ở 2 module):
+  - Phân bổ khoảng 55% đến 60% tổng nguồn lực (tương đương 2 đến 3 kiểm thử viên chính) tập trung chuyên sâu vào 2 module trọng điểm chứa cụm lỗi là Thanh toán & Giám định BHYT và Kết nối Thiết bị Xét nghiệm để thiết kế kịch bản sâu, kiểm tra tích hợp dữ liệu, các ca ngoại lệ và kiểm thử hồi quy kỹ lưỡng.
+  - Phân bổ khoảng 25% đến 30% nguồn lực (tương đương 1 kiểm thử viên chính cùng sự hỗ trợ chéo) cho các module có rủi ro an toàn y khoa cao và có thay đổi nghiệp vụ trong phiên bản `v2.5` (như Khám bệnh & Kê đơn, Cảnh báo Tương tác thuốc).
+  - Dành khoảng 10% đến 15% nguồn lực còn lại để duy trì độ bao phủ nền tảng cho các module ít thay đổi và ít rủi ro hơn.
+
+- Lưu ý quan trọng để không bỏ quên 8 module còn lại:
+  - Mật độ cụm lỗi mang tính động và có thể dịch chuyển giữa các phiên bản khi mã nguồn thay đổi hoặc khi một tính năng mới được bổ sung vào module trước đây vốn ổn định. Do đó, tuyệt đối không dồn 100% nguồn lực vào 2 module cũ mà bỏ trống hoàn toàn 8 module còn lại. Đội ngũ vẫn cần duy trì tối thiểu bộ Smoke Testing và Targeted Regression Testing (ưu tiên chạy tự động hóa nếu có) trên cả 10 module, đồng thời kết hợp dữ liệu lịch sử lỗi với phân tích rủi ro của các thay đổi mới trong bản `v2.5`.
+
+Ba hành động khắc phục hiện tượng bộ kiểm thử bị hao mòn (Tình huống E)
+
+- Rà soát, thanh lọc và tái thiết kế bộ 350 kịch bản hồi quy định kỳ: Đánh giá lại toàn bộ bộ kịch bản hiện có sau mỗi chu kỳ phát hành; loại bỏ hoặc gộp gọn các kịch bản lỗi thời không còn phản ánh nghiệp vụ mới; thay đổi định kỳ bộ dữ liệu kiểm thử (từ các đơn thuốc đơn giản cũ sang dữ liệu phác đồ đa thuốc thế hệ mới, liều lượng phức tạp và hồ sơ bệnh nhân đa bệnh lý).
+- Bổ sung kịch bản kiểm thử mới bám sát thay đổi công nghệ và môi trường sử dụng thực tế: Viết mới các kịch bản chức năng, tương thích và kiểm thử hồi quy chuyên biệt cho môi trường máy tính bảng tại buồng bệnh (xoay màn hình ngang/dọc, thao tác cảm ứng, mất kết nối Wi-Fi khi di chuyển giữa các phòng bệnh, phiên đăng nhập kéo dài) cũng như toàn bộ quy tắc của các phác đồ phối hợp thuốc mới cập nhật.
+- Kết hợp bổ trợ bằng các kỹ thuật dựa trên kinh nghiệm (Experience-based Techniques): Bên cạnh bộ kiểm thử tự động có kịch bản cố định, phân bổ thời lượng cố định cho Exploratory Testing (tổ chức theo phiên SBTM với các Test Charter nhắm vào trải nghiệm bác sĩ trên máy tính bảng và các tình huống kê đơn bất thường) và Error Guessing dựa trên dữ liệu sự cố thực tế mà các bệnh viện vừa phản ánh, sau đó chuyển hóa các lỗi mới phát hiện thành kịch bản hồi quy mới để cập nhật ngược lại vào bộ tự động hóa.
+
+**Nhiệm vụ 4: Thiết kế chiến lược kiểm thử phân tầng theo ngữ cảnh (Tình huống F)**
+
+Việc áp dụng cùng một quy trình nặng nề cho cả hai phân hệ sẽ gây lãng phí lớn nguồn lực ở Cổng thông tin bệnh viện mà không tạo thêm giá trị tương xứng, hoặc ngược lại nếu hạ tiêu chuẩn chung sẽ gây nguy hiểm tính mạng bệnh nhân ở Động cơ Cảnh báo Tương tác thuốc. Chiến lược kiểm thử cần được phân tầng rõ ràng theo đúng ngữ cảnh như sau:
+
+| Khía cạnh chiến lược | Động cơ Cảnh báo Tương tác thuốc (Hệ thống an toàn y khoa — Rủi ro rất cao) | Cổng thông tin Bệnh viện & Cẩm nang Sức khỏe (Hệ thống thông tin công khai — Rủi ro thấp đến trung bình) |
+| --- | --- | --- |
+| 1. Kỹ thuật kiểm thử tĩnh (Review tài liệu) | Áp dụng quy trình Inspection chính thức và chặt chẽ nhất: có Moderator độc lập, Scribe, sử dụng checklist chuyên biệt, có sự tham gia thẩm định chéo của bác sĩ/dược sĩ lâm sàng, BA, lập trình viên và QA; tuân thủ Entry/Exit Criteria và theo dõi số liệu lỗi. | Áp dụng Informal Review hoặc Walkthrough gọn nhẹ giữa BA/Content Manager, thiết kế giao diện và QA để kiểm tra nhanh cấu trúc trang, độ rõ ràng của yêu cầu hiển thị và tính nhất quán nội dung. |
+| 2. Độ sâu thiết kế kiểm thử động và mức độ bao phủ | Thiết kế kịch bản hộp đen chuyên sâu (Phân vùng tương đương, Giá trị biên, Bảng quyết định, Chuyển đổi trạng thái) kết hợp kiểm thử hộp trắng (White-box Testing) yêu cầu độ bao phủ cấu trúc cao (Branch/Decision Coverage hoặc MC/DC cho các điều kiện chống chỉ định phức tạp); triển khai kiểm thử tự động API/Data-driven trên quy mô lớn và kiểm thử tích hợp chặt chẽ với hồ sơ bệnh án điện tử. | Chủ yếu áp dụng kiểm thử hộp đen cơ bản (Phân vùng tương đương cho ô tìm kiếm/bộ lọc), Checklist-based Testing và Exploratory Testing cho luồng đọc bài viết, xem lịch khám, sơ đồ bệnh viện; không cần yêu cầu độ bao phủ nhánh mã nguồn phức tạp. |
+| 3. Các loại hình kiểm thử phi chức năng ưu tiên | Ưu tiên hàng đầu: Độ tin cậy và tính chính xác (Reliability/Accuracy), Hiệu năng và độ trễ thấp (Performance) khi kê đơn giờ cao điểm, Bảo mật dữ liệu y tế (Security/Privacy) bảo vệ hồ sơ bệnh nhân, và Khả năng sử dụng lâm sàng (Usability) nhằm tránh gây quá tải cảnh báo cho bác sĩ. | Ưu tiên hàng đầu: Tương thích đa trình duyệt và đa thiết bị (Compatibility & Responsive UI) trên điện thoại và máy tính, Khả năng tiếp cận và dễ đọc (Usability/Accessibility) cho người dân mọi lứa tuổi, Bảo mật web cơ bản (chống tấn công XSS, chống chỉnh sửa nội dung trái phép) và kiểm thử tải cơ bản khi có tin tức thu hút lượng truy cập đột biến. |
+| 4. Tiêu chí kết thúc (Exit Criteria) và mức chấp nhận lỗi | Tiêu chuẩn cực kỳ nghiêm ngặt: 0 lỗi mức Critical và High, tuyệt đối không chấp nhận bất kỳ lỗi nào ảnh hưởng đến độ chính xác cảnh báo an toàn thuốc hay dữ liệu bệnh nhân; đạt 100% kịch bản ưu tiên cao và bắt buộc có biên bản nghiệm thu UAT chính thức từ đại diện chuyên môn y khoa trước khi phát hành. | Tiêu chuẩn linh hoạt hơn: 0 lỗi mức Critical/Blocker (như sập trang, lỗi hỏng đường dẫn chính, hiển thị sai lịch khám nghiêm trọng); có thể chấp nhận phát hành kèm một số lỗi giao diện rất nhỏ hoặc lỗi chính tả mức Low/Cosmetic (ghi nhận vào backlog để xử lý ở bản cập nhật kế tiếp) với sự xác nhận nhanh từ Product Owner hoặc bộ phận truyền thông. |
 
 ## Software Development Life Cycle (SDLC)
 
@@ -898,7 +946,7 @@ Yêu cầu:
 
 # Testing Levels and Testing Types
 
-## Các cấp độ kiểm thử
+## Testing Levels
 
 ### Unit Testing
 
@@ -1522,148 +1570,221 @@ Yêu cầu:
 - **Chuẩn bị môi trường UAT có bộ dữ liệu nghiệp vụ thực tế đa dạng và thiết lập quy trình ghi nhận/phân loại lỗi UAT:** Dựng dữ liệu mẫu bao phủ đầy đủ các tình huống đặc thù (tăng ca đêm, nghỉ thai sản, điều chuyển phòng ban, đi công tác) trên môi trường UAT; đồng thời quy định rõ cách ghi nhận lỗi UAT, phân biệt giữa lỗi hệ thống (Defect) và yêu cầu thay đổi/bổ sung nghiệp vụ mới (Change Request) để xử lý minh bạch.
 - **Tổ chức hướng dẫn, đồng hành hỗ trợ trong suốt quá trình UAT và thống nhất tiêu chí hoàn tất/nghiệm thu (UAT Exit Criteria):** Tổ chức buổi hướng dẫn ngắn gọn trước khi bắt đầu UAT, bố trí người hỗ trợ kỹ thuật/nghiệp vụ phản hồi nhanh khi người dùng gặp vướng mắc, và thống nhất rõ điều kiện nào thì được ký biên bản nghiệm thu (ví dụ: hoàn tất `100%` kịch bản nghiệp vụ trọng yếu, không còn lỗi nghiêm trọng/chặn luồng nghiệp vụ chưa được xử lý).
 
-## Các loại hình kiểm thử
+## Testing Types
 
 ### Functional Testing: Smoke Testing, Sanity Testing, Regression Testing, Re-testing
 
+#### Nền tảng Đặt vé Máy bay & Quản lý Hội viên
+
+Bạn là Kiểm thử viên chính (QA Engineer) phụ trách chất lượng cho *SkyConnect* — hệ thống đặt vé máy bay trực tuyến và quản lý khách hàng thân thiết (gồm Website, Ứng dụng di động, kết nối với Lõi đặt chỗ và tính giá — Core Pricing Engine, Cổng thanh toán và Dịch vụ Hội viên).
+
+**Kiến trúc nghiệp vụ của 5 Module**
+
+Module 1 — Tìm kiếm chuyến bay và Tính giá động (Search & Pricing): Tìm chuyến bay một chiều/khứ hồi, áp dụng thuế/phí sân bay qua Thư viện Tính Thuế Phí Dùng Chung (Shared Tax & Fee Engine), phân loại hành khách (Người lớn, Trẻ em, Em bé dưới 2 tuổi).
+Module 2 — Đặt chỗ và Dịch vụ bổ trợ (Booking & Ancillaries): Nhập thông tin hành khách, chọn ghế ngồi có trả phí, mua thêm hành lý ký gửi theo hạng vé (Phổ thông, Thương gia).
+Module 3 — Thanh toán và Xuất vé điện tử (Payment & E-Ticketing): Thanh toán qua Thẻ quốc tế/Nội địa, Ví điện tử, sinh mã đặt chỗ (PNR) và gửi vé điện tử qua email.
+Module 4 — Quản lý đặt chỗ: Đổi chuyến và Hoàn vé (Manage Booking): Tra cứu theo mã PNR, tính phí đổi chuyến/chênh lệch giá vé, xử lý hoàn tiền hoặc hoàn điểm về tài khoản.
+Module 5 — Chương trình Hội viên (Loyalty & Miles): Đăng nhập tài khoản hội viên, cộng dặm bay sau chuyến đi, tra cứu lịch sử dặm và sử dụng dặm bay.
+
+**Diễn biến thực tế của đợt phát hành phiên bản `v4.2.0` và bản vá `v4.2.1`**
+
+Đội ngũ dự án đang triển khai phiên bản `v4.2.0` để bổ sung tính năng lớn: "Thanh toán kết hợp Dặm thưởng và Tiền mặt (Cash & Miles)", đồng thời cập nhật Thư viện Tính Thuế Phí Dùng Chung (`Shared Tax & Fee Engine`) theo biểu phí sân bay mới của Cục Hàng không. Diễn biến qua 4 mốc bản dựng diễn ra như sau:
+
+Mốc 1 — Bàn giao bản dựng `Build 4.2.0-rc1` (Thứ Hai, 09:00):
+
+- Đội phát triển triển khai `Build 4.2.0-rc1` lên môi trường Staging. Ngay khi kiểm tra sơ bộ hệ thống trong 20 phút đầu, bạn ghi nhận kết quả: trang chủ tải bình thường, đăng nhập tài khoản hội viên thành công, tìm kiếm chuyến bay trả về danh sách chuyến bay và giá vé hợp lệ; tuy nhiên ở bước bấm nút "Tiếp tục sang Thanh toán" trên mọi loại vé (kể cả vé thường không dùng Cash & Miles), hệ thống trả về lỗi máy chủ `500 Internal Server Error` và không thể tạo mã đặt chỗ PNR.
+
+Mốc 2 — Bàn giao `Build 4.2.0-rc2` và phát hiện lỗi chi tiết, sau đó nhận `Build 4.2.0-rc3` (Thứ Tư, 14:00):
+
+- Sau khi đội phát triển sửa lỗi chặn thanh toán ở `rc1` và bàn giao `Build 4.2.0-rc2`, nhóm QA thực hiện kiểm thử chi tiết trong 2 ngày và phát hiện 3 lỗi nghiêm trọng:
+  - `BUG-SC-01` (Module 4 & 5): Khi hành khách thực hiện đổi sang chuyến bay mới có giá cao hơn đối với một vé đã mua bằng *Cash & Miles*, hệ thống trừ trùng số dặm thưởng đã dùng ở lần đặt ban đầu.
+  - `BUG-SC-02` (Module 3 & 5): Khi hành khách dùng *Cash & Miles* (trừ `5.000 dặm` + trả tiền qua thẻ ngân hàng) nhưng giao dịch thẻ ngân hàng bị từ chối/thất bại, hệ thống không hoàn lại `5.000 dặm` vào tài khoản hội viên.
+  - `BUG-SC-03` (Module 2): Hành khách đặt vé Hạng Thương gia (vốn đã bao gồm miễn phí `30 kg` hành lý ký gửi) khi mua thêm gói `10 kg` phụ trội bị hệ thống tính tiền cho toàn bộ `40 kg`.
+- Đến chiều Thứ Tư, đội phát triển bàn giao `Build 4.2.0-rc3` kèm ghi chú phát hành (Release Notes): *"Đã sửa xong `BUG-SC-01`, `BUG-SC-02`, `BUG-SC-03`; đồng thời tinh chỉnh nhẹ bộ lọc sắp xếp chuyến bay theo giờ khởi hành ở Module 1."* Thời gian còn lại trước hạn chốt kiểm thử cuối tuần là `1,5 ngày`.
+
+Mốc 3 — Chuẩn bị chốt chất lượng phát hành `v4.2.0` (Thứ Năm):
+
+- Sau khi xác minh các bản sửa lỗi trên `Build 4.2.0-rc3`, Quản lý dự án (PM) yêu cầu nhóm QA thực hiện rà soát hồi quy để đảm bảo toàn bộ đợt nâng cấp `v4.2.0` (bao gồm cả tính năng *Cash & Miles* và việc cập nhật Thư viện Tính Thuế Phí Dùng Chung) không gây ra lỗi dây chuyền trên các luồng kinh doanh đang chạy ổn định của SkyConnect.
+
+Mốc 4 — Sự cố khẩn cấp trên môi trường thực tế và bản vá `Hotfix 4.2.1` (Thứ Bảy, 10:00):
+
+- Một ngày sau khi `v4.2.0` lên Production, tổng đài báo cáo sự cố khẩn cấp: trên các chuyến bay có hành khách là Em bé dưới 2 tuổi (Infant) đi cùng người lớn, hệ thống vô tình tính thêm khoản phí chọn ghế ngồi của người lớn cho cả Em bé (theo quy định, Em bé ngồi cùng người lớn nên phí chọn ghế bằng `0 VNĐ`). Đội phát triển lập tức khoanh vùng lỗi do một điều kiện rẽ nhánh sai trong hàm kiểm tra phân loại hành khách ở Module 2, tạo bản vá `Hotfix 4.2.1` và yêu cầu QA kiểm thử, xác nhận chất lượng trong khung thời gian giới hạn tối đa `2 giờ` để triển khai gấp lên Production.
+
+**Nhiệm vụ 1: Thiết kế Smoke Testing và ra quyết định Go/No-Go cho `Build 4.2.0-rc1`**
+
+- Hãy xây dựng một bộ kịch bản Smoke Testing tiêu chuẩn gồm 6 hạng mục kiểm tra cốt lõi phủ rộng qua các Module chính của *SkyConnect* để thẩm định chất lượng ban đầu của mọi bản dựng mới.
+- Dựa trên kết quả thực tế xảy ra ở Mốc 1 (`Build 4.2.0-rc1` gặp lỗi `500 Internal Server Error` ở bước chuyển sang thanh toán), bạn sẽ ra quyết định Chấp nhận (Accept) hay Từ chối (Reject) bản dựng này? Trình bày lý do và các hành động cần làm tiếp theo của Kiểm thử viên theo đúng quy trình.
+
+**Nhiệm vụ 2: Triển khai Re-testing (Confirmation Testing) và Sanity Testing trên `Build 4.2.0-rc3`**
+
+- Hãy lập kế hoạch thực thi Re-testing (Confirmation Testing) chi tiết cho cả 3 lỗi `BUG-SC-01`, `BUG-SC-02` và `BUG-SC-03` trên `Build 4.2.0-rc3` (nêu rõ dữ liệu/trạng thái đầu vào, thao tác kiểm chứng lại và tiêu chí để chuyển trạng thái lỗi sang Closed/Verified).
+- Cũng trên `Build 4.2.0-rc3`, hãy xác định phạm vi thực hiện Sanity Testing (cần kiểm tra nhanh và sâu những luồng nghiệp vụ hợp lý nào xung quanh các điểm vừa thay đổi ở Module 1, 2, 3, 4, 5).
+- Chỉ rõ sự khác biệt thực tế giữa Re-testing và Sanity Testing ngay trong bối cảnh xử lý `Build 4.2.0-rc3` để tránh nhầm lẫn hai khái niệm này.
+
+**Nhiệm vụ 3: Phân tích tác động (Impact Analysis) và Chiến lược Regression Testing trước khi phát hành `v4.2.0`**
+
+- Dựa trên hai thay đổi lớn của phiên bản `v4.2.0` (tính năng *Cash & Miles* và nâng cấp Thư viện Tính Thuế Phí Dùng Chung), hãy thực hiện Phân tích tác động (Impact Analysis) lên cả 5 Module của SkyConnect (chỉ rõ Module nào chịu ảnh hưởng trực tiếp, Module nào chịu ảnh hưởng gián tiếp và rủi ro lỗi dây chuyền tương ứng).
+- Dựa trên phân tích tác động đó, hãy phân nhóm chiến lược Regression Testing theo 3 mức ưu tiên (`P1 - Nghiêm trọng`, `P2 - Cao`, `P3 - Trung bình`) và giải thích trong bối cảnh chỉ còn `1,5 ngày`, đội ngũ nên chọn Partial/Targeted Regression hay Full Regression, đồng thời nêu cách kết hợp giữa Automated Regression và Manual Regression (nếu hệ thống có sẵn một phần kiểm thử tự động).
+
+**Nhiệm vụ 4: Phối hợp cả 4 phương pháp kiểm thử trong tình huống khẩn cấp `Hotfix 4.2.1` (quỹ thời gian `2 giờ`)**
+
+- Hãy thiết kế một lộ trình kiểm thử từng bước trong `2 giờ` cho bản vá `Hotfix 4.2.1` (sửa lỗi tính phí chọn ghế cho Em bé dưới 2 tuổi ở Module 2), trong đó chỉ rõ thứ tự áp dụng và phạm vi cụ thể của từng phương pháp: Smoke Testing, Re-testing, Sanity Testing và Targeted Regression Testing.
+- Phân tích ngắn gọn rủi ro thực tế sẽ xảy ra nếu trong tình huống gấp rút này, Kiểm thử viên chỉ thực hiện Re-testing (chỉ kiểm tra lại đúng trường hợp Em bé phí chọn ghế bằng `0 VNĐ`) mà bỏ qua Sanity Testing và Targeted Regression Testing cho các nhóm hành khách khác (Người lớn, Trẻ em từ 2 đến dưới 12 tuổi).
+
+---
+
 ::: info INFO
-**Functional Testing (Kiểm thử chức năng)** đánh giá các chức năng mà hệ thống phải thực hiện ("hệ thống làm gì") dựa trên tài liệu đặc tả yêu cầu chức năng, trường hợp sử dụng hoặc các quy tắc nghiệp vụ. Trong quá trình vận hành và phát triển liên tục, bốn khái niệm dưới đây đóng các vai trò đặc thù:
+1. **Smoke Testing (Kiểm thử khói/Build Verification Testing — BVT):**
 
-1. **Smoke Testing (Kiểm thử khói/Kiểm thử xây dựng - Build Verification Testing):**
+- Bản chất: Tập hợp các bài kiểm thử cốt lõi được thực thi ngay khi nhận một bản dựng mới nhằm xác minh nhanh xem các chức năng xương sống quan trọng nhất của hệ thống có hoạt động ổn định hay không trước khi tiến hành kiểm thử chuyên sâu.
+- Đặc trưng phạm vi: Rộng nhưng nông (Wide and Shallow) — đi qua hầu hết các Module chính ở luồng cơ bản (Happy Path) để ra quyết định Chấp nhận bản dựng (Accept Build) hay Từ chối bản dựng (Reject Build).
 
-- Là tập hợp các bài kiểm thử ở mức độ bao quát, trọng yếu nhất nhằm xác minh nhanh xem một **bản dựng mới (new build)** có đủ ổn định và sẵn sàng để đưa vào các hoạt động kiểm thử sâu hơn hay không.
-- Nếu bản dựng thất bại ở bước **Smoke Testing**, bản dựng thường bị từ chối/trả về ngay cho đội phát triển để tiết kiệm thời gian kiểm thử vô ích trên một nền tảng quá lỏng lẻo.
+2. **Re-testing (Kiểm thử lại — Confirmation Testing):**
 
-2. **Sanity Testing (Kiểm thử độ hợp lý/Kiểm thử xác nhận nhanh):**
+- Bản chất: Thực thi lại chính xác các kịch bản kiểm thử đã từng thất bại (Failed) trước đó (với cùng dữ liệu, điều kiện và các bước tái hiện lỗi) sau khi lập trình viên thông báo đã sửa lỗi (Bug Fix).
+- Mục tiêu duy nhất: Xác nhận chắc chắn rằng khiếm khuyết cụ thể đó đã được khắc phục triệt để và sự cố cũ không còn tái diễn.
 
-- Là dạng kiểm thử thu hẹp, tập trung và thường thực hiện nhanh khi có **một thay đổi nhỏ hoặc bản vá lỗi cục bộ** trên phần mềm, nhằm xác minh xem chức năng bị ảnh hưởng và các luồng liên quan trực tiếp có hoạt động hợp lý như kỳ vọng hay không.
-- Khác với **Smoke Testing** (thường kiểm tra độ ổn định tổng quát của toàn bộ bản dựng mới trước khi kiểm thử sâu), **Sanity Testing** hướng vào kiểm tra nhanh tính hợp lý sau khi có thay đổi/bản sửa đổi cụ thể.
+3. **Sanity Testing (Kiểm thử hợp lý/Kiểm thử sơ bộ chuyên sâu):**
 
-3. **Re-testing (Kiểm thử lại/Confirmation Testing):**
-
-- Hoạt động kiểm thử lại sau khi lỗi đã được sửa được gọi là **Confirmation Testing (Re-testing)**: chạy lại chính xác các kịch bản/bước kiểm thử đã từng báo lỗi (**Fail**) trước đó — kèm theo dữ liệu/điều kiện kiểm thử phù hợp — nhằm xác minh rằng **khiếm khuyết (Defect)** cụ thể đã được khắc phục thực sự và kết quả kỳ vọng đã đạt được.
+- Bản chất: Một nhánh kiểm thử nhanh mang tính chọn lọc, thường thực hiện khi nhận bản dựng có các thay đổi nhỏ, bản vá lỗi hoặc tinh chỉnh ở một vài Module cụ thể.
+- Đặc trưng phạm vi: Hẹp nhưng sâu (Narrow and Deep) — tập trung kiểm tra tính hợp lý và luồng nghiệp vụ xung quanh khu vực vừa thay đổi để đảm bảo bản sửa lỗi/tính năng nhỏ hoạt động đúng logic trước khi quyết định đổ nguồn lực chạy bộ kiểm thử hồi quy lớn.
 
 4. **Regression Testing (Kiểm thử hồi quy):**
 
-- Là việc thực thi kiểm thử trên một thành phần hoặc hệ thống **không bị thay đổi** (hoặc các chức năng hiện có có thể bị tác động gián tiếp) sau khi có sự thay đổi ở phần mềm hoặc môi trường (như thêm tính năng mới, sửa lỗi, nâng cấp thư viện/hệ điều hành) nhằm phát hiện các **lỗi phát sinh không mong muốn (side effects/regression defects)** ở các phần vốn đã hoạt động đúng trước đó.
-- **Re-testing** xác minh lỗi cũ đã được sửa chưa; **Regression Testing** kiểm tra xem việc sửa lỗi hoặc thay đổi đó có làm hỏng các phần khác của hệ thống hay không.
+- Bản chất: Thực thi lại các kịch bản kiểm thử đã từng đạt (Passed) trên các phần chức năng không bị sửa đổi của hệ thống sau khi có thay đổi mã nguồn (thêm tính năng mới, sửa lỗi, nâng cấp thư viện dùng chung hoặc thay đổi môi trường).
+- Mục tiêu: Đảm bảo các thay đổi mới không vô tình gây ra lỗi dây chuyền (Side Effects) hoặc làm hỏng các tính năng đang hoạt động ổn định trước đó. Tùy vào kết quả Phân tích tác động (Impact Analysis) và rủi ro, đội ngũ sẽ chọn Kiểm thử hồi quy một phần có mục tiêu (Partial/Targeted Regression) hoặc Kiểm thử hồi quy toàn phần (Full Regression).
+
+Bảng đối chiếu nhanh bốn phương pháp kiểm thử chức năng
+
+| Tiêu chí | Smoke Testing | Re-testing (Confirmation Testing) | Sanity Testing | Regression Testing |
+| --- | --- | --- | --- | --- |
+| Mục tiêu cốt lõi | Xác minh độ ổn định cơ bản của bản dựng mới (Go / No-Go). | Xác nhận lỗi cụ thể đã được sửa xong. | Kiểm tra nhanh tính hợp lý tại khu vực có thay đổi nhỏ/bản vá. | Đảm bảo thay đổi mới không làm hỏng các tính năng cũ. |
+| Phạm vi kiểm thử | Rộng nhưng nông (luồng chính toàn hệ thống). | Rất hẹp (chỉ các Test Case từng Failed của lỗi đó). | Hẹp nhưng sâu (tập trung vào Module vừa sửa/thay đổi). | Trung bình đến rất rộng (các Module bị ảnh hưởng hoặc toàn hệ thống). |
+| Thời điểm thực hiện | Ngay khi nhận bản dựng mới đầu chu kỳ hoặc bản dựng lớn. | Ngay sau khi Dev chuyển trạng thái lỗi sang "Đã sửa / Ready for Test". | Sau khi nhận bản dựng vá lỗi/chỉnh sửa nhỏ ở giai đoạn ổn định. | Sau khi thêm tính năng, sửa lỗi hoặc thay đổi hạ tầng/thư viện lõi. |
+| Mức độ tài liệu hóa | Thường được kịch bản hóa cố định và ưu tiên tự động hóa. | Bám sát kịch bản lỗi và bước tái hiện trong Bug Report. | Thường linh hoạt, nhẹ thủ tục, ít kịch bản hóa cố định. | Được thiết kế bài bản trong bộ Regression Suite, cập nhật liên tục. |
 :::
 
-#### Phân biệt Re-testing và Regression Testing qua quy trình xử lý lỗi thực tế
+**Nhiệm vụ 1: Thiết kế Smoke Testing và ra quyết định Go/No-Go cho `Build 4.2.0-rc1`**
 
-Trong một ứng dụng đặt đồ ăn trực tuyến, ở phiên bản `v2.4`, Kiểm thử viên phát hiện lỗi `BUG-108`: *"Khi người dùng chọn phương thức thanh toán bằng thẻ tín dụng và áp dụng mã giảm giá 20.000 VNĐ, hệ thống tính sai tổng tiền thanh toán (không trừ 20.000 VNĐ)."*
+Theo nguyên tắc **rộng nhưng nông (Wide and Shallow)**, bộ Smoke Testing cần bao phủ nhanh luồng xương sống (Happy Path) qua toàn bộ 5 Module chính để thẩm định sức khỏe tổng thể của mọi bản dựng mới trước khi đưa vào kiểm thử chuyên sâu:
 
-- Lập trình viên nhận báo cáo `BUG-108`, chỉnh sửa mã nguồn trong mô-đun tính tiền và bàn giao bản vá (`patch v2.4.1`).
-- Sau khi nhận bản vá `v2.4.1`, Kiểm thử viên thực hiện hai nhóm công việc sau:
-  - **Nhóm công việc I:** Đăng nhập tài khoản, chọn đúng món ăn, áp dụng mã giảm giá 20.000 VNĐ, chọn thanh toán bằng thẻ tín dụng theo đúng các bước của `BUG-108` và kiểm tra xem tổng tiền đã được trừ đúng 20.000 VNĐ hay chưa.
-  - **Nhóm công việc II:** Chạy lại toàn bộ các kịch bản chức năng hiện có không liên quan trực tiếp đến mã giảm giá thẻ tín dụng — bao gồm thanh toán bằng tiền mặt, đặt đơn không dùng mã giảm giá, hủy đơn hàng, xem lịch sử đơn hàng cũ và cập nhật địa chỉ giao hàng — để đảm bảo bản sửa lỗi tính tiền không làm hỏng các tính năng vốn đang chạy tốt.
+| Mã kịch bản | Module bao phủ | Hạng mục kiểm tra cốt lõi (Happy Path) | Kết quả kỳ vọng cơ bản |
+| --- | --- | --- | --- |
+| SM-01 | Module 5 *(Loyalty & Miles)* | Truy cập trang chủ và đăng nhập bằng một tài khoản hội viên hợp lệ; mở trang thông tin cá nhân và số dư dặm thưởng. | Hệ thống tải trang ổn định, đăng nhập thành công và hiển thị đúng thông tin hồ sơ cùng số dư dặm hiện có. |
+| SM-02 | Module 1 *(Search & Pricing)* | Tìm kiếm chuyến bay một chiều cho `1` Người lớn trên một chặng bay phổ biến (ví dụ: TP.HCM đến Hà Nội). | Trả về danh sách chuyến bay kèm giá vé đã tính toán qua Thư viện Tính Thuế Phí Dùng Chung mà không gặp lỗi máy chủ hay trắng trang. |
+| SM-03 | Module 2 *(Booking & Ancillaries)* | Chọn một chuyến bay từ kết quả tìm kiếm, nhập thông tin hành khách hợp lệ, chọn một dịch vụ bổ trợ cơ bản (chọn ghế hoặc mua thêm hành lý) và chuyển sang bước tiếp theo. | Dữ liệu hành khách và dịch vụ bổ trợ được lưu giữ chính xác, tổng tiền tạm tính cập nhật đúng và cho phép chuyển sang trang thanh toán. |
+| SM-04 | Module 3 *(Payment & E-Ticketing — Luồng truyền thống)* | Thực hiện thanh toán đơn đặt chỗ ở SM-03 bằng phương thức phổ biến (Thẻ ngân hàng hoặc Ví điện tử thử nghiệm). | Giao dịch thanh toán thành công, hệ thống sinh mã đặt chỗ (PNR) hợp lệ và ghi nhận trạng thái xuất vé điện tử. |
+| SM-05 | Module 3 & 5 *(Tính năng mới cốt lõi của `v4.2.0`)* | Thực hiện một luồng đặt vé cơ bản sử dụng phương thức Thanh toán kết hợp Dặm thưởng và Tiền mặt (Cash & Miles). | Hệ thống tính toán đúng tỷ lệ quy đổi dặm và tiền mặt, trừ dặm hợp lệ và hoàn tất xuất mã PNR. |
+| SM-06 | Module 4 *(Manage Booking)* | Sử dụng mã PNR vừa tạo ở SM-04 để tra cứu trong mục Quản lý đặt chỗ. | Hiển thị đầy đủ hành trình, thông tin hành khách và các tùy chọn thao tác cốt lõi (Đổi chuyến, Hoàn vé) ở trạng thái khả dụng. |
 
-Yêu cầu:
+Quyết định Go/No-Go cho `Build 4.2.0-rc1` và các hành động tiếp theo:
 
-1. Xác định **Nhóm công việc I** và **Nhóm công việc II** tương ứng với thuật ngữ nào trong hai khái niệm: **Re-testing (Confirmation Testing)** và **Regression Testing**.
-2. Giải thích sự khác biệt cốt lõi về **mục đích kiểm thử** và **phạm vi đối tượng kiểm thử** giữa hai nhóm công việc này.
+- Quyết định: Từ chối bản dựng (Reject Build / No-Go).
+- Cơ sở lý do:
+  - Mục tiêu duy nhất của Smoke Testing là xác minh bản dựng đủ độ ổn định tối thiểu để tiến hành các hoạt động kiểm thử chi tiết tốn nhiều nguồn lực.
+  - Lỗi máy chủ `500 Internal Server Error` tại bước bấm "Tiếp tục sang Thanh toán" xảy ra trên mọi loại vé (kể cả luồng thanh toán truyền thống không dùng *Cash & Miles*), làm tê liệt hoàn toàn luồng nghiệp vụ trọng tâm của hệ thống đặt vé máy bay (không thể thanh toán, không sinh được mã PNR, từ đó kéo theo hàng loạt kịch bản ở Module 3, 4 và 5 rơi vào trạng thái bị chặn — Blocked). Việc giữ lại bản dựng này để kiểm thử sâu sẽ gây lãng phí lớn thời gian của toàn đội ngũ QA.
 
----
+Các hành động chuẩn theo quy trình của Kiểm thử viên:
 
-1. Sau khi một khiếm khuyết (Defect) được lập trình viên sửa chữa và bàn giao bản vá, hoạt động kiểm thử tiếp theo được chia thành hai công việc tách biệt nhưng bổ trợ cho nhau:
+- Thu thập đầy đủ bằng chứng kỹ thuật: Ghi lại thời điểm phát sinh lỗi, thông tin đầu vào (chặng bay, loại vé, tài khoản), ảnh chụp màn hình và toàn bộ nhật ký phản hồi API (Request/Response trả mã `500`, thông báo lỗi từ Console/Network tab) để rút ngắn thời gian điều tra cho lập trình viên.
+- Lập báo cáo lỗi chặn (Blocker/Critical Defect) và thông báo ngay lập tức: Tạo phiếu lỗi gắn mức độ nghiêm trọng cao nhất trên hệ thống quản lý lỗi, đồng thời thông báo trực tiếp cho Đội phát triển (Dev), Tech Lead và Quản lý dự án (PM) về quyết định Từ chối `Build 4.2.0-rc1`.
+- Tạm dừng kiểm thử chức năng chi tiết trên `rc1`: Không tiến hành chạy bộ Test Case chi tiết trên bản dựng lỗi; chuyển sang rà soát dữ liệu kiểm thử hoặc chờ đội phát triển khắc phục sự cố và triển khai bản dựng mới (`Build 4.2.0-rc2`).
+- Thực thi lại toàn bộ bộ Smoke Testing trên `Build 4.2.0-rc2`: Khi nhận bản dựng thay thế, cần chạy lại trọn vẹn 6 hạng mục Smoke Testing để đảm bảo bản sửa lỗi thanh toán không làm gãy các luồng xương sống khác trước khi chấp nhận bản dựng (Accept Build).
 
-- **Nhóm công việc I** (Chạy lại đúng kịch bản của `BUG-108` với mã giảm giá 20.000 VNĐ và thẻ tín dụng để kiểm tra lỗi đã được khắc phục chưa): Tương ứng với **Re-testing (Confirmation Testing — Kiểm thử lại/Kiểm thử xác nhận)**.
-- **Nhóm công việc II** (Chạy lại các kịch bản chức năng hiện có không liên quan trực tiếp đến mã giảm giá thẻ tín dụng như thanh toán tiền mặt, đặt đơn không mã giảm giá, hủy đơn, xem lịch sử, cập nhật địa chỉ): Tương ứng với **Regression Testing (Kiểm thử hồi quy)**.
+**Nhiệm vụ 2: Triển khai Re-testing (Confirmation Testing) và Sanity Testing trên `Build 4.2.0-rc3`**
 
-2. Sự khác biệt cốt lõi về mục đích kiểm thử và phạm vi đối tượng kiểm thử
+Nguyên tắc của Re-testing là **chạy lại đúng kịch bản đã từng thất bại** (Failed) với cùng dữ liệu, trạng thái và các bước tái hiện trong phiếu báo cáo lỗi, sau đó đối chiếu kết quả trên cả tầng giao diện lẫn dữ liệu lưu trữ:
 
-| Tiêu chí so sánh | Re-testing (Confirmation Testing) | Regression Testing (Kiểm thử hồi quy) |
+| Mã lỗi | Dữ liệu và Trạng thái đầu vào | Thao tác kiểm chứng lại (Re-testing Steps) | Kết quả kỳ vọng & Tiêu chí đóng lỗi (Closed/Verified) |
+| --- | --- | --- | --- |
+| `BUG-SC-01` *(Module 4 & 5)* | Tài khoản hội viên có lịch sử đặt thành công một vé máy bay bằng *Cash & Miles* (ví dụ: đã trừ `5.000 dặm` + `1.500.000 VNĐ`, số dư dặm còn lại là `10.000 dặm`, có mã PNR hợp lệ). | 1. Tra cứu mã PNR trong Quản lý đặt chỗ.<br>2. Chọn chức năng Đổi chuyến sang một chuyến bay mới có giá vé cao hơn (ví dụ chênh lệch `500.000 VNĐ`).<br>3. Hoàn tất thanh toán phần chênh lệch/phí đổi chuyến và kiểm tra lại số dư dặm thưởng. | Hệ thống cập nhật hành trình mới thành công, chỉ thu đúng khoản chênh lệch giá và phí đổi theo quy định, không trừ lặp lại `5.000 dặm` ban đầu (số dư dặm giữ nguyên `10.000 dặm` nếu trả chênh lệch bằng tiền mặt). Cả màn hình hiển thị lẫn lịch sử giao dịch dặm trong cơ sở dữ liệu đều khớp hoàn toàn. |
+| `BUG-SC-02` *(Module 3 & 5)* | Tài khoản hội viên có số dư dặm ban đầu chính xác là `10.000 dặm`; thẻ ngân hàng thử nghiệm được cấu hình ở trạng thái bị từ chối giao dịch (không đủ số dư hoặc sai xác thực OTP). | 1. Chọn chuyến bay và chuyển sang bước thanh toán.<br>2. Chọn thanh toán *Cash & Miles* (nhập `5.000 dặm` + phần còn lại thanh toán qua thẻ ngân hàng thử nghiệm).<br>3. Xác nhận thanh toán để kích hoạt tình huống cổng thanh toán trả về trạng thái thất bại/từ chối. | Giao dịch báo thất bại, không phát sinh mã PNR hiệu lực; khoản `5.000 dặm` bị tạm giữ (hoặc đã trừ tạm) được hoàn trả ngay lập tức vào tài khoản hội viên (số dư quay về đúng `10.000 dặm`) kèm bản ghi lịch sử hoàn dặm rõ ràng trong Module 5. |
+| `BUG-SC-03` *(Module 2)* | Hành trình bất kỳ với lựa chọn vé Hạng Thương gia (theo chính sách đã bao gồm sẵn `30 kg` hành lý ký gửi miễn cước). | 1. Chọn vé Hạng Thương gia và nhập thông tin hành khách.<br>2. Tại bước Dịch vụ bổ trợ, chọn mua thêm gói `10 kg` hành lý ký gửi phụ trội.<br>3. Kiểm tra chi tiết bảng kê phí hành lý và tổng số tiền cần thanh toán ở bước xác nhận. | Hệ thống hiển thị rõ `30 kg` tiêu chuẩn (`0 VNĐ`) và chỉ tính tiền cho phần phụ trội `10 kg` (tuyệt đối không nhân đơn giá cho tổng `40 kg`). Tổng tiền thanh toán cuối cùng khớp chính xác. |
+
+*(Tiêu chí đóng lỗi chung: Cả 3 kịch bản phải đạt Pass nhất quán trên môi trường `Build 4.2.0-rc3`, không phát sinh lỗi phụ trên log API, và bằng chứng xác minh được đính kèm đầy đủ vào từng phiếu lỗi trước khi chuyển trạng thái sang Closed/Verified).*
+
+Phạm vi thực hiện Sanity Testing: Vì `Build 4.2.0-rc3` là bản dựng vá 3 lỗi nghiệp vụ và có thêm một tinh chỉnh nhỏ ở bộ lọc sắp xếp chuyến bay, bạn cần áp dụng Sanity Testing theo nguyên tắc **hẹp nhưng sâu (Narrow and Deep)** tập trung vào 4 khu vực vừa có tác động mã nguồn:
+
+Khu vực Module 1 (xung quanh tinh chỉnh bộ lọc sắp xếp theo giờ khởi hành):
+
+- Kiểm tra sắp xếp tăng dần (sớm nhất đến muộn nhất) và giảm dần (muộn nhất đến sớm nhất) theo giờ khởi hành; chú ý các chuyến bay giao giữa hai ngày (như `23:50` và `00:15` ngày kế tiếp).
+- Kết hợp sắp xếp theo giờ khởi hành với các bộ lọc khác (lọc theo hãng bay, khoảng giá, bay thẳng/có điểm dừng) và kiểm tra cho cả chặng đi lẫn chặng về của vé khứ hồi.
+
+Khu vực Module 2 (xung quanh bản sửa `BUG-SC-03` về hành lý Hạng Thương gia):
+
+- Kiểm tra hành vi mua thêm hành lý ký gửi của các hạng vé khác (Hạng Phổ thông tiết kiệm không có hành lý miễn cước, Hạng Phổ thông tiêu chuẩn có `20 kg` miễn cước) để bảo đảm logic tính phí phụ trội không bị sai lệch theo.
+- Thử các thao tác sâu hơn như tăng/giảm gói hành lý (`10 kg` lên `20 kg`), bỏ chọn gói hành lý vừa mua hoặc đặt nhiều hành khách khác hạng/cùng hạng trong một đơn.
+
+Khu vực Module 3 & 5 (xung quanh bản sửa `BUG-SC-02` về hoàn dặm khi thanh toán lỗi):
+
+- Mở rộng kiểm tra các tình huống thất bại khác ngoài thẻ ngân hàng bị từ chối: người dùng tự bấm "Hủy giao dịch" tại cổng Ví điện tử, hoặc để phiên thanh toán hết thời gian chờ (Timeout) xem hệ thống có tự động giải phóng `5.000 dặm` nhất quán không.
+- Xác minh nhanh trường hợp thanh toán *Cash & Miles* thành công vẫn trừ đúng `5.000 dặm` (tránh lỗi lập trình viên vô tình làm hệ thống luôn hoàn dặm ngay cả khi giao dịch thành công).
+
+Khu vực Module 4 & 5 (xung quanh bản sửa `BUG-SC-01` về đổi chuyến vé *Cash & Miles*):
+
+- Kiểm tra các nhánh nghiệp vụ lân cận: đổi vé *Cash & Miles* sang chuyến bay cùng mức giá, đổi sang chuyến bay giá thấp hơn, và thực hiện Hoàn/Hủy toàn bộ vé *Cash & Miles* để kiểm tra tính hợp lý của quy tắc cộng/trừ/hoàn dặm.
+
+Phân biệt thực tế giữa Re-testing và Sanity Testing ngay trên `Build 4.2.0-rc3`:
+
+- Re-testing mang tính **xác nhận đích danh**: chỉ lặp lại chính xác các kịch bản đã từng `Failed` (`BUG-SC-01`, `BUG-SC-02`, `BUG-SC-03`) với đúng điều kiện lỗi ban đầu để trả lời câu hỏi *"Ba lỗi đã báo cáo có thực sự được sửa xong chưa?"*. Ví dụ, Re-testing cho `BUG-SC-01` chỉ kiểm tra lại đúng tình huống đổi sang chuyến bay giá cao hơn không bị trừ trùng dặm.
+- Sanity Testing mang tính **đánh giá tính hợp lý có chọn lọc ở vùng thay đổi**: không chỉ chạy lại lỗi cũ mà mở rộng chiều sâu xung quanh các khu vực vừa sửa mã nguồn và khu vực mới tinh chỉnh (bộ lọc giờ khởi hành ở Module 1, các nhánh thanh toán Timeout, đổi chuyến giá thấp hơn, hạng vé Phổ thông) để trả lời câu hỏi *"Các thay đổi nhỏ và bản vá trong `Build 4.2.0-rc3` có vận hành hợp lý, nhất quán và đủ tin cậy để tiến hành đợt kiểm thử hồi quy lớn hay không?"*.
+
+**Nhiệm vụ 3: Phân tích tác động (Impact Analysis) và Chiến lược Regression Testing trước khi phát hành `v4.2.0`**
+
+Phân tích tác động (Impact Analysis) lên cả 5 Module của *SkyConnect*: Phiên bản `v4.2.0` chứa hai thay đổi cốt lõi có độ lan tỏa rất cao: tính năng mới Cash & Miles và nâng cấp Thư viện Tính Thuế Phí Dùng Chung (`Shared Tax & Fee Engine`) (kèm theo các bản sửa lỗi ở `rc3`). Tác động cụ thể lên 5 Module như sau:
+
+| Module | Mức độ & Tính chất tác động | Phân tích rủi ro lỗi dây chuyền (Side Effects) |
 | --- | --- | --- |
-| **Mục đích kiểm thử** | Xác minh rằng **khiếm khuyết cụ thể** đã báo cáo trước đó (`BUG-108`) thực sự được khắc phục đúng và kết quả mong đợi đã đạt được. | Phát hiện các **lỗi phát sinh không mong muốn (regression defects / side effects)** ở những phần phần mềm không thay đổi (hoặc bị ảnh hưởng gián tiếp) sau khi sửa lỗi hoặc cập nhật mã nguồn. |
-| **Phạm vi đối tượng kiểm thử** | Tập trung hẹp và chính xác vào **chức năng/luồng xử lý đã từng báo lỗi (Fail)** trước đó, sử dụng lại dữ liệu và các bước tái hiện lỗi ban đầu (kèm theo một số biến thể lân cận nếu cần). | Bao phủ **các chức năng hiện có vốn đã hoạt động ổn định (Pass)** ở các phiên bản trước nhưng có khả năng chịu tác động gián tiếp từ sự thay đổi của mô-đun tính tiền (ví dụ: các phương thức thanh toán khác, lịch sử đơn hàng, tính tổng tiền chung). |
-| **Thứ tự và tính tự động hóa** | Thường được thực hiện **trước** Regression Testing để chắc chắn lỗi gốc đã đóng xong, và thường thực hiện thủ công theo đúng bước tái hiện lỗi. | Thường thực hiện **sau** khi Re-testing đạt kết quả tốt và là đối tượng ưu tiên hàng đầu để **tự động hóa (Test Automation)** vì phải lặp lại thường xuyên qua nhiều bản dựng. |
+| Module 1 *(Search & Pricing)* | Ảnh hưởng trực tiếp — Rất cao | Gọi trực tiếp `Shared Tax & Fee Engine` để hiển thị giá vé tổng và chi tiết thuế/phí sân bay cho từng nhóm hành khách (Người lớn, Trẻ em, Em bé) trên chặng nội địa/quốc tế. Ngoài ra còn chịu tác động trực tiếp từ tinh chỉnh bộ lọc sắp xếp theo giờ khởi hành ở `rc3`. |
+| Module 2 *(Booking & Ancillaries)* | Ảnh hưởng trực tiếp và gián tiếp — Cao | Chịu tác động trực tiếp từ bản sửa `BUG-SC-03` (logic cộng dồn hành lý miễn cước và phụ trội theo hạng vé) và gián tiếp từ `Shared Tax & Fee Engine` trong trường hợp thuế VAT/phí áp dụng lên dịch vụ bổ trợ (ghế ngồi, hành lý) hoặc tổng giá tạm tính của đơn hàng bị thay đổi. |
+| Module 3 *(Payment & E-Ticketing)* | Ảnh hưởng trực tiếp — Rất cao | Chịu tác động kép: luồng *Cash & Miles* thay đổi trực tiếp logic giao tiếp với cổng thanh toán (tách phần tiền mặt và phần dặm thưởng), đồng thời `Shared Tax & Fee Engine` quyết định số tiền cuối cùng gửi sang ngân hàng và bảng kê chi tiết thuế trên vé điện tử/hóa đơn. Rủi ro lớn là làm hỏng luồng thanh toán thuần tiền mặt đang ổn định hoặc lệch tổng tiền giữa cổng thanh toán và vé xuất ra. |
+| Module 4 *(Manage Booking)* | Ảnh hưởng trực tiếp — Rất cao | Khi đổi chuyến hoặc hoàn vé, hệ thống phải gọi lại `Shared Tax & Fee Engine` để tính lại chênh lệch thuế phí sân bay hoặc phần thuế được hoàn; đồng thời phải xử lý đồng thời cả hai loại vé (vé mua thuần tiền mặt cũ và vé mua bằng *Cash & Miles*) sau bản sửa `BUG-SC-01`. |
+| Module 5 *(Loyalty & Miles)* | Ảnh hưởng trực tiếp — Rất cao | Tương tác liên tục với Module 3 và 4 trong việc tạm giữ dặm, trừ dặm, hoàn dặm khi giao dịch lỗi hoặc hoàn vé (`BUG-SC-02`). Rủi ro dây chuyền nằm ở tính toàn vẹn số dư dặm, lịch sử giao dịch dặm và quy tắc cộng dặm sau chuyến bay (tách bạch vé tiền mặt thông thường với vé dùng *Cash & Miles*). |
 
-#### Phân biệt Smoke Testing và Sanity Testing trong nhịp độ phát triển liên tục
+Chiến lược Regression Testing theo 3 mức ưu tiên và Phương án triển khai trong `1.5 ngày`:
 
-Tại một công ty phát triển nền tảng quản lý bán hàng đa kênh (POS), đội ngũ kỹ thuật thực hiện các hoạt động kiểm thử nhanh trong hai tình huống khác nhau:
+Phân nhóm ưu tiên Regression Testing theo rủi ro (Risk-based Prioritization):
 
-- **Tình huống 1:** Vào lúc `09:00` sáng thứ Ba, nhóm phát triển vừa hoàn tất một bản dựng mới tổng thể (`Build #412`) bao gồm nhiều cập nhật từ các nhánh code khác nhau và chuyển sang cho đội Tester. Trước khi phân chia kịch bản kiểm thử chi tiết cho cả ngày, Tester dành `20` phút kiểm tra nhanh các luồng sống còn nhất: đăng nhập hệ thống, mở màn hình bán hàng, quét mã sản phẩm, tạo hóa đơn cơ bản và lưu dữ liệu vào cơ sở dữ liệu. Kết quả là trang đăng nhập bị lỗi máy chủ `500 Internal Server Error` khiến không ai vào được hệ thống. Tester lập tức từ chối bản dựng `Build #412` và yêu cầu đội phát triển khắc phục ngay.
-- **Tình huống 2:** Vào buổi chiều thứ Năm, một chức năng "In hóa đơn khổ giấy K80" vốn đã ổn định trước đó vừa nhận một bản sửa lỗi nhỏ (hotfix) do trước đó bị lệch lề khi in tên sản phẩm dài hơn `40` ký tự. Sau khi nhận bản sửa lỗi nhỏ này, Tester thực hiện một loạt kiểm tra tập trung trong `15` phút chỉ xoay quanh việc in hóa đơn với tên sản phẩm ngắn, tên sản phẩm đúng `40` ký tự, tên sản phẩm dài `65` ký tự và xem trước bản in trên khổ K80 để xác nhận logic hiển thị/in ấn đã hợp lý trở lại.
+- Mức `P1 - Nghiêm trọng` (Bắt buộc thực thi 100% trước khi phát hành):
+  - Tính toán giá vé và biểu thuế/phí sân bay mới qua `Shared Tax & Fee Engine` cho đầy đủ phân loại hành khách (Người lớn, Trẻ em, Em bé), vé một chiều và khứ hồi.
+  - Toàn bộ luồng thanh toán cốt lõi: thanh toán thuần tiền mặt (Thẻ quốc tế, Thẻ nội địa, Ví điện tử) và thanh toán *Cash & Miles* (thành công, bị từ chối, hết phiên), xác minh tạo mã PNR và xuất vé điện tử khớp tiền/khớp thuế.
+  - Nghiệp vụ Đổi chuyến và Hoàn vé trên Module 4 đối với cả vé đặt trước `v4.2.0` (thuần tiền mặt) lẫn vé đặt bằng *Cash & Miles*, đối chiếu số dư dặm và tiền hoàn.
+  - Tính phí hành lý ký gửi cho các hạng vé (Phổ thông và Thương gia).
 
-Yêu cầu:
+- Mức `P2 - Cao` (Thực thi ngay sau khi hoàn tất P1):
+  - Các dịch vụ bổ trợ còn lại (chọn ghế ngồi trả phí theo hạng vé, kết hợp nhiều hành khách trong một đơn).
+  - Bộ lọc và sắp xếp chuyến bay trên Module 1 (trọng tâm vào giờ khởi hành kết hợp bộ lọc giá, hãng bay).
+  - Quy trình tích lũy dặm sau chuyến đi, tra cứu lịch sử biến động dặm ở Module 5 và nội dung email gửi vé điện tử/hóa đơn chi tiết thuế phí.
+  - Kiểm thử tương thích luồng chính trên cả Website và Ứng dụng di động (Android, iOS).
 
-1. Xác định **Tình huống 1** và **Tình huống 2** thuộc loại hình nào (**Smoke Testing** hay **Sanity Testing**).
-2. Phân tích điểm giống nhau (đều là các hoạt động kiểm thử nhanh, gọn để hỗ trợ ra quyết định sớm) và điểm khác nhau trọng tâm giữa **Smoke Testing** và **Sanity Testing** dựa trên bối cảnh thực tế trên.
+- Mức `P3 - Trung bình` (Chỉ thực thi nếu còn dư thời gian hoặc đưa vào bộ tự động chạy nền):
+  - Các chức năng độc lập ít chịu ảnh hưởng từ thay đổi lần này như cập nhật thông tin hồ sơ cá nhân hội viên (đổi ảnh đại diện, địa chỉ liên hệ), trang tin tức/khuyến mãi tĩnh, các bộ lọc phụ ít sử dụng hoặc kiểm tra giao diện chi tiết trên các dòng thiết bị cũ ít người dùng.
 
----
+Lựa chọn phạm vi hồi quy và Kết hợp Automated — Manual Regression:
 
-1. Xác định loại hình kiểm thử của Tình huống 1 và Tình huống 2
+- Lựa chọn phạm vi: Với quỹ thời gian chỉ còn `1.5 ngày`, đội ngũ QA cần chọn Targeted/Partial Regression Testing dựa trên rủi ro (Risk-based Targeted Regression) thay vì cố gắng chạy Full Regression thủ công toàn bộ hệ thống. Dù `Shared Tax & Fee Engine` có ảnh hưởng rộng đến cả 5 Module (khiến tập hợp `P1` và `P2` chiếm tỷ trọng lớn), việc loại bỏ có chủ đích các vùng độc lập ở mức `P3` giúp tập trung toàn lực bảo vệ các luồng doanh thu và dữ liệu tài chính sống còn.
+- Kết hợp Automated Regression và Manual Regression:
+  - Automated Regression (Ưu tiên chạy ngay lập tức): Kích hoạt bộ kiểm thử tự động API cho Core Pricing Engine/Shared Tax & Fee Engine (kiểm tra hàng loạt tổ hợp chặng bay, loại hành khách và biểu thuế mới trong vài phút), kết hợp chạy bộ kiểm thử UI tự động cho các luồng đặt vé, thanh toán truyền thống và kiểm tra hồi quy lặp đi lặp lại thuộc nhóm `P1` và `P2`.
+  - Manual Regression (Tập trung nhân lực QA vào điểm rủi ro cao và khó tự động hóa): Kiểm thử thủ công đầu-cuối (End-to-End) trên cổng thanh toán Sandbox thực tế cho cả luồng tiền mặt lẫn *Cash & Miles*, xác minh chi tiết hiển thị trên email vé điện tử và ứng dụng di động thật, kiểm tra sâu các luồng Đổi/Hoàn vé phức tạp và rà soát các điểm mới sửa từ `rc3`.
 
-- **Tình huống 1** (Kiểm tra nhanh 20 phút các luồng sống còn của bản dựng tổng thể mới `Build #412` như đăng nhập, mở màn hình bán hàng, quét mã, tạo hóa đơn cơ bản, lưu cơ sở dữ liệu trước khi phân chia kiểm thử sâu cả ngày): Là **Smoke Testing (Kiểm thử khói/Build Verification Testing)**.
-- **Tình huống 2** (Kiểm tra tập trung 15 phút ngay sau khi chức năng "In hóa đơn khổ giấy K80" nhận một bản vá nhỏ về lỗi lệch lề tên sản phẩm dài hơn 40 ký tự): Là **Sanity Testing (Kiểm thử độ hợp lý/Kiểm thử xác nhận nhanh)**.
+**Nhiệm vụ 4: Phối hợp cả 4 phương pháp kiểm thử trong tình huống khẩn cấp `Hotfix 4.2.1` (quỹ thời gian `2 giờ`)**
 
-2. Phân tích điểm giống nhau và điểm khác nhau trọng tâm
+Lộ trình kiểm thử từng bước trong `2 giờ` cho bản vá `Hotfix 4.2.1`:
 
-**Điểm giống nhau:** Cả hai đều là các hoạt động kiểm thử nhanh, gọn, không đi vào kiểm thử vét cạn mọi ngóc ngách, nhằm mục đích **hỗ trợ ra quyết định sớm** (quyết định tiếp nhận bản dựng để kiểm thử sâu hay từ chối trả về cho đội phát triển) để tiết kiệm thời gian và nguồn lực.
+Bản vá `Hotfix 4.2.1` sửa một điều kiện rẽ nhánh trong hàm kiểm tra phân loại hành khách ở Module 2 để khắc phục lỗi tính phí chọn ghế cho Em bé dưới 2 tuổi (Infant). Để vừa đảm bảo tốc độ xử lý khẩn cấp trong `120 phút`, vừa ngăn chặn nguy cơ phát sinh lỗi mới trên Production, Kiểm thử viên triển khai tuần tự 4 phương pháp theo bảng tiến độ sau:
 
-**Điểm khác nhau trọng tâm (dựa trên bối cảnh thực tế):**
-
-| Tiêu chí so sánh | Smoke Testing (Tình huống 1) | Sanity Testing (Tình huống 2) |
+| Khung thời gian | Giai đoạn/Phương pháp | Mục tiêu và Phạm vi thực hiện cụ thể |
 | --- | --- | --- |
-| **Thời điểm & Tác nhân kích hoạt** | Thực hiện khi nhận một **bản dựng mới tổng thể** tích hợp nhiều thay đổi/tính năng mới (`Build #412`) trước khi bắt đầu chu kỳ kiểm thử chi tiết. | Thực hiện sau khi có **một thay đổi nhỏ hoặc bản sửa lỗi cục bộ** (hotfix lệch lề in hóa đơn K80) trên một hệ thống vốn đã tương đối ổn định. |
-| **Độ rộng và Độ sâu kiểm thử** | **Rộng nhưng nông (Wide & Shallow):** Quét qua nhiều mô-đun cốt lõi đầu-cuối (đăng nhập, bán hàng, lưu dữ liệu) ở mức độ luồng chính cơ bản để kiểm tra sự ổn định tổng thể của bản dựng. | **Hẹp nhưng sâu/tập trung (Narrow & Deep):** Chỉ tập trung vào đúng khu vực chức năng vừa sửa đổi và các thành phần liên quan trực tiếp (kiểm tra kỹ các độ dài ký tự `40`, `65`, xem trước bản in K80) để xác nhận logic hoạt động hợp lý. |
-| **Tính hệ thống/Kịch bản** | Thường được chuẩn hóa thành một bộ kịch bản kiểm tra độ ổn định bản dựng cố định và thường được tích hợp chạy tự động trong quy trình CI/CD. | Thường thực hiện linh hoạt, tập trung vào phạm vi bản vá (nhiều khi thực hiện nhanh theo danh sách kiểm tra trọng tâm hoặc kiểm thử khám phá có mục tiêu). |
+| Phút `00` đến `20` *(`20 phút`)* | Bước 1: Smoke Testing | Ngay khi `Hotfix 4.2.1` được triển khai lên môi trường Staging/Pre-Production, chạy nhanh bộ Smoke cốt lõi (đăng nhập, tìm chuyến bay, đặt vé 1 Người lớn, sang bước thanh toán, tạo PNR) — ưu tiên chạy song song bộ tự động nếu có. Mục tiêu đảm bảo bản dựng vá lỗi biên dịch ổn định và không làm sập hệ thống. |
+| Phút `20` đến `40` *(`20 phút`)* | Bước 2: Re-testing (Confirmation Testing) | Tái hiện chính xác kịch bản gây sự cố từ báo cáo của tổng đài trên cả Website và Ứng dụng di động: tạo đơn đặt chỗ gồm `1` Người lớn + `1` Em bé dưới 2 tuổi, thực hiện chọn ghế ngồi có trả phí cho Người lớn tại Module 2. Xác minh phí chọn ghế của Em bé bằng đúng `0 VNĐ`, chỉ tính phí chọn ghế của Người lớn và tổng tiền thanh toán cuối cùng khớp chính xác. |
+| Phút `40` đến `70` *(`30 phút`)* | Bước 3: Sanity Testing | Kiểm tra nhanh nhưng sâu tính hợp lý ngay xung quanh luồng Em bé và chọn ghế ở Module 2: đặt đơn có `2` Người lớn + `2` Em bé; thực hiện thay đổi sang loại ghế có mức phí khác (ghế tiêu chuẩn sang ghế hàng đầu), hủy chọn ghế rồi chọn lại; kiểm tra đặt vé khứ hồi có chọn ghế ở cả hai chiều đi và về; xác minh quy tắc an toàn hàng không (chặn chọn ghế hàng thoát hiểm cho người lớn đi kèm em bé nếu hệ thống có quy định). |
+| Phút `70` đến `110` *(`40 phút`)* | Bước 4: Targeted Regression Testing | Tập trung kiểm thử hồi quy có mục tiêu vào các khu vực dùng chung hàm kiểm tra phân loại hành khách ở Module 2 và các luồng kế tiếp:<br>1. Kiểm tra tính phí chọn ghế cho nhóm Trẻ em (từ `2` đến dưới `12` tuổi) và Người lớn (đảm bảo hai nhóm này vẫn bị tính phí chọn ghế đầy đủ, không bị miễn phí nhầm).<br>2. Kiểm tra đơn hàng tổ hợp đầy đủ `1` Người lớn + `1` Trẻ em + `1` Em bé có chọn đồng thời ghế ngồi trả phí và hành lý ký gửi.<br>3. Kiểm tra hoàn tất thanh toán (cả tiền mặt thường và *Cash & Miles*), sinh mã PNR và đối chiếu bảng kê chi tiết giá/thuế phí trên vé điện tử. |
+| Phút `110` đến `120` *(`10 phút`)* | Bước 5: Tổng hợp & Xác nhận phát hành (Sign-off) | Rà soát toàn bộ kết quả thực thi và log hệ thống; xác nhận không phát sinh lỗi mới; gửi báo cáo xác nhận chất lượng cho PM/DevOps để triển khai `Hotfix 4.2.1` lên Production (sau đó thực hiện thêm một lượt kiểm tra xác minh nhanh trên Production). |
 
-#### Lập kế hoạch kiểm thử chức năng khi thêm tính năng và sửa lỗi đồng thời
+Rủi ro thực tế nếu chỉ thực hiện Re-testing mà bỏ qua Sanity Testing và Targeted Regression Testing: Trong các đợt vá lỗi khẩn cấp (Hotfix), việc chỉ chạy đúng một kịch bản **Re-testing** (thấy phí chọn ghế của Em bé về `0 VNĐ` rồi ký duyệt phát hành ngay) tiềm ẩn hai nhóm rủi ro rất nghiêm trọng:
 
-Một ứng dụng quản lý lịch làm việc và chấm công cho nhân viên văn phòng chuẩn bị phát hành phiên bản `v3.0`. Trong bản cập nhật này, nhóm phát triển thực hiện đồng thời:
-
-- Bổ sung tính năng mới: **"Đăng ký làm việc từ xa (Remote Work) theo từng ngày và gửi yêu cầu duyệt cho quản lý trực tiếp"**.
-- Sửa 4 lỗi cũ đã tồn tại ở phiên bản `v2.9`:
-  - Lỗi `BUG-201`: Nhân viên nghỉ phép nửa ngày buổi sáng bị tính thiếu giờ làm việc buổi chiều.
-  - Lỗi `BUG-202`: Xuất báo cáo bảng chấm công tháng ra tệp Excel bị lỗi font tiếng Việt ở cột họ tên.
-  - Lỗi `BUG-203`: Thông báo đẩy trên điện thoại không hiển thị khi quản lý duyệt đơn nghỉ phép.
-  - Lỗi `BUG-204`: Giao diện trang hồ sơ cá nhân bị tràn chữ khi tên phòng ban quá dài.
-
-Yêu cầu:
-
-1. Với tính năng mới **"Đăng ký làm việc từ xa"**, bạn sẽ áp dụng loại kiểm thử chức năng nào để đánh giá xem tính năng mới có đáp ứng yêu cầu nghiệp vụ, luồng xử lý và các điều kiện đầu vào hay không?
-2. Với 4 lỗi cũ (`BUG-201` đến `BUG-204`) đã được sửa, hoạt động kiểm thử trực tiếp để xác nhận từng lỗi này đã được sửa đúng gọi là gì?
-3. Với các tính năng vốn đã hoạt động ổn định từ `v2.9` (như chấm công vân tay/thẻ từ chuẩn, tính lương cơ bản, phân quyền quản trị viên), bạn cần thực hiện loại kiểm thử nào và tại sao cần thực hiện ngay cả khi các tính năng này không nằm trong danh sách sửa đổi trực tiếp?
-
----
-
-1. Kiểm thử tính năng mới "Đăng ký làm việc từ xa (Remote Work)": **Functional Testing (Kiểm thử chức năng mới — New Feature Testing)**. Functional Testing đánh giá các chức năng mà hệ thống phải thực hiện dựa trên tài liệu đặc tả yêu cầu chức năng (**SRS/User Stories**) và các quy tắc nghiệp vụ. Với tính năng mới này, kiểm thử viên thiết kế và thực thi các kịch bản kiểm thử chức năng (bao gồm luồng gửi đơn hợp lệ, quy tắc số ngày làm việc từ xa tối đa trong tháng, luồng quản lý trực tiếp duyệt hoặc từ chối đơn, kiểm tra dữ liệu biên ngày quá khứ/ngày lễ và phân quyền hiển thị).
-
-2. Kiểm thử xác nhận 4 lỗi cũ (`BUG-201` đến `BUG-204`) đã được sửa: **Confirmation Testing (hay Re-testing — Kiểm thử lại)**. Kiểm thử viên cần thực hiện lại chính xác các kịch bản đã từng phát hiện ra `BUG-201` (nghỉ phép nửa ngày buổi sáng), `BUG-202` (xuất Excel tiếng Việt), `BUG-203` (thông báo đẩy khi duyệt đơn) và `BUG-204` (tràn chữ tên phòng ban dài) trên bản dựng `v3.0`. Mục tiêu là xác nhận từng khiếm khuyết này đã được xử lý triệt để, không còn tái diễn và trả về đúng kết quả mong đợi.
-
-3. Kiểm thử các tính năng vốn đã ổn định từ `v2.9`: **Regression Testing (Kiểm thử hồi quy)**. Trong kiến trúc phần mềm, các mô-đun thường chia sẻ chung cơ sở dữ liệu, dịch vụ xác thực, thư viện xử lý thời gian hoặc giao diện điều hướng. Khi lập trình viên viết thêm mã nguồn cho tính năng "Làm việc từ xa" và sửa 4 lỗi cũ (đặc biệt là `BUG-201` liên quan đến công thức tính giờ làm việc và `BUG-203` liên quan đến hệ thống thông báo), những thay đổi mã nguồn hoặc cấu trúc bảng dữ liệu đó có thể vô tình gây ra **tác dụng phụ (side effects)** làm sai lệch công thức tính công chuẩn, tính lương cơ bản hoặc làm hỏng luồng thông báo của các chức năng hiện có. Do đó, Regression Testing đóng vai trò chốt chặn bảo vệ tính toàn vẹn của toàn bộ hệ thống trước khi phát hành `v3.0`.
-
-#### Phân tích hậu quả khi bỏ qua hoặc làm qua loa các bước kiểm thử chức năng
-
-Trong một dự án xây dựng hệ thống đặt lịch hẹn bảo dưỡng ô tô, dưới áp lực bàn giao gấp vào cuối tuần, nhóm dự án gặp phải hai sự cố quản lý chất lượng:
-
-- **Sự cố A:** Đội ngũ phát triển gửi bản dựng mới lúc `16:30` chiều thứ Sáu nhưng không chạy **Smoke Testing** trước khi bàn giao. Tester bắt đầu chạy bộ kiểm thử chi tiết suốt 2 tiếng đồng hồ thì phát hiện dịch vụ cơ sở dữ liệu chưa khởi động và luồng khởi tạo lịch hẹn bị lỗi ngay ở bước đầu tiên, làm mất toàn bộ thời gian kiểm thử của buổi chiều và khiến bản dựng không thể dùng được.
-- **Sự cố B:** Trong một đợt cập nhật tính năng "Chọn gói bảo dưỡng định kỳ theo số km", nhóm phát triển và Tester sửa xong các lỗi liên quan nhưng bỏ qua **Regression Testing** đối với tính năng "Hủy hoặc dời lịch hẹn đã đặt" vốn đã hoạt động tốt ở bản trước. Sau khi phát hành, khách hàng không thể hủy lịch hẹn khi hệ thống cập nhật trạng thái gói bảo dưỡng, dẫn đến hàng loạt cuộc gọi phàn nàn và đặt trùng lịch gây ùn ứ tại xưởng dịch vụ.
-
-Yêu cầu:
-
-1. Phân tích thiệt hại về thời gian, nguồn lực và chất lượng sản phẩm trong **Sự cố A** (do thiếu **Smoke Testing**) và **Sự cố B** (do thiếu **Regression Testing**).
-2. Đề xuất nguyên tắc vận hành chuẩn để ngăn chặn cả hai sự cố này tái diễn trong các đợt phát hành tiếp theo của dự án.
-
----
-
-1. Phân tích thiệt hại về thời gian, nguồn lực và chất lượng sản phẩm
-
-**Thiệt hại trong Sự cố A (Do thiếu Smoke Testing trước khi bàn giao bản dựng):**
-
-- *Lãng phí thời gian và nguồn lực kiểm thử:* Kiểm thử viên tiêu tốn 2 tiếng đồng hồ vào chiều thứ Sáu để chuẩn bị dữ liệu và chạy các kịch bản chi tiết trên một bản dựng hỏng ngay từ nền tảng (dịch vụ cơ sở dữ liệu chưa chạy và luồng khởi tạo lịch hẹn lỗi ngay bước đầu).
-- *Gián đoạn tiến độ và tạo áp lực cuối tuần:* Do phát hiện bản dựng không sử dụng được quá muộn (sau 2 tiếng), đội phát triển không còn đủ thời gian khắc phục ngay trong giờ hành chính thứ Sáu, dẫn đến nguy cơ phải làm thêm giờ cuối tuần hoặc trễ kế hoạch bàn giao.
-
-**Thiệt hại trong Sự cố B (Do bỏ qua Regression Testing sau khi cập nhật tính năng):**
-
-- *Suy giảm nghiêm trọng chất lượng vận hành thực tế:* Tính năng "Hủy hoặc dời lịch hẹn đã đặt" vốn hoạt động ổn định trước đó bị hỏng do tác động gián tiếp từ việc cập nhật trạng thái gói bảo dưỡng theo số km.
-- *Thiệt hại trực tiếp cho hoạt động kinh doanh và uy tín doanh nghiệp:* Khách hàng không thể tự hủy/dời lịch trên ứng dụng dẫn đến quá tải tổng đài chăm sóc khách hàng, dữ liệu lịch hẹn tại xưởng dịch vụ bị trùng lặp gây ùn ứ vận hành và làm giảm niềm tin của khách hàng vào dịch vụ của doanh nghiệp.
-
-2. Nguyên tắc vận hành chuẩn để ngăn chặn cả hai sự cố tái diễn
-
-- **Thiết lập tiêu chí đầu vào bắt buộc (Entry Criteria) gắn với Smoke Testing tự động:** Quy định mọi bản dựng (Build) trước khi chuyển sang giai đoạn kiểm thử hệ thống chi tiết đều phải vượt qua một bộ **Smoke Test** cốt lõi (tốt nhất là tích hợp tự động vào quy trình CI/CD và chạy ngay sau khi đóng gói bản dựng). Nếu bất kỳ ca kiểm thử khói nào thất bại (như lỗi kết nối cơ sở dữ liệu hoặc lỗi luồng khởi tạo chính), hệ thống tự động từ chối bản dựng và cảnh báo ngay cho lập trình viên để xử lý trong vài phút thay vì làm mất hàng giờ của Tester.
-- **Xây dựng bộ kiểm thử hồi quy phân tầng theo mức độ rủi ro (Risk-based Regression Test Suite):** Phân tích tác động của mỗi thay đổi (Impact Analysis) trước khi phát hành để chọn lọc các luồng nghiệp vụ có liên kết dữ liệu trực tiếp hoặc có rủi ro kinh doanh cao (như luồng đặt, dời và hủy lịch hẹn) vào danh sách kiểm thử hồi quy bắt buộc; đồng thời từng bước tự động hóa bộ kiểm thử hồi quy cốt lõi để đảm bảo có thể thực thi nhanh chóng ngay cả khi tiến độ dự án gấp rút.
+- Rủi ro từ việc bỏ qua Targeted Regression Testing (Lỗi dây chuyền sang nhóm hành khách và dịch vụ khác): Bản vá can thiệp trực tiếp vào điều kiện rẽ nhánh trong hàm kiểm tra phân loại hành khách dùng chung ở Module 2. Nếu lập trình viên viết nhầm ngưỡng tuổi hoặc nhầm mã loại hành khách (ví dụ gộp chung hành khách phụ thuộc gồm cả Trẻ em và Em bé vào nhánh miễn phí), hệ thống có thể vô tình đặt phí chọn ghế bằng `0 VNĐ` cho cả Trẻ em từ `2` đến dưới `12` tuổi (gây thất thoát doanh thu nghiêm trọng) hoặc làm sai lệch điều kiện tính hành lý ký gửi/thuế phí của Người lớn và Trẻ em vốn đang chạy ổn định trước đó.
+- Rủi ro từ việc bỏ qua Sanity Testing (Sửa lỗi chưa triệt để trên các biến thể lân cận): Bản vá có thể chỉ giải quyết đúng trường hợp đơn giản nhất (`1` Người lớn + `1` Em bé, bay một chiều) nhưng vẫn phát sinh lỗi ở các tình huống vận hành rất phổ biến như vé khứ hồi (chỉ miễn phí chọn ghế chặng đi nhưng chặng về vẫn thu phí Em bé), đơn hàng có nhiều Em bé, hoặc khi hành khách đổi/hủy ghế trước lúc thanh toán làm tổng tiền tính sai. Nếu không phát hiện kịp thời trước khi đẩy lên Production, bản vá sẽ gây ra khủng hoảng lỗi chồng lỗi và buộc phải triển khai tiếp nhiều đợt Hotfix khẩn cấp khác.
 
 ### Non-Functional Testing: Performance Testing, Usability Testing, Security Testing, Compatibility Testing
 
