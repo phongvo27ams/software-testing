@@ -556,6 +556,35 @@ html {
   margin-bottom: 0;
 }
 
+/* Giữ nguyên khoảng cách số/bullet với text cho list bên trong callouts */
+.vp-doc .custom-block ol {
+  margin: 0.5rem 0 0.75rem;
+  padding-left: 1.4rem !important;
+  list-style-position: outside !important;
+}
+
+.vp-doc .custom-block ul {
+  margin: 0.5rem 0 0.75rem;
+  padding-left: 1.1rem !important;
+  list-style-position: outside !important;
+}
+
+.vp-doc .custom-block ol > li {
+  padding-left: 0.75rem !important;
+}
+
+.vp-doc .custom-block ul > li {
+  padding-left: 1.05rem !important;
+}
+
+.vp-doc .custom-block li > ol {
+  padding-left: 1.4rem !important;
+}
+
+.vp-doc .custom-block li > ul {
+  padding-left: 1.1rem !important;
+}
+
 /* NOTE (info) - Xanh dương */
 .vp-doc .custom-block.info {
   background-color: #eff6ff;
