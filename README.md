@@ -49,8 +49,6 @@ Mối quan hệ giữa các khái niệm này mang tính chất bao hàm từ r�
 
 ## Seven Testing Principles
 
-### Seven Testing Principles
-
 Có bảy nguyên lý kiểm thử cơ bản đóng vai trò kim chỉ nam chung cho mọi hoạt động đảm bảo chất lượng phần mềm, bất kể mô hình phát triển hay loại hình dự án:
 
 1. **Testing shows the presence, not the absence of defects** (Kiểm thử chỉ ra sự hiện diện của khiếm khuyết, không chứng minh được sự vắng mặt của chúng): Kiểm thử có thể phát hiện lỗi đang tồn tại trong phần mềm, từ đó làm giảm xác suất còn sót lại các lỗi chưa được tìm thấy. Tuy nhiên, ngay cả khi không tìm thấy bất kỳ lỗi nào sau khi thực thi kiểm thử, điều đó vẫn không phải là bằng chứng chứng minh phần mềm hoàn toàn sạch lỗi (100% không có khiếm khuyết).
@@ -358,7 +356,7 @@ Trong kiểm thử động (**Dynamic Testing** — thực thi chương trình �
 - Bản chất: Dựa trên cấu trúc nội tại, mã nguồn, luồng điều khiển (Control Flow) hoặc luồng dữ liệu (Data Flow) của phần mềm.
 - Trọng tâm: Đo lường và nâng cao độ bao phủ cấu trúc (Structural Coverage — như độ bao phủ câu lệnh Statement Coverage, độ bao phủ nhánh/quyết định Decision/Branch Coverage, đường đi độc lập), kiểm tra các nhánh rẽ ẩn, điều kiện logic phức tạp hoặc các đoạn mã khó kích hoạt qua giao diện thông thường.
 
-3. Grey-box Testing (Kiểm thử hộp xám):
+3. **Grey-box Testing (Kiểm thử hộp xám):**
 
 - Bản chất: Kết hợp giữa Black-box Testing và White-box Testing. Người kiểm thử không nhất thiết đọc toàn bộ mã nguồn như lập trình viên, nhưng có kiến thức một phần về cấu trúc bên trong, kiến trúc hệ thống, cơ sở dữ liệu, API hoặc luồng xử lý để thiết kế các kịch bản kiểm thử hộp đen thông minh, chính xác và có độ bao phủ rủi ro cao hơn.
 - Ví dụ điển hình: Kiểm thử API hoặc luồng thanh toán có truy vấn kiểm tra bảng dữ liệu trong cơ sở dữ liệu, đọc nhật ký hệ thống (Logs) hoặc nắm rõ cấu trúc trạng thái/hàng đợi xử lý để tạo dữ liệu kiểm thử trúng vào các nhánh xử lý quan trọng.
@@ -418,7 +416,7 @@ Trong giai đoạn phân tích yêu cầu và tinh chỉnh backlog (Backlog Refi
 
 Kỹ thuật này ra đời nhằm giải quyết trực tiếp một trong bảy nguyên lý kiểm thử cơ bản: **kiểm thử vét cạn là bất khả thi**. Thay vì phải kiểm tra hàng triệu giá trị đầu vào khác nhau, kiểm thử viên chỉ cần chọn ít nhất một giá trị đại diện cho mỗi phân vùng để thực thi.
 
-Giả thuyết cốt lõi của ECP phát biểu rằng: nếu một giá trị đại diện trong phân vùng phát hiện ra một khiếm khuyết, thì các giá trị khác trong cùng phân vùng đó cũng có xác suất cao phát hiện ra khiếm khuyết tương tự; ngược lại, nếu giá trị đại diện đó đạt yêu cầu (Pass), thì các giá trị còn lại trong cùng phân vùng cũng được kỳ vọng sẽ đạt yêu cầu.
+Giả thuyết cốt lõi của EP phát biểu rằng: nếu một giá trị đại diện trong phân vùng phát hiện ra một khiếm khuyết, thì các giá trị khác trong cùng phân vùng đó cũng có xác suất cao phát hiện ra khiếm khuyết tương tự; ngược lại, nếu giá trị đại diện đó đạt yêu cầu (Pass), thì các giá trị còn lại trong cùng phân vùng cũng được kỳ vọng sẽ đạt yêu cầu.
 
 Về mặt lý thuyết tập hợp, việc chia miền dữ liệu thành các phân vùng tương đương phải tuân thủ hai nguyên tắc:
 
@@ -430,7 +428,7 @@ Trong quá trình phân tích đặc tả, kiểm thử viên luôn phải chia 
 - **Phân vùng hợp lệ (Valid Equivalence Partition):** Chứa các giá trị mà hệ thống chấp nhận và xử lý đúng theo luồng nghiệp vụ thông thường được mô tả trong tài liệu đặc tả.
 - **Phân vùng không hợp lệ (Invalid Equivalence Partition):** Chứa các giá trị nằm ngoài quy định, bị hệ thống từ chối, bỏ qua hoặc kích hoạt luồng xử lý ngoại lệ và thông báo lỗi (ví dụ: giá trị vượt ngưỡng, dưới ngưỡng, sai kiểu dữ liệu, sai định dạng, giá trị rỗng).
 
-ECP không chỉ áp dụng cho dữ liệu đầu vào (Inputs), mà còn có thể áp dụng cho dữ liệu đầu ra (Outputs), giá trị nội bộ của hệ thống, các mốc thời gian và các tham số giao diện (API).
+EP không chỉ áp dụng cho dữ liệu đầu vào (Inputs), mà còn có thể áp dụng cho dữ liệu đầu ra (Outputs), giá trị nội bộ của hệ thống, các mốc thời gian và các tham số giao diện (API).
 
 Cách xác định phân vùng cho các dạng dữ liệu phổ biến:
 
@@ -444,7 +442,7 @@ $$\text{Độ bao phủ EP (\%)} = \frac{\text{Số phân vùng tương đương
 
 Để đạt độ bao phủ 100%, mỗi phân vùng hợp lệ và không hợp lệ đều phải xuất hiện trong ít nhất một kịch bản kiểm thử.
 
-Khi đối tượng kiểm thử chỉ có một biến đầu vào duy nhất, việc áp dụng ECP khá đơn giản. Tuy nhiên, các hệ thống phần mềm ngoài thực tế hầu như luôn tiếp nhận đồng thời nhiều biến đầu vào ($x_1, x_2, \dots, x_n$). Để giải quyết bài toán kết hợp nhiều biến một cách khoa học, lý thuyết kiểm thử mở rộng ECP thành **bốn biến thể kinh điển**, được phân loại dựa trên hai trục tư duy:
+Khi đối tượng kiểm thử chỉ có một biến đầu vào duy nhất, việc áp dụng EP khá đơn giản. Tuy nhiên, các hệ thống phần mềm ngoài thực tế hầu như luôn tiếp nhận đồng thời nhiều biến đầu vào ($x_1, x_2, \dots, x_n$). Để giải quyết bài toán kết hợp nhiều biến một cách khoa học, lý thuyết kiểm thử mở rộng EP thành **bốn biến thể kinh điển**, được phân loại dựa trên hai trục tư duy:
 
 - Trục thứ nhất phân biệt giữa **Normal** (Chuẩn — chỉ kiểm thử các phân vùng hợp lệ) và **Robust** (Vững mạnh/Bền — kiểm thử cả phân vùng hợp lệ lẫn phân vùng không hợp lệ).
 - Trục thứ hai phân biệt giữa **Weak** (Yếu — dựa trên giả định lỗi đơn **Single Fault Assumption**, cho rằng sự cố hiếm khi do hai yếu tố cùng lúc gây ra) và **Strong** (Mạnh — dựa trên giả định đa lỗi **Multiple Fault Assumption**, cho rằng sự cố có thể phát sinh từ sự tương tác đồng thời của nhiều yếu tố).
@@ -504,18 +502,18 @@ $$N_{\text{Strong Robust}} = \prod_{i=1}^{n} (V_i + I_i)$$
 | Khả năng phát hiện lỗi xử lý đầu vào sai | Không có | Không có | Cao (không bị che lấp lỗi) | Cao (nhưng dễ bị dư thừa và che lấp lỗi) |
 | Bối cảnh áp dụng phù hợp | Kiểm thử khói (Smoke Testing) hoặc các biến hoàn toàn độc lập, ít rủi ro. | Các mô-đun có công thức tính toán hoặc quy tắc nghiệp vụ phụ thuộc chéo chặt chẽ giữa các biến hợp lệ. | Phần lớn biểu mẫu nhập liệu và chức năng nghiệp vụ thông thường trong dự án. | Hệ thống an toàn trọng yếu (y tế, hàng không, điều khiển công nghiệp) với số lượng biến nhỏ. |
 
-Mặc dù Equivalence Class Partitioning là nền tảng không thể thiếu trong kiểm thử hộp đen, bạn cần lưu ý hai hạn chế cốt lõi khi vận dụng:
+Mặc dù Equivalence Partitioning là nền tảng không thể thiếu trong kiểm thử hộp đen, bạn cần lưu ý hai hạn chế cốt lõi khi vận dụng:
 
-- Không nhạy cảm với lỗi tại điểm biên: Lập trình viên rất thường mắc sai sót khi viết các toán tử so sánh tại ranh giới của phân vùng (ví dụ: viết nhầm dấu `>` thành `>=`, hoặc `<` thành `<=`). Vì ECP cho phép chọn bất kỳ giá trị đại diện nào nằm ở giữa phân vùng, nó dễ bỏ sót các lỗi tại biên. Do đó, trong thực tế, ECP hầu như luôn được kết hợp song hành với kỹ thuật **Boundary Value Analysis (Phân tích giá trị biên — BVA)**.
+- Không nhạy cảm với lỗi tại điểm biên: Lập trình viên rất thường mắc sai sót khi viết các toán tử so sánh tại ranh giới của phân vùng (ví dụ: viết nhầm dấu `>` thành `>=`, hoặc `<` thành `<=`). Vì EP cho phép chọn bất kỳ giá trị đại diện nào nằm ở giữa phân vùng, nó dễ bỏ sót các lỗi tại biên. Do đó, trong thực tế, EP hầu như luôn được kết hợp song hành với kỹ thuật **Boundary Value Analysis (Phân tích giá trị biên — BVA)**.
 - Phụ thuộc vào độ chính xác của tài liệu đặc tả: Nếu tài liệu đặc tả yêu cầu viết mơ hồ hoặc bỏ sót các quy tắc ngoại lệ, việc chia phân vùng tương đương sẽ bị thiếu hụt. Kiểm thử viên cần hoàn thành tốt giai đoạn phân tích yêu cầu (Requirement Analysis) trước khi thiết kế phân vùng.
 
 ### Boundary Value Analysis
 
-**Boundary Value Analysis (BVA)** — hay Phân tích giá trị biên — là kỹ thuật thiết kế kiểm thử hộp đen dựa trên việc kiểm tra các giá trị nằm tại ranh giới (biên) giữa các phân vùng tương đương. Kỹ thuật này được xem là phần mở rộng trực tiếp và bổ trợ chặt chẽ cho Equivalence Class Partitioning (ECP).
+**Boundary Value Analysis (BVA)** — hay Phân tích giá trị biên — là kỹ thuật thiết kế kiểm thử hộp đen dựa trên việc kiểm tra các giá trị nằm tại ranh giới (biên) giữa các phân vùng tương đương. Kỹ thuật này được xem là phần mở rộng trực tiếp và bổ trợ chặt chẽ cho Equivalence Partitioning (EP).
 
-Cơ sở thực tiễn của BVA xuất phát từ một quy luật phổ biến trong lập trình: các khiếm khuyết có xác suất xuất hiện cao nhất tại các điểm biên của miền dữ liệu, thường được gọi là **lỗi lệch một đơn vị (Off-by-one error)**. Lập trình viên rất dễ viết nhầm toán tử so sánh trong câu lệnh điều kiện (ví dụ: viết nhầm `>` thành `>=`, `<` thành `<=`, hoặc `==` thành `!=`), hoặc xác định sai chỉ số đầu/cuối của mảng và vòng lặp. Trong khi ECP chỉ yêu cầu chọn một giá trị đại diện bất kỳ (thường nằm ở giữa phân vùng) nên dễ bỏ sót các lỗi này, BVA tập trung trực tiếp vào các giá trị nhỏ nhất, lớn nhất và các giá trị liền kề ngay sát ranh giới của phân vùng.
+Cơ sở thực tiễn của BVA xuất phát từ một quy luật phổ biến trong lập trình: các khiếm khuyết có xác suất xuất hiện cao nhất tại các điểm biên của miền dữ liệu, thường được gọi là **lỗi lệch một đơn vị (Off-by-one error)**. Lập trình viên rất dễ viết nhầm toán tử so sánh trong câu lệnh điều kiện (ví dụ: viết nhầm `>` thành `>=`, `<` thành `<=`, hoặc `==` thành `!=`), hoặc xác định sai chỉ số đầu/cuối của mảng và vòng lặp. Trong khi EP chỉ yêu cầu chọn một giá trị đại diện bất kỳ (thường nằm ở giữa phân vùng) nên dễ bỏ sót các lỗi này, BVA tập trung trực tiếp vào các giá trị nhỏ nhất, lớn nhất và các giá trị liền kề ngay sát ranh giới của phân vùng.
 
-Khác với ECP có thể áp dụng cho mọi loại dữ liệu (kể cả tập hợp rời rạc không có thứ tự như danh sách màu sắc hay tên quốc gia), BVA **chỉ có thể áp dụng cho các phân vùng có thứ tự (Ordered Partitions)** — tức là các miền giá trị có thể sắp xếp theo thứ tự tăng dần hoặc giảm dần và xác định được giá trị liền kề. Các đối tượng điển hình bao gồm:
+Khác với EP có thể áp dụng cho mọi loại dữ liệu (kể cả tập hợp rời rạc không có thứ tự như danh sách màu sắc hay tên quốc gia), BVA **chỉ có thể áp dụng cho các phân vùng có thứ tự (Ordered Partitions)** — tức là các miền giá trị có thể sắp xếp theo thứ tự tăng dần hoặc giảm dần và xác định được giá trị liền kề. Các đối tượng điển hình bao gồm:
 
 - Giá trị số học (số nguyên, số thực có độ chính xác cố định như 2 chữ số thập phân).
 - Độ dài chuỗi ký tự (ví dụ: mật khẩu từ 8 đến 20 ký tự).
@@ -523,7 +521,7 @@ Khác với ECP có thể áp dụng cho mọi loại dữ liệu (kể cả t�
 - Mốc thời gian, ngày tháng (ví dụ: ngày trong tháng, độ tuổi, khung giờ khuyến mãi).
 - Dung lượng tệp tin, băng thông hoặc giới hạn bộ nhớ.
 
-BVA có hai phiên bản chính dựa trên số lượng giá trị kiểm thử được chọn xung quanh mỗi điểm biên: **2-value BVA** và **3-value BVA**. Xét một biến đầu vào là số nguyên $x$ có miền hợp lệ là $[1, 100]$. Khi chia theo ECP, ta có 3 phân vùng:
+BVA có hai phiên bản chính dựa trên số lượng giá trị kiểm thử được chọn xung quanh mỗi điểm biên: **2-value BVA** và **3-value BVA**. Xét một biến đầu vào là số nguyên $x$ có miền hợp lệ là $[1, 100]$. Khi chia theo EP, ta có 3 phân vùng:
 
 - Phân vùng không hợp lệ dưới: $(-\infty, 0]$
 - Phân vùng hợp lệ: $[1, 100]$ (biên dưới là `1`, biên trên là `100`)
@@ -552,10 +550,10 @@ BVA có hai phiên bản chính dựa trên số lượng giá trị kiểm th�
 $$\text{Độ bao phủ BVA (\%)} = \frac{\text{Số giá trị biên đã được kiểm thử}}{\text{Tổng số giá trị biên đã xác định}} \times 100\%$$
 
 ::: info INFO
-Khi xác định bước nhảy liền kề cho số thực, đơn vị liền kề không phải là `1` mà là độ chính xác nhỏ nhất của hệ thống. Ví dụ: nếu số tiền tính đến `0.01`, thì giá trị liền kề của biên `10.00` là `9.99` và `10.01`.*
+Khi xác định bước nhảy liền kề cho số thực, đơn vị liền kề không phải là `1` mà là độ chính xác nhỏ nhất của hệ thống. Ví dụ: nếu số tiền tính đến `0.01`, thì giá trị liền kề của biên `10.00` là `9.99` và `10.01`.
 :::
 
-Tương tự như kỹ thuật ECP, khi hệ thống có nhiều biến đầu vào độc lập cùng lúc ($n$ biến, mỗi biến $x_i$ có miền hợp lệ $[a_i, b_i]$), lý thuyết kiểm thử chuyên sâu (theo Paul C. Jorgensen) mở rộng BVA thành **bốn biến thể** dựa trên hai tiêu chí: có kiểm tra giá trị ngoài biên hay không (**Normal** vs. **Robust**) và có tổ hợp đồng thời các giá trị biên giữa các biến hay không (**Single Fault Assumption** vs. **Worst-Case**).
+Tương tự như kỹ thuật EP, khi hệ thống có nhiều biến đầu vào độc lập cùng lúc ($n$ biến, mỗi biến $x_i$ có miền hợp lệ $[a_i, b_i]$), lý thuyết kiểm thử chuyên sâu (theo Paul C. Jorgensen) mở rộng BVA thành **bốn biến thể** dựa trên hai tiêu chí: có kiểm tra giá trị ngoài biên hay không (**Normal** vs. **Robust**) và có tổ hợp đồng thời các giá trị biên giữa các biến hay không (**Single Fault Assumption** vs. **Worst-Case**).
 
 Với mỗi biến $x_i \in [a_i, b_i]$, ta định nghĩa các mốc giá trị sau:
 
@@ -573,11 +571,11 @@ Với mỗi biến $x_i \in [a_i, b_i]$, ta định nghĩa các mốc giá trị
 - Cách thiết kế: Giữ tất cả các biến khác ở giá trị danh định (`nom`), lần lượt cho từng biến nhận 4 giá trị biên hợp lệ (`min`, `min+`, `max-`, `max`), cộng thêm 1 kịch bản mà tất cả các biến đều mang giá trị `nom`.
 - Công thức số lượng kịch bản:
 
-$$N_{\text{Standard BVA}} = 4n + 1$$
+$$N_{\text{Normal BVA}} = 4n + 1$$
 
 #### Robust BVA
 
-- Bản chất: Mở rộng từ Standard BVA bằng cách bổ sung thêm 2 giá trị không hợp lệ sát biên (`min-` và `max+`) cho từng biến, nhằm kiểm tra khả năng xử lý ngoại lệ của hệ thống khi dữ liệu vượt nhẹ ra ngoài ngưỡng cho phép.
+- Bản chất: Mở rộng từ Normal BVA bằng cách bổ sung thêm 2 giá trị không hợp lệ sát biên (`min-` và `max+`) cho từng biến, nhằm kiểm tra khả năng xử lý ngoại lệ của hệ thống khi dữ liệu vượt nhẹ ra ngoài ngưỡng cho phép.
 - Cách thiết kế: Giữ tất cả các biến khác ở giá trị `nom`, lần lượt cho từng biến nhận 6 giá trị (`min-`, `min`, `min+`, `max-`, `max`, `max+`), cộng thêm 1 kịch bản tất cả đều là `nom`.
 - Công thức số lượng kịch bản:
 
@@ -612,7 +610,7 @@ $$N_{\text{Robust Worst-Case BVA}} = 7^n$$
 
 | Biến thể | Công thức số Test Case | Xét giá trị không hợp lệ | Xét tương tác đồng thời nhiều biên |
 | --- | --- | --- | --- |
-| Standard BVA | $4n + 1$ | Không | Không |
+| Normal BVA | $4n + 1$ | Không | Không |
 | Robust BVA | $6n + 1$ | Có | Không |
 | Worst-Case BVA | $5^n$ | Không | Có |
 | Robust Worst-Case BVA | $7^n$ | Có | Có |
@@ -621,7 +619,7 @@ Khi vận dụng BVA vào dự án phần mềm thực tế, bạn cần lưu ý
 
 - **Hạn chế về loại dữ liệu và sự bùng nổ tổ hợp:** BVA không áp dụng được cho dữ liệu kiểu Boolean (chỉ có Đúng/Sai) hoặc các danh sách phân loại không có thứ tự. Ngoài ra, với các biến thể tổ hợp như Worst-Case ($5^n$) hay Robust Worst-Case ($7^n$), số lượng kịch bản tăng theo hàm mũ rất nhanh (ví dụ với $n = 4$ biến, Robust Worst-Case sinh ra tới $7^4 = 2,401$ kịch bản), do đó trong thực tế dự án thông thường, kiểm thử viên chủ yếu sử dụng **Robust BVA** ($6n + 1$) hoặc kết hợp phân tích rủi ro để chỉ tổ hợp biên cho các biến thực sự có tương tác công thức với nhau.
 - **Không thay thế được hoàn toàn cho việc kiểm thử giá trị giữa phân vùng:** Dù lỗi thường tập trung ở biên, đôi khi lỗi nghiệp vụ vẫn xuất hiện ở vùng giữa phân vùng hoặc liên quan đến định dạng dữ liệu phi số học (như ký tự đặc biệt, chuỗi rỗng).
-- **Nguyên tắc kết hợp chuẩn mực giữa ECP và BVA:** Trong quy trình thiết kế kiểm thử hộp đen, ECP luôn được thực hiện trước để chia nhỏ toàn bộ miền dữ liệu thành các phân vùng hợp lệ và không hợp lệ (bao quát cả các trường hợp sai kiểu dữ liệu, bỏ trống). Sau đó, BVA được áp dụng lên các phân vùng có thứ tự để chọn ra các giá trị kiểm thử nhạy cảm nhất tại ranh giới. Sự kết hợp này giúp bộ kịch bản kiểm thử vừa đạt độ bao phủ toàn diện, vừa tối ưu hóa khả năng phát hiện lỗi với chi phí thực thi hợp lý nhất.
+- **Nguyên tắc kết hợp chuẩn mực giữa EP và BVA:** Trong quy trình thiết kế kiểm thử hộp đen, EP luôn được thực hiện trước để chia nhỏ toàn bộ miền dữ liệu thành các phân vùng hợp lệ và không hợp lệ (bao quát cả các trường hợp sai kiểu dữ liệu, bỏ trống). Sau đó, BVA được áp dụng lên các phân vùng có thứ tự để chọn ra các giá trị kiểm thử nhạy cảm nhất tại ranh giới. Sự kết hợp này giúp bộ kịch bản kiểm thử vừa đạt độ bao phủ toàn diện, vừa tối ưu hóa khả năng phát hiện lỗi với chi phí thực thi hợp lý nhất.
 
 ### Decision Table Testing
 
@@ -691,14 +689,14 @@ Ví dụ, giả sử một sàn thương mại điện tử có 3 điều kiện
 Quy tắc nghiệp vụ:
 
 - Hành động A1 (Giảm giá 15%): Áp dụng nếu khách hàng là VIP (bất kể giá trị đơn hay mã khuyến mãi), HOẶC nếu đơn hàng có áp dụng mã khuyến mãi đặc biệt.
-- Hành động A2 (Miễn phí vận chuyển): Áp dụng nếu tổng giá trị đơn hàng từ 500.000 VNĐ trở lên (bất kể các điều kiện khác).
+- Hành động A2 (Miễn phí vận chuyển): Áp dụng nếu tổng giá trị đơn hàng từ 500,000 VNĐ trở lên (bất kể các điều kiện khác).
 
 Bảng quyết định đầy đủ ($2^3 = 8$ quy tắc):
 
 | Điều kiện / Hành động | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1: Là thành viên VIP | T | T | T | T | F | F | F | F |
-| C2: Đơn hàng $\ge$ 500.000 VNĐ | T | T | F | F | T | T | F | F |
+| C2: Đơn hàng $\ge$ 500,000 VNĐ | T | T | F | F | T | T | F | F |
 | C3: Có mã khuyến mãi đặc biệt | T | F | T | F | T | F | T | F |
 | A1: Giảm giá 15% | X | X | X | X | X |  | X |  |
 | A2: Miễn phí vận chuyển | X | X |  |  | X | X |  |  |
@@ -715,7 +713,7 @@ Bảng sau khi rút gọn còn 6 quy tắc tối ưu:
 | Điều kiện / Hành động | R1-2 | R3-4 | R5 | R6 | R7 | R8 |
 | --- | --- | --- | --- | --- | --- | --- |
 | C1: Là thành viên VIP | T | T | F | F | F | F |
-| C2: Đơn hàng $\ge$ 500.000 VNĐ | T | F | T | T | F | F |
+| C2: Đơn hàng $\ge$ 500,000 VNĐ | T | F | T | T | F | F |
 | C3: Có mã khuyến mãi đặc biệt | - | - | T | F | T | F |
 | A1: Giảm giá 15% | X | X | X |  | X |  |
 | A2: Miễn phí vận chuyển | X |  | X | X |  |  |
@@ -739,18 +737,96 @@ $$\text{Độ bao phủ Decision Table (\%)} = \frac{\text{Số cột (quy tắc
 
 Hạn chế cốt lõi:
 
-- Hiện tượng bùng nổ tổ hợp (Combinatorial Explosion): Số lượng cột tăng theo hàm mũ $2^n$ khi số lượng điều kiện tăng lên. Ví dụ: với 4 điều kiện chỉ có $2^4 = 16$ cột, nhưng với 10 điều kiện sẽ sinh ra tới $2^{10} = 1.024$ cột, khiến việc lập bảng thủ công và thực thi toàn bộ trở nên không khả thi.
+- Hiện tượng bùng nổ tổ hợp (Combinatorial Explosion): Số lượng cột tăng theo hàm mũ $2^n$ khi số lượng điều kiện tăng lên. Ví dụ: với 4 điều kiện chỉ có $2^4 = 16$ cột, nhưng với 10 điều kiện sẽ sinh ra tới $2^{10} = 1,024$ cột, khiến việc lập bảng thủ công và thực thi toàn bộ trở nên không khả thi.
 - Không xử lý được yếu tố trình tự thời gian hoặc trạng thái: Bảng quyết định chỉ mô tả mối quan hệ tĩnh giữa các điều kiện đầu vào và đầu ra tại một thời điểm, không phù hợp để mô tả các luồng có chuỗi trạng thái phụ thuộc vào lịch sử thao tác trước đó (khi đó cần dùng kỹ thuật **State Transition Testing**).
 
 Nguyên tắc kết hợp và tối ưu hóa trong dự án thực tế
 
 - Tách bảng lớn thành các bảng con (Sub-tables): Khi một chức năng có quá nhiều điều kiện (thường từ 6 điều kiện trở lên), cần phân tách theo nhóm nghiệp vụ độc lập thành nhiều bảng quyết định nhỏ hơn có liên kết với nhau.
 - Kết hợp với phân tích rủi ro (Risk-based Testing) hoặc rút gọn bảng: Luôn ưu tiên rút gọn bảng bằng cách loại bỏ tổ hợp bất khả thi và gộp các cột có điều kiện không ảnh hưởng (`-`). Nếu số lượng cột vẫn quá lớn, ưu tiên thực thi các quy tắc có rủi ro kinh doanh cao nhất.
-- Kết hợp chặt chẽ với ECP và BVA: Mỗi điều kiện trong Bảng quyết định (ví dụ: `Đơn hàng >= 500,000 VNĐ`) thực chất đại diện cho một phân vùng tương đương. Khi chuyển đổi từng cột của bảng thành Test Case cụ thể, kiểm thử viên sẽ dùng BVA để chọn dữ liệu nhạy cảm ngay tại điểm biên (ví dụ: chọn `499,999 VNĐ` cho `F` và `500,000 VNĐ` cho `T`) nhằm tối đa hóa khả năng phát hiện lỗi trên cùng một bộ kịch bản.
+- Kết hợp chặt chẽ với EP và BVA: Mỗi điều kiện trong Bảng quyết định (ví dụ: `Đơn hàng >= 500,000 VNĐ`) thực chất đại diện cho một phân vùng tương đương. Khi chuyển đổi từng cột của bảng thành Test Case cụ thể, kiểm thử viên sẽ dùng BVA để chọn dữ liệu nhạy cảm ngay tại điểm biên (ví dụ: chọn `499,999 VNĐ` cho `F` và `500,000 VNĐ` cho `T`) nhằm tối đa hóa khả năng phát hiện lỗi trên cùng một bộ kịch bản.
 
 ### State Transition Testing
 
+**State Transition Testing (Kiểm thử chuyển đổi trạng thái)** là kỹ thuật thiết kế kiểm thử hộp đen dùng để mô hình hóa hành vi của hệ thống khi phản hồi của hệ thống không chỉ phụ thuộc vào **đầu vào hiện tại (Current Input/Event)** mà còn phụ thuộc vào **trạng thái hiện tại (Current State)** hoặc lịch sử các sự kiện trước đó.
+
+Kỹ thuật này đặc biệt hiệu quả với các hệ thống có luồng trạng thái rõ ràng như: quy trình khóa tài khoản sau khi nhập sai mật khẩu, vòng đời đơn hàng thương mại điện tử, máy rút tiền ATM, hoặc quy trình duyệt hồ sơ.
+
+**Các thành phần cốt lõi của mô hình trạng thái (Theo chuẩn ISTQB):**
+
+- **State (Trạng thái):** Điều kiện hoặc giai đoạn hiện tại mà hệ thống đang chờ một sự kiện tác động (ví dụ: `Chờ thanh toán`, `Đã thanh toán`, `Đang giao hàng`, `Đã hủy`).
+- **Transition (Chuyển đổi):** Sự thay đổi từ trạng thái này sang trạng thái khác khi có sự kiện xảy ra.
+- **Event (Sự kiện):** Tác nhân bên ngoài hoặc nội bộ kích hoạt quá trình chuyển đổi trạng thái (ví dụ: `Nhập đúng mật khẩu`, `Thanh toán thành công`, `Bấm Hủy đơn`).
+- **Guard Condition (Điều kiện bảo vệ — tùy chọn):** Điều kiện logic bắt buộc phải thỏa mãn để một chuyển đổi được phép diễn ra (ví dụ: `[số lần thử < 3]`).
+- **Action (Hành động/Kết quả):** Phản ứng hoặc đầu ra của hệ thống khi thực hiện chuyển đổi (ví dụ: `Gửi email xác nhận`, `Hiển thị thông báo khóa tài khoản`).
+
+**Sơ đồ trạng thái (State Transition Diagram) và Bảng trạng thái (State Table):**
+
+- **Sơ đồ trạng thái (State Transition Diagram):** Biểu diễn trực quan các trạng thái (hình tròn/hình chữ nhật bo góc) và các chuyển đổi hợp lệ (mũi tên có gắn nhãn `Event [Guard] / Action`).
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle: Khởi tạo
+    Idle --> Try1: Nhập sai PIN (lần 1)
+    Try1 --> Try2: Nhập sai PIN (lần 2)
+    Try2 --> Locked: Nhập sai PIN (lần 3) / Khóa thẻ
+    Try1 --> Authenticated: Nhập đúng PIN
+    Try2 --> Authenticated: Nhập đúng PIN
+    Idle --> Authenticated: Nhập đúng PIN
+    Authenticated --> [*]: Hoàn tất
+    Locked --> [*]: Kết thúc
+```
+
+- **Bảng trạng thái (State Table):** Là ma trận liệt kê tất cả các trạng thái hiện tại theo hàng và tất cả các sự kiện theo cột. Giao điểm của mỗi hàng và cột cho biết trạng thái đích và hành động tương ứng. **Ưu điểm vượt trội của State Table** là giúp kiểm thử viên dễ dàng phát hiện và kiểm thử cả các **chuyển đổi không hợp lệ (Invalid Transitions)** — những thứ thường không được vẽ trên sơ đồ trạng thái (ví dụ: khi thẻ đã ở trạng thái `Locked`, sự kiện `Nhập đúng PIN` phải bị từ chối và giữ nguyên trạng thái `Locked`).
+
+| Trạng thái hiện tại | Sự kiện: Nhập đúng PIN | Sự kiện: Nhập sai PIN |
+| --- | --- | --- |
+| `Idle` | `Authenticated` | `Try1` |
+| `Try1` | `Authenticated` | `Try2` |
+| `Try2` | `Authenticated` | `Locked` (Khóa thẻ) |
+| `Locked` | `Invalid / Bị từ chối` (Giữ nguyên `Locked`) | `Invalid / Bị từ chối` (Giữ nguyên `Locked`) |
+
+**Các mức độ bao phủ (Coverage Criteria — Theo ISTQB CTFL v4.0):**
+
+1. **All States Coverage (Bao phủ tất cả trạng thái):** Bộ test case đi qua mọi trạng thái trong mô hình ít nhất một lần. Đây là mức bao phủ yếu nhất.
+2. **Valid Transitions Coverage (Bao phủ tất cả chuyển đổi hợp lệ — còn gọi là 0-switch coverage):** Bộ test case thực thi mọi chuyển đổi hợp lệ trên sơ đồ trạng thái ít nhất một lần. Đây là mức bao phủ **được sử dụng phổ biến nhất** trong thực tế.
+3. **All Transitions Coverage (Bao phủ tất cả chuyển đổi — cả hợp lệ và không hợp lệ):** Bộ test case thực thi toàn bộ các chuyển đổi hợp lệ **và** cố tình kích hoạt các chuyển đổi không hợp lệ (negative testing) để xác nhận hệ thống từ chối đúng cách. Đây là mức bao phủ chặt chẽ nhất.
+
+$$\text{Độ bao phủ Valid Transitions (\%)} = \frac{\text{Số chuyển đổi hợp lệ đã được kiểm thử}}{\text{Tổng số chuyển đổi hợp lệ}} \times 100\%$$
+
+**Ưu điểm và hạn chế:**
+
+- **Ưu điểm:** Trực quan hóa rõ ràng vòng đời nghiệp vụ; rất mạnh trong việc phát hiện lỗi chuyển trạng thái sai phép hoặc thiếu bước xác thực (đặc biệt khi kết hợp State Table để kiểm tra negative cases).
+- **Hạn chế:** Khó mở rộng khi hệ thống có quá nhiều trạng thái và sự kiện (dễ gây rối sơ đồ); không phù hợp cho các hệ thống không có tính chất trạng thái hoặc chỉ xử lý công thức tính toán đơn thuần.
+
 ### Use Case Testing
+
+**Use Case Testing (Kiểm thử theo Trường hợp sử dụng)** là kỹ thuật thiết kế kiểm thử hộp đen dùng để thiết kế các kịch bản kiểm thử dựa trên các **tương tác thực tế đầu-cuối (End-to-End Interactions)** giữa người dùng (hoặc hệ thống bên ngoài) và hệ thống phần mềm nhằm hoàn thành một mục tiêu nghiệp vụ cụ thể.
+
+Trong thực tế, kỹ thuật này rất hữu ích cho **System Testing** và **Acceptance Testing (UAT)** vì nó bám sát cách người dùng thật sử dụng phần mềm thay vì chỉ kiểm tra rời rạc từng trường dữ liệu.
+
+**Các thành phần chuẩn của một Use Case:**
+
+- **Actor (Tác nhân):** Người dùng, vai trò hoặc hệ thống bên ngoài tương tác với hệ thống (ví dụ: Khách hàng, Quản trị viên, Cổng thanh toán).
+- **Pre-conditions (Điều kiện tiên quyết):** Các điều kiện phải đúng trước khi Use Case bắt đầu (ví dụ: Khách hàng đã đăng nhập và có ít nhất 1 sản phẩm trong giỏ hàng).
+- **Main Success Scenario / Basic Flow (Luồng chính / Happy Path):** Chuỗi các bước tương tác thành công phổ biến nhất để đạt được mục tiêu nghiệp vụ.
+- **Alternative Flows (Luồng thay thế):** Các nhánh hợp lệ khác nhưng khác với luồng chính (ví dụ: Thanh toán bằng ví điện tử thay vì thẻ tín dụng, hoặc áp dụng mã giảm giá).
+- **Exception Flows (Luồng ngoại lệ):** Các tình huống lỗi, gián đoạn hoặc bị từ chối trong quá trình tương tác (ví dụ: Thẻ hết tiền, mất kết nối mạng, nhập sai mã OTP).
+- **Post-conditions (Điều kiện hậu kiểm):** Trạng thái của hệ thống và dữ liệu sau khi Use Case kết thúc (ví dụ: Đơn hàng được tạo ở trạng thái `PAID`, số lượng tồn kho giảm đi 1).
+
+**Cách thiết kế kịch bản kiểm thử từ Use Case:**
+
+Để đảm bảo bao phủ toàn diện mà không bị bỏ sót kịch bản:
+
+- Tạo ít nhất **1 test case cho luồng chính (Happy Path)**.
+- Tạo ít nhất **1 test case cho mỗi luồng thay thế (Alternative Flow)**.
+- Tạo ít nhất **1 test case cho mỗi luồng ngoại lệ (Exception Flow)**.
+- Kiểm tra chặt chẽ **Pre-conditions** (hệ thống có chặn đúng khi chưa đủ điều kiện không) và **Post-conditions** (dữ liệu cuối cùng có nhất quán trong cơ sở dữ liệu không).
+
+**Ưu điểm và hạn chế:**
+
+- **Ưu điểm:** Dễ hiểu và dễ trao đổi với khách hàng/BA/PO; phát hiện rất tốt các **lỗi tích hợp (Integration Defects)** và lỗi luồng nghiệp vụ đầu-cuối mà kiểm thử đơn lẻ từng màn hình khó thấy.
+- **Hạn chế:** Không đi sâu vào kiểm tra từng giá trị biên hay mọi tổ hợp điều kiện logic nhỏ lẻ. Trong thực tế, nên kết hợp **Use Case Testing** (để kiểm tra luồng tổng thể) cùng **EP, BVA và Decision Table** (để kiểm tra dữ liệu chi tiết tại từng bước của Use Case).
 
 ## Experience-based Techniques
 
@@ -758,19 +834,18 @@ Nguyên tắc kết hợp và tối ưu hóa trong dự án thực tế
 
 **Error Guessing (Đoán lỗi)** là kỹ thuật thiết kế kiểm thử dựa trên kinh nghiệm, trong đó kiểm thử viên sử dụng kiến thức, trực giác và kinh nghiệm tích lũy của bản thân để **dự đoán các sai lầm (Errors)** mà lập trình viên có thể mắc phải, các **khiếm khuyết (Defects)** có thể tồn tại trong mã nguồn và các **sự cố (Failures)** có thể xảy ra khi vận hành, từ đó thiết kế các kịch bản kiểm thử nhằm phơi bày chúng.
 
-1. **Nguồn tri thức làm cơ sở cho Error Guessing:**
+**Nguồn tri thức làm cơ sở cho Error Guessing:**
 
 - Hiểu biết về cách ứng dụng hoạt động trong quá khứ: Những khu vực chức năng thường xuyên phát sinh lỗi ở các phiên bản trước.
 - Hiểu biết về các loại sai lầm lập trình viên thường mắc phải: Ví dụ như quên xử lý giá trị rỗng (Null/Empty), lỗi chia cho số `0`, lỗi tràn bộ nhớ, quên kiểm tra ký tự đặc biệt, lỗi múi giờ/năm nhuận, hoặc không xử lý tình huống người dùng bấm nút liên tục nhiều lần.
 - Kinh nghiệm từ các hệ thống tương tự: Những lỗi kinh điển thường gặp trên các ứng dụng web, di động hoặc hệ thống thanh toán có kiến trúc tương đồng.
 
-2. **Phương pháp tiếp cận có cấu trúc — Fault Attacks (Tấn công lỗi):** Để Error Guessing không chỉ dừng lại ở cảm tính rời rạc, ISTQB đề xuất kỹ thuật **Fault Attacks**: kiểm thử viên xây dựng sẵn một danh sách các lỗi, khiếm khuyết và sự cố tiềm ẩn (Fault/Error List) dựa trên kinh nghiệm, dữ liệu lỗi quá khứ và tri thức chung về phần mềm, sau đó thiết kế có hệ thống các bài kiểm thử để "tấn công" trực tiếp vào từng mục trong danh sách đó.
+**Phương pháp tiếp cận có cấu trúc — Fault Attacks (Tấn công lỗi):** Để Error Guessing không chỉ dừng lại ở cảm tính rời rạc, ISTQB đề xuất kỹ thuật **Fault Attacks**: kiểm thử viên xây dựng sẵn một danh sách các lỗi, khiếm khuyết và sự cố tiềm ẩn (Fault/Error List) dựa trên kinh nghiệm, dữ liệu lỗi quá khứ và tri thức chung về phần mềm, sau đó thiết kế có hệ thống các bài kiểm thử để "tấn công" trực tiếp vào từng mục trong danh sách đó.
 
-3. **Vai trò và giới hạn của Error Guessing:**
+**Vai trò và giới hạn của Error Guessing:**
 
 - Vai trò bổ trợ: Error Guessing rất hiệu quả trong việc tìm ra các lỗi tinh vi, các tình huống sử dụng bất thường mà các kỹ thuật có hệ thống (như Phân vùng tương đương, Phân tích giá trị biên) có thể bỏ sót.
 - Giới hạn: Hiệu quả phụ thuộc rất lớn vào trình độ và kinh nghiệm của người kiểm thử; không thể đo lường độ bao phủ một cách khách quan như các kỹ thuật hộp đen/hộp trắng. Do đó, Error Guessing luôn được **dùng để bổ trợ, không dùng để thay thế hoàn toàn** các kỹ thuật kiểm thử có hệ thống.
-:::
 
 ### Exploratory Testing
 
